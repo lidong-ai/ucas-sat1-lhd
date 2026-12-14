@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040910">
+<title>东方红-国科一号｜三维交互式全流程物理仿真平台</title>
+<meta name="description" content="在线体验东方红-国科一号三维航天仿真。从发射入轨、与东方红一号相距 500 米伴飞，到高椭圆轨道探测，自由旋转卫星、拆解载荷，观察轨道动力学与双波长激光回波。">
+<link rel="canonical" href="https://lidong-ai.github.io/ucas-sat1-lhd/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="东方红-国科一号｜三维交互式全流程物理仿真平台">
+<meta property="og:description" content="从发射入轨到 500 米伴飞，再到高轨探测。自由切换视角，查看飞行遥测与卫星内部结构。">
+<meta property="og:url" content="https://lidong-ai.github.io/ucas-sat1-lhd/">
+<meta property="og:image" content="https://lidong-ai.github.io/ucas-sat1-lhd/images/launch.png">
+<style>
+:root{color-scheme:dark;--edge:clamp(20px,3.2vw,65px);--bone:#f3f4f1;--muted:#aabcc7;--aqua:#80e4d1;--amber:#edc28f;--rule:#c4d6df35;--mono:'IBM Plex Mono',Consolas,monospace;--font:'Segoe UI','Microsoft YaHei',sans-serif;--panel:clamp(253px,21vw,355px)}
+*{box-sizing:border-box}html,body,main,#sky,#overlay{width:100%;height:100%;margin:0;overflow:hidden}body{background:#02070d;color:var(--bone);font-family:var(--font);font-size:13px;font-variant-numeric:tabular-nums}#sky,#overlay,main,.shade{position:absolute;inset:0}#sky canvas{display:block;cursor:grab;touch-action:none;width:100%;height:100%}#sky canvas:active{cursor:grabbing}.shade{background:linear-gradient(180deg,#02060dcc 0%,transparent 27%,transparent 60%,#02071075 81%,#03070cfa 100%)}#overlay,main,.shade{pointer-events:none}button,select,input,dialog,.feed,.passList,a{pointer-events:auto}button,select,input{cursor:pointer;font:inherit;color:inherit}button{border:0;background:none;padding:0}button,select{transition:color .2s,background .2s,border-color .2s}button:hover{color:var(--amber)}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}[hidden]{display:none!important}svg{display:block;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none;width:17px;height:17px}header,.bottom,.infoBlock,.feed{position:absolute}header{top:clamp(21px,3.55vh,46px);left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:flex-start}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--amber);font:11px var(--mono);letter-spacing:.16em}.eyebrow i{display:block;width:22px;height:1px;background:currentColor}h1{font-size:clamp(32px,3.45vw,64px);line-height:1.12;font-weight:520;letter-spacing:.075em;margin:10px 0 8px;text-shadow:0 3px 22px #0008}.sub{letter-spacing:.2em;font-size:12px;color:#dae5eb}.tools,.row,.ctrl,.actions,.tools>div,.titleRow,.tiny,.foot,.ftl,.player,.clockBox{display:flex;align-items:center}.tools,.actions,.ctrl{gap:8px}.bt,select{background:#0b131dc9;border:1px solid var(--rule);border-radius:6px;backdrop-filter:blur(14px)}.bt{height:36px;min-width:36px;display:flex;align-items:center;justify-content:center;padding:0 9px;gap:7px}.bt:hover,select:hover{border-color:#c3d2d690}.bt.primary{color:#efe6d7;background:#1b242bd9;padding:0 13px}.tools .bt span{font-size:12px}.infoBlock{left:var(--edge);bottom:149px;max-width:calc(96vw - var(--panel) - var(--edge)*2);text-shadow:0 2px 6px #000b}.station{display:flex;align-items:center;gap:10px}.status{display:inline-flex;align-items:center;gap:7px;color:#bdcbd3;white-space:nowrap;font-size:11px;letter-spacing:.035em}.status:before{display:block;content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.status.on{color:var(--aqua)}.status.on:before{box-shadow:0 0 9px #4ffab0a8}.station h2{margin:0;font-weight:500;font-size:clamp(18px,1.55vw,29px);letter-spacing:.08em}.station .bt{height:26px;font-size:11px;color:#d7e3eb;background:#18232fa6}.readouts{display:flex;gap:clamp(15px,2.55vw,42px);margin-top:15px}.readouts div{font:clamp(16px,1.43vw,27px) var(--mono);font-weight:400}.readouts small{font:11px var(--font);color:#b6c6d2;display:block;letter-spacing:.1em;margin-bottom:3px}.readouts em{color:#bfcdd7;font-size:11px;font-style:normal;margin-left:4px}#contactText{color:#c7d3da;margin:8px 0 0;font-size:12px;line-height:1.7}.feed{width:var(--panel);bottom:147px;right:var(--edge);background:linear-gradient(120deg,#0c1823ed,#060f18df);border:1px solid #adc7d436;border-radius:9px;overflow:hidden;box-shadow:0 6px 35px #0003;backdrop-filter:blur(12px)}.feed header{position:static}.titleRow{padding:12px 14px;justify-content:space-between}.titleRow b{font-size:13px;letter-spacing:.07em;font-weight:550}.camera{background:#02070d;position:relative;aspect-ratio:16/9;width:100%;overflow:hidden}.camera canvas{width:100%;height:100%;display:block}.cross{position:absolute;inset:12px;opacity:.45;background:linear-gradient(white,white) top left/12px 1px,linear-gradient(white,white) top left/1px 12px,linear-gradient(white,white) top right/12px 1px,linear-gradient(white,white) top right/1px 12px,linear-gradient(white,white) bottom left/12px 1px,linear-gradient(white,white) bottom left/1px 12px,linear-gradient(white,white) bottom right/12px 1px,linear-gradient(white,white) bottom right/1px 12px;background-repeat:no-repeat;pointer-events:none}.camTag{position:absolute;left:20px;bottom:15px;font:10px var(--mono);color:#cfdae1;text-shadow:0 1px 3px #000}.trace{padding:9px 13px 8px}.tiny,.foot{justify-content:space-between;gap:6px;font-size:10px;color:var(--muted)}.tiny strong{font-size:12px;font-weight:500;color:#eef5f8}.tiny output{color:var(--aqua)}.plot{height:64px;width:100%;display:block;margin:4px 0 2px}.feed .foot{font:10px var(--mono)}.filters{display:flex;gap:5px;padding:0 11px 11px}.filters select{min-width:0;flex:1;width:0;border-radius:4px;padding:5px 3px;background:#101e2b;font-size:10px}.filters select:first-child{flex:1.4}.liveMeta{display:flex;justify-content:space-between;color:#bdd8db;font-size:10px;padding:7px 12px 0}.feed.mini .camera,.feed.mini .filters,.feed.mini .liveMeta{display:none}.feed.mini .titleRow{padding-bottom:2px}.titleRow>button{display:flex;gap:7px;align-items:center}.titleRow svg{width:14px;height:14px}
+.bottom{left:var(--edge);right:var(--edge);bottom:0;padding-bottom:max(15px,env(safe-area-inset-bottom))}.navRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.statusRow{color:#afc4d0;font-size:11px;display:flex;gap:15px;align-items:center}.statusRow b{font:12px var(--mono);color:#e4ecf0}.player{border-top:1px solid var(--rule);padding-top:12px;gap:18px}.play{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #bcd0d255;border-radius:50%;background:#101a22a3}.play svg{fill:currentColor;stroke:none;width:15px;height:15px}.clockBox{gap:11px}.clockBox b{font:16px var(--mono);letter-spacing:.03em}.clockBox small{display:block;font-size:10px;color:#a5b9c6;white-space:nowrap}.clockBox span{font:12px var(--mono);color:#d8e1e6}.clockBox strong{font-weight:500}.timeline{position:relative;flex:1;min-width:0}.scale{width:100%;display:block;height:35px}.timeline input{appearance:none;position:absolute;inset:0;background:transparent;width:100%;height:100%;margin:0}.timeline input::-webkit-slider-thumb{appearance:none;background:#f4e0bb;border:1px solid #ffeacb;width:8px;height:15px;border-radius:3px;box-shadow:0 0 8px #e4c8a270}.timeline input::-moz-range-thumb{background:#f4e0bb;width:8px;height:15px;border-radius:3px}.ctrl select{padding:7px;background:#0d1923;height:34px;font:12px var(--mono)}.ctrl .bt{font-size:12px;height:34px}.ctrl .pass{color:var(--aqua)}
+body[data-astro=true] .feed,body[data-astro=true] .statusRow,body[data-astro=true] #jump{display:none}#loading{position:absolute;inset:0;display:grid;place-content:center;background:#060e17;color:#d6e1e3;font-size:18px;letter-spacing:.13em;z-index:20}
+dialog{color:#e5edf1;border:1px solid #465b6a;background:#0b1621f7;box-shadow:0 28px 100px #000b;border-radius:12px;padding:24px;width:min(620px,95vw);max-height:86dvh}dialog::backdrop{background:#01060bb8;backdrop-filter:blur(5px)}dialog .exit{position:absolute;right:17px;top:15px;font-size:24px;color:#b4c5cf}dialog h2{font-weight:520;letter-spacing:.06em;margin:0 0 12px;font-size:21px}dialog p,details{line-height:1.75;font-size:13px;color:#b9cbd7}dialog h3{margin:18px 0 3px;font-size:14px}dialog a{color:#edc892}dialog details{margin-top:12px}dialog summary{cursor:pointer}#schedule{width:min(790px,96vw)}#schedule>p{margin:3px 0 14px;font-size:12px}#windowList{max-height:56vh;overflow:auto;padding-right:6px;scrollbar-color:#516676 transparent}#windowList button,.columns{font:12px var(--mono);display:grid;width:100%;grid-template-columns: .52fr 1.45fr .64fr 1.25fr;gap:8px;align-items:center;text-align:left;padding:11px 9px;border-bottom:1px solid #43546452}.columns{color:#9fb3c0;font:11px var(--font);background:#152533;padding-right:17px}#windowList button:hover,#windowList button.current{background:#25455478}#windowList .joint{color:var(--aqua)}.windowsFoot{margin:13px 0 0;display:flex;justify-content:space-between;align-items:center;gap:7px}.windowsFoot label{pointer-events:auto;color:var(--muted);font-size:12px}#csv{color:var(--amber);font-size:12px}
+@media(max-width:1050px){.statusRow span:first-child{display:none}.player{gap:12px}.clockBox{gap:5px}.clockBox b{font-size:14px}.readouts{gap:21px}.feed{bottom:137px}.infoBlock{bottom:139px}}
+@media(max-width:820px){.statusRow{display:none}.ctrl{gap:5px}.navRow{justify-content:flex-start}.tools{gap:5px}.infoBlock{max-width:62vw}.readouts{gap:11px}.readouts div{font-size:14px}.station h2{font-size:16px}.station{gap:7px}.readouts small{font-size:10px}.feed{width:239px}.navRow{margin-bottom:8px}.clockBox{display:block}.ctrl .bt{padding:0 6px}.tools button{min-width:31px;height:31px;padding:0 6px}.tools .bt span{font-size:11px}}
+@media(max-width:650px){:root{--edge:14px}header{top:max(17px,env(safe-area-inset-top))}.eyebrow{font-size:8px;gap:6px;letter-spacing:.1em}.eyebrow i{width:13px}h1{font-size:26px;letter-spacing:.045em;margin:7px 0}.sub{font-size:10px;letter-spacing:.07em}.tools .primary{padding:0 8px}.tools .bt{height:29px;min-width:29px;padding:0 6px}.tools svg{width:14px;height:14px}.tools .primary svg{display:none}.tools .bt span{font-size:10px}.feed{width:178px;right:var(--edge);bottom:121px;border-radius:6px}.feed .titleRow{padding:7px 8px;gap:3px}.titleRow b{font-size:10px}.titleRow button{gap:3px}.status{font-size:9px;gap:4px}.status:before{width:4px;height:4px}.titleRow svg{width:11px}.trace{padding:5px 7px}.tiny,.feed .foot,.camTag{font-size:8px}.tiny strong{font-size:10px}.plot{height:43px;margin:2px 0 0}.liveMeta{padding:4px 6px 0;font-size:8px}.filters{padding:0 6px 6px;gap:3px;display:grid;grid-template-columns:1fr}.filters select{font-size:9px;width:100%;padding:2px}.camera{aspect-ratio:16/8.3}.infoBlock{bottom:124px;max-width:calc(100vw - 218px);width:calc(100vw - 218px)}.station{flex-wrap:wrap;gap:5px}.station h2{font-size:15px}.readouts{display:grid;grid-template-columns:1fr 1fr;margin-top:9px;gap:8px 2px}.readouts div{font-size:13px}.readouts small{font-size:9px;margin-bottom:2px}.readouts em{font-size:8px;margin-left:1px}#contactText{font-size:10px;line-height:1.5}.bottom{padding-bottom:max(10px,env(safe-area-inset-bottom))}.navRow{gap:0;margin-bottom:6px}.player{padding-top:7px;gap:7px}.clockBox b{font-size:12px}.clockBox small{font-size:8px}.play{height:27px;width:27px}.ctrl select,.ctrl .bt{font-size:10px;height:28px;padding:0 4px}dialog{padding:16px 12px}#windowList button,.columns{font-size:10px;padding:10px 3px;gap:3px;grid-template-columns:.57fr 1.45fr .55fr 1.2fr}#windowList{padding-right:0}.columns{font-size:9px}.windowsFoot label,#csv{font-size:10px}}
+@media(max-height:610px) and (min-width:651px){header{top:12px}h1{font-size:29px;margin:4px 0}.sub{display:none}.infoBlock,.feed{bottom:102px}.feed{width:200px}.titleRow{padding:6px 10px}.camera{aspect-ratio:2.1}.trace{padding:5px 8px}.plot{height:40px}.liveMeta{padding:4px 7px 0}.filters{padding:0 7px 5px}.filters select{font-size:9px;padding:1px}.readouts{margin-top:7px}.bottom{padding-bottom:8px}.navRow{margin-bottom:6px}.player{padding-top:6px}}
+@media(max-height:690px) and (max-width:650px){.feed .camera{aspect-ratio:2.5}.trace{padding-top:3px}.feed .liveMeta,.feed .foot{display:none}.readouts div{font-size:12px}.infoBlock,.feed{bottom:110px}.plot{height:39px}.feed .filters{grid-template-columns:1fr 1fr}}
+
+/* Launch film. All media controls are kept outside the movie frame whenever possible. */
+#opening{position:fixed;inset:0;z-index:100;overflow:hidden;background:#000;isolation:isolate;user-select:none;touch-action:manipulation;--rail:clamp(18px,4.2vw,82px)}
+#opening:focus{outline:none}
+#missionFilm{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#filmControls{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:clamp(6px,1vw,17px);padding:48px max(var(--rail),env(safe-area-inset-right)) max(clamp(12px,3.1vh,40px),env(safe-area-inset-bottom)) max(var(--rail),env(safe-area-inset-left));background:linear-gradient(transparent,#000b);transition:opacity .45s ease;color:#f6f6f6}
+#filmControls button{min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;color:#eceff2;font-size:13px;letter-spacing:.1em;border-radius:5px}
+#filmControls button:hover,#filmControls button:focus-visible{color:#f9d49c}
+#filmControls svg{width:21px;height:21px;stroke-width:1.65}
+#filmToggle svg{stroke-width:1.2;fill:currentColor}
+#filmAudio{position:relative}
+#filmAudio span{font-size:12px;color:#efdaae}
+#opening[data-quiet=true] #filmControls{opacity:0}
+#opening[data-quiet=true]{cursor:none}
+#filmTime{min-width:100px;font:12px var(--mono);letter-spacing:.03em;white-space:nowrap;color:#aebac6;text-align:center}
+#filmTime b{color:#fff;font-weight:400}
+#filmScrub{--watched:0%;flex:1;min-width:32px;width:auto;height:44px;margin:0;appearance:none;-webkit-appearance:none;touch-action:none;background:linear-gradient(to right,#efd6a8 var(--watched),#fff4 var(--watched)) center/100% 2px no-repeat}
+#filmScrub::-webkit-slider-thumb{appearance:none;background:#ffe0af;width:9px;height:9px;border-radius:50%;box-shadow:0 0 12px #ffd39170}
+#filmScrub::-moz-range-thumb{background:#ffe0af;border:0;width:9px;height:9px;border-radius:50%}
+#filmScrub:hover{background-size:100% 3px}
+#openingNote{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:2em;line-height:2;font-size:15px;color:#d2dbe1;pointer-events:none}
+#opening[data-paused=true] #filmPlayIcon,#opening[data-paused=false] #filmPauseIcon,#opening[data-muted=true] #filmMuteIcon,#opening[data-muted=false] #filmVolIcon{display:block}
+#opening[data-paused=true] #filmPauseIcon,#opening[data-paused=false] #filmPlayIcon,#opening[data-muted=false] #filmMuteIcon,#opening[data-muted=true] #filmVolIcon,#opening[data-muted=false] #filmAudio span{display:none}
+#opening[data-muted=true] #filmMuteIcon{color:#efdaae}
+#filmControls #filmSkip{padding:0 4px 0 10px}
+#filmSkip svg{width:17px;height:17px}
+@media(max-width:820px){#filmAudio span{display:none}#filmControls{gap:5px}#filmControls button{min-width:38px}#filmTime{min-width:90px;font-size:11px}}
+@media(max-width:650px){h1{font-size:clamp(18px,5.35vw,26px)}.sub{font-size:9px;letter-spacing:.02em}.eyebrow{letter-spacing:.04em}
+ .infoBlock,.feed{bottom:calc(113px + max(10px,env(safe-area-inset-bottom)))}
+ #filmControls{display:grid;grid-template-columns:40px 40px minmax(0,1fr) 40px 40px auto;gap:0 4px}
+ #filmScrub{grid-row:1;grid-column:1/-1;width:100%;height:32px}
+ #filmControls button{letter-spacing:.04em;font-size:11px}
+ #filmControls svg{width:18px;height:18px}#filmTime{min-width:0;font-size:10px}
+ #filmControls #filmSkip{padding:0;gap:2px}}
+@media(max-width:385px){.tools #passes svg{display:block}.tools #passes span{display:none}.tools #passes{padding:0 6px}#filmTime span{display:none}}
+@media(max-width:354px){.feed{width:156px}.infoBlock{width:calc(100vw - 195px);max-width:calc(100vw - 195px)}.readouts div{font-size:11px}.filters select{font-size:8px}.readouts small{letter-spacing:0}.eyebrow{letter-spacing:0}}
+@media(max-height:530px){#filmControls{padding-bottom:max(4px,env(safe-area-inset-bottom));padding-top:30px}}
+@media(prefers-reduced-motion:reduce){#filmControls{transition:none}}
+/* Neutral film controls, placed in the letterbox where possible. */
+#filmControls{padding-top:87px;background:linear-gradient(transparent,rgba(2,5,9,.54) 46%,rgba(2,4,8,.89))}
+#filmTools{position:absolute;left:max(var(--rail),env(safe-area-inset-left));right:max(var(--rail),env(safe-area-inset-right));bottom:calc(48px + max(clamp(12px,3.1vh,40px),env(safe-area-inset-bottom)));display:flex;align-items:center;gap:clamp(4px,1vw,14px);height:40px}
+#filmControls #filmTools button{height:36px;min-height:36px;min-width:36px;letter-spacing:.06em;font-size:12px;flex:none;line-height:1.4}
+#filmControls #filmTools svg{width:16px;height:16px;stroke-width:1.5}
+#chapterLinks{display:flex;align-items:center;gap:clamp(8px,1.55vw,28px);min-width:0;flex:1}
+#filmControls #chapterLinks button{border-radius:0;display:flex;align-items:center;gap:7px;color:#e9edf1;text-shadow:0 1px 4px #000;transition:color .2s ease}
+#filmControls #chapterLinks button:hover,#filmControls #chapterLinks button[aria-current]{color:#ffdda4}
+#chapterLinks button:before{content:"";display:block;flex:none;width:4px;height:4px;background:#dbdbdd80;border-radius:50%}
+#chapterLinks button[aria-current]:before{background:#ffdda4;box-shadow:0 0 8px #ffe7b871}
+#filmControls #chapterLinks button[aria-current]{font-weight:600}
+#filmTools .steps{display:flex;align-items:center;gap:1px;flex:none;margin-left:auto;background:#09101780;border:1px solid #ffffff30;border-radius:6px}
+#filmControls #filmTools .steps button:hover{background:#eee3c41c;color:#ffda9d}
+#filmControls #filmTools #slowFilm{font:13px var(--mono);min-width:58px;color:#fff;position:relative;letter-spacing:0}
+#filmControls #filmTools #slowFilm[data-slow=true]{color:#ffda9d}
+#slowFilm:before,#slowFilm:after{content:"";position:absolute;width:1px;height:13px;right:0;background:#fff3}
+#slowFilm:before{right:auto;left:0}
+#pickChapter{display:none;max-width:100%;width:min(180px,100%);height:38px;min-width:0;border-radius:6px;background:#050a10a8;color:#ffe1b6;border:1px solid #fff4;appearance:auto;text-overflow:ellipsis;padding:0 6px;font-size:12px}
+#pickChapter option{background:#111922;color:white}
+#filmControls #filmTime{min-width:105px}
+@media(max-width:900px){
+ #chapterLinks{display:none}
+ #pickChapter{display:block}
+ #filmControls #filmTime{min-width:96px}
+}
+@media(max-width:650px){
+ #filmTools{bottom:calc(81px + max(clamp(12px,3.1vh,40px),env(safe-area-inset-bottom)))}
+ #filmControls #filmTime{min-width:0}
+ #filmControls #filmTools button{height:38px;min-width:38px}
+ #filmControls #filmTools #slowFilm{min-width:52px}
+}
+@media(max-height:530px){
+ #filmTools{bottom:calc(47px + max(4px,env(safe-area-inset-bottom)))}
+ #filmControls{padding-top:71px}
+}
+@media(max-height:530px) and (max-width:650px){#filmTools{bottom:calc(80px + max(4px,env(safe-area-inset-bottom)))}}
+@media(prefers-reduced-motion:reduce){#filmControls #chapterLinks button{transition:none}}
+#opening[data-quiet=true] #filmControls,#opening[data-quiet=true] #filmControls *{pointer-events:none}
+
+#opening[data-paused=true] #filmTime[data-frame] span{display:none}
+#opening[data-paused=true] #filmTime[data-frame]:after{content:attr(data-frame);display:inline-block;padding-left:9px;font-size:11px;color:#efd6a8}
+@media(max-width:385px){#opening[data-paused=true] #filmTime[data-frame] b{display:none}#opening[data-paused=true] #filmTime[data-frame]:after{padding-left:0;font-size:10px}}
+</style><style>
+body[data-astro=true] .infoBlock,body:not([data-astro=true]) #universeFacts{display:none}
+#universeFacts{position:absolute;left:var(--edge);bottom:133px;color:#dceaf1;letter-spacing:.06em;font-size:13px;text-shadow:0 2px 6px #000}
+#details{font-size:11px;color:#a9c0cf;margin-top:7px}
+.navRow{min-height:28px;gap:10px;margin-bottom:9px;justify-content:flex-start}
+.magnify{display:flex;align-items:center;gap:7px;pointer-events:auto;color:#d6e1ec;font-family:var(--mono);text-shadow:0 1px 7px #000}
+.magnify button{width:23px;height:28px;line-height:1;display:grid;place-items:center;font-size:17px}
+#home{margin-right:5px;color:var(--amber)}#home:hover{color:white}#home svg{width:19px;height:19px}
+#rangeValue{font-size:12px;min-width:87px;color:#f7debb}
+#zoomAxis{width:clamp(105px,13vw,228px);appearance:none;margin:0;height:21px;background:linear-gradient(90deg,#f8d9a6,#8ca5ba) center/100% 1px no-repeat;touch-action:none}
+#zoomAxis::-webkit-slider-thumb{appearance:none;width:9px;height:9px;border-radius:50%;background:#ffe7c2;box-shadow:0 0 8px #ffca9255}
+#zoomAxis::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#ffe7c2}
+.gesture{color:#a3b9ca;font-size:11px;letter-spacing:.055em}.phone{display:none}.statusRow{margin-left:auto}
+.infoBlock,.feed{bottom:131px}
+body[data-astro=true] .gesture{margin-left:auto}
+body[data-astro=true] .shade{background:linear-gradient(#02061096,transparent 23%,transparent 68%,#03090fef)}
+@media(max-width:990px){.statusRow{display:none}.gesture{margin-left:auto}}
+@media(max-width:650px){
+ .feed,.infoBlock,#universeFacts{bottom:99px}
+ #universeFacts{font-size:11px}#details{font-size:9px;margin-top:4px}
+ .magnify{gap:2px}.magnify button{width:21px}#home{margin:0}
+ #zoomAxis{width:25vw}#rangeValue{font-size:10px;min-width:64px}#home svg{width:16px}
+ .gesture{font-size:9px;letter-spacing:0}.desktop{display:none}.phone{display:inline}
+ .navRow{margin-bottom:3px;gap:3px}
+}
+@media(max-width:348px){.gesture{display:none}.tools .primary{padding:0 4px}.tools{gap:3px}#titleName{font-size:16px}}
+@media(max-height:610px) and (min-width:651px){.infoBlock,.feed,#universeFacts{bottom:98px}.navRow{margin-bottom:3px}}
+@media(max-height:495px){.feed:not(.mini) .camera,.feed .liveMeta{display:none}.feed{bottom:95px}.readouts{gap:10px}}
+
+</style><style>#destination svg{stroke:var(--amber)}
+#destinations{position:absolute;right:0;top:43px;display:block;z-index:15;width:min(285px,85vw);max-height:min(78dvh,720px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:11px 10px 13px;border:1px solid #a0b6d73c;border-radius:9px;background:#060d16ed;backdrop-filter:blur(22px);box-shadow:0 12px 62px #000a;scrollbar-width:thin;scrollbar-color:#365067 transparent}
+header{z-index:8}
+#destinations label{display:block;font-size:10px;color:#e6c48c;letter-spacing:.19em;margin:11px 10px 4px}
+#destinations label:first-child{margin-top:3px}
+#destinations button{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.05em;color:#deebf4;text-align:left;padding:0 11px;border-radius:4px;min-height:31px;height:clamp(29px,3.2vh,39px);width:100%}
+#destinations small{font:11px var(--mono);color:#91a9bc}
+#destinations button:hover,#destinations button:focus-visible{background:#ddecff1c;color:white}
+#frameOps,#titanBands{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#universeFacts{max-width:calc(100% - 2 * var(--edge))}
+#frameOps button,#titanBands button{font-size:11px;height:29px;padding:0 11px}
+#frameCredit{pointer-events:auto;color:#a8bfce;letter-spacing:0;font-size:10px;margin-top:8px;line-height:1.5;max-width:710px}
+#frameCredit a,#observation a{color:inherit;text-decoration:none;border-bottom:1px solid #a2b8d03b}
+#frameCredit a:hover,#observation a:hover{color:white}
+#titanBands button[aria-pressed=true],#dustView[aria-pressed=true]{background:#ebd1a6;color:#09121a}
+#observation{position:absolute;right:var(--edge);bottom:127px;padding:9px;max-width:min(31vw,390px);background:#050c13da;border:1px solid #adc4d73d;border-radius:7px;font-size:10px;color:#b7c8d6}
+#observation img{display:block;width:100%;max-height:32vh;object-fit:contain}
+#refClose{position:absolute;right:12px;top:12px;padding:0 8px;background:#06101b87;font-size:20px;border-radius:5px}
+#refWho{padding:6px 3px 0}
+#dustKey{position:absolute;right:var(--edge);top:85px;background:#06111aca;font-size:11px;line-height:1.6;letter-spacing:.045em;color:#dce4e9;padding:9px 14px;border-radius:7px}
+#dustKey i{display:inline-block;width:90px;height:5px;margin:0 9px 2px;background:linear-gradient(90deg,#143050,#266886,#bd603f,#ffe88f)}
+#rangeValue{white-space:nowrap;min-width:93px}
+@media(max-width:820px){
+#destination span{display:none}
+#dustKey{top:68px;font-size:10px}
+#destinations{top:36px}
+#frameCredit{font-size:9px;max-width:min(580px,84vw)}
+#frameOps button,#titanBands button{height:26px;font-size:10px;padding:0 8px}
+#observation{top:110px;bottom:auto;max-width:50vw}
+.tools{gap:4px}
+}
+@media(max-width:650px){
+#universeFacts{bottom:98px}
+header h1{font-size:clamp(18px,5.1vw,24px)}.tools{gap:3px}.tools .bt{padding:0 4px;min-width:25px}.tools #passes{padding:0 5px}
+.tools #passes span{display:none}.tools #passes svg{display:block}
+#rangeValue{min-width:84px}
+#frameCredit{max-height:39px;overflow:auto}
+#dustKey{top:96px}
+}
+@media(max-width:359px){.tools #full{display:none}header h1{font-size:17px}.gesture{display:none}}
+
+#orbitOps,#iceOps{display:flex;gap:6px;margin-top:10px}
+#orbitOps button,#iceOps button{height:28px;padding:0 10px;font-size:11px}
+#occlusion[aria-pressed=true]{background:#243949;border-color:#78a7c5}
+#destinations{max-height:min(85dvh,770px)}#destinations button{min-height:27px;height:clamp(27px,3.6vh,38px)}
+#fleetList{position:relative;width:288px;max-width:92vw;pointer-events:auto;background:linear-gradient(95deg,#040c14b5,#03080f55 86%,transparent);border-radius:6px;padding:6px 0 3px}
+#fleetList>div,#fleetList>button{display:grid;grid-template-columns:1.28fr .8fr 1.12fr;align-items:center;color:#b7c5cf;letter-spacing:0;font-size:10px;line-height:1.35;width:100%;text-align:right;padding:4px 8px}
+#fleetList>div{padding:0 8px 6px;border-bottom:1px solid #c5dae633}
+#fleetList>button{border:0;background:transparent;height:28px;cursor:pointer;border-radius:4px;color:#f7fbff;font-size:12px;text-shadow:0 1px 4px #000;pointer-events:auto}
+#fleetList>button:hover,#fleetList>button:focus-visible{background:#8fbde41e;outline:1px solid #b4d4ea44}
+#fleetList>button span{color:var(--track)}
+#fleetList>button span:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;box-shadow:0 0 9px currentColor;border-radius:50%;margin-right:8px;vertical-align:2px}
+#fleetList b{font:500 12px var(--mono);font-variant-numeric:tabular-nums}
+#fleetList span:first-child{text-align:left}
+#fleetList b:last-child{color:#c4d6e4}
+#probeOps{display:flex;margin-top:9px;gap:6px}
+#probeOps button{font-size:11px;padding:0 10px;height:28px}
+#universeFacts.traffic #orbitOps{margin-top:6px}
+#universeFacts.traffic #details,#universeFacts.traffic #facts{display:none}
+#destinations [data-hop=css] small{color:#ffafa4}#destinations [data-hop=iss] small{color:#91d7ff}#destinations [data-hop=hst] small{color:#65f4c4}
+@media(max-height:620px){#fleetList>button{height:22px}#universeFacts.traffic{bottom:92px}}
+@media(max-width:580px){#fleetList>button{height:23px}#fleetList{width:270px}#fleetList>button,#fleetList b{font-size:11px}}
+#lunarOps{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto;margin-top:10px}
+#lunarOps button{font-size:11px;height:28px;padding:0 11px}
+#destinations [data-hop=queqiao] small{color:#ffc381}
+#destinations [data-hop=iss],#destinations [data-hop=hst]{letter-spacing:.01em}
+#titleName.englishName{font-family:"Segoe UI",Arial,sans-serif;letter-spacing:-.024em;font-size:clamp(25px,3.04vw,54px);line-height:1.14;font-weight:520;white-space:normal}
+#fleetList{width:345px}
+#fleetList>div,#fleetList>button{grid-template-columns:1fr 64px 91px}
+#fleetList button span{white-space:nowrap;font-family:"Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.005em}
+#fleetList button span:before{margin-right:7px}
+@media(max-width:940px){#fleetList{width:307px}#fleetList>div,#fleetList>button{grid-template-columns:1fr 50px 84px}#fleetList>button span{font-size:11px}#fleetList>div{font-size:9px}#fleetList b{font-size:11px}
+#titleName.englishName{font-size:clamp(22px,3vw,27px)}}
+@media(max-width:680px){main>header:has(.englishName)>.tools{position:absolute;right:0;top:0}
+main>header:has(.englishName)>div:first-child{width:100%;max-width:none}
+#titleName.englishName{margin-top:24px;white-space:nowrap;font-size:clamp(17px,5.25vw,24px)}
+main>header:has(.englishName) .eyebrow{font-size:8px;letter-spacing:0}
+#fleetList{width:305px;max-width:calc(100vw - 2 * var(--edge))}
+#fleetList>button,#fleetList>div{padding-left:5px;padding-right:5px}
+#fleetList>button span:before{margin-right:5px;width:5px;height:5px}
+#lunarOps button{font-size:10px;height:26px}
+}
+@media(max-width:340px){#fleetList>div,#fleetList>button{grid-template-columns:1fr 44px 80px}#fleetList>button span,#fleetList b{font-size:10px}}
+#destinations [data-hop=fleet]{color:#ffdaa2;background:#f3c88910}
+@media(max-width:580px){#orbitOps button,#iceOps button{font-size:10px;padding:0 7px}#details{max-width:85vw}}
+body:not([data-guoke=true]) :is(#feed,.infoBlock,.statusRow,#jump,#passes){display:none!important}
+#siteOps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;pointer-events:auto}
+#siteOps button{height:28px;padding:0 11px;font-size:11px}
+#orbitOps{flex-wrap:wrap}
+#toGuoke,#seeSite,#goRelay{color:#f9d69f;border-color:#ffdca94a}
+#destinations [data-hop=yutu] small{color:#89e6d0}
+#destinations [data-hop=ce4] small{color:#ffce96}
+#relayCard{--tone:#ffd090;position:absolute;right:var(--edge);bottom:132px;width:clamp(265px,24vw,350px);pointer-events:auto;font:11px var(--font);overflow:hidden;border:1px solid #acced635;border-radius:9px;background:linear-gradient(130deg,#101d29eb,#040d17eb);box-shadow:0 10px 40px #0003;backdrop-filter:blur(16px);color:#edf5fc;font-variant-numeric:tabular-nums}
+#relayCard[data-on=true]{--tone:#83f1d8}
+#relayCard.fold #qBody,#relayCard[data-on=false] :is(.qRoute b,#qSwap,#qAuto,.qFrame small){display:none}
+#relayCard :is(.qRoute,.qMetrics,.qTools,.qHead){display:flex;align-items:center;justify-content:space-between;gap:7px;padding:0 13px}
+#relayCard .qHead{height:39px}
+#relayCollapse{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;height:100%}
+#relayCollapse:after{content:"";width:6px;height:6px;border:solid #cedbe6;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+#relayCard.fold #relayCollapse:after{transform:rotate(-135deg)}
+#qStatus{color:var(--tone)}
+#qStatus:before{content:"";display:inline-block;width:5px;height:5px;vertical-align:2px;margin-right:6px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.qFrame{position:relative;aspect-ratio:16/9;background:#03070c;overflow:hidden}
+#qCamera{width:100%;height:100%;display:block}
+.qFrame small{position:absolute;top:9px;left:10px;line-height:17px;font-size:10px;letter-spacing:.12em;background:#02090fc9;color:#dfebf6;padding:0 6px;border-radius:2px}
+#qWait{position:absolute;inset:0;display:grid;place-content:center;gap:9px;text-align:center;color:#94aabd;font-size:10px;background:radial-gradient(ellipse at 50% 170%,#111b26 0,#192b40 53%,#4f6174 53.4%,#0a121e 54%,#02070d 66%)}
+#qWaitReason{font-size:14px;letter-spacing:.1em;font-weight:500;color:#e2eaf0}
+#qFoot{position:absolute;bottom:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:22px 10px 8px;text-shadow:0 1px 3px #000;background:linear-gradient(transparent,#000c);font-size:10px;color:white}
+#qStamp{font-family:var(--mono)}
+#qFoot{font-size:11px}
+#relayCard .qRoute{height:42px;color:#cad7e2}
+.qRoute i{height:1px;position:relative;flex:1;background:currentColor;color:#436070}
+#relayCard[data-on=true] .qRoute i:first-of-type{color:#efb775}
+#relayCard[data-on=true] .qRoute i+i,#relayCard[data-on=true] .qRoute i:last-of-type{color:#61dccf}
+.qRoute b{display:block;position:absolute;bottom:-1.5px;width:4px;height:4px;box-shadow:0 0 7px 1px currentColor;border-radius:50%;background:white}
+#relayCard .qMetrics{color:#9bb1c3;font-size:10px;line-height:1.6;letter-spacing:.02em}
+.qMetrics span:nth-child(2){text-align:center}.qMetrics span:last-child{text-align:right}
+.qMetrics b{display:block;color:#f8fbff;font:15px/1.6 var(--mono)}
+#relayCard .qTools{margin-top:11px;border-top:1px solid #b1c9e223;padding-block:9px;line-height:1.5}
+.qTools span{font-size:10px;color:#b2c7d9;margin-right:auto}
+.qTools button{white-space:nowrap;min-height:25px;border:1px solid #a9cfdf3d;background:#b1dbf409;border-radius:4px;padding:0 8px;font-size:11px}
+.qTools button:disabled{opacity:.38;cursor:default}
+.qTools button:hover{background:#87b6dc21}#nextRelay{color:#84ebd6}
+@media(max-width:830px),(max-height:595px){
+#relayCard{width:222px;bottom:105px}
+#relayCard :is(.qRoute,.qMetrics,.qTools,.qHead){padding-inline:8px;gap:4px}
+#relayCard :is(.qRoute,.qHead){height:29px}
+#relayCard .qTools{margin-top:6px;padding-block:6px}
+#relayCard[data-on=true] .qTools:has(#qAuto:not([hidden])) #qUntil{display:none}
+.qMetrics b{font-size:12px}
+.qTools button,#siteOps button{font-size:10px;padding-inline:6px}
+}
+@media(max-width:650px),(max-aspect-ratio:87/100){
+#relayCard{width:clamp(174px,50vw,227px);bottom:auto;top:clamp(91px,13.7vh,125px);font-size:10px}
+#relayCollapse,#qWaitReason{font-size:11px}
+#relayCard :is(.qMetrics,#qWaitDetail,#qFoot,.qTools span){font-size:9px}
+#qFoot{padding-inline:6px}
+#relayCard[data-on=true] .qTools:has(#qAuto:not([hidden])) #qUntil{display:none}
+.qFrame small{top:5px;left:5px;font-size:8px;line-height:1.6;padding:0 3px}
+#lunarOps button{padding:0 7px}
+}
+@media(max-height:490px){
+#relayCard{width:180px;top:57px;bottom:auto;font-size:10px}
+#relayCard .qRoute{height:23px}#relayCard .qMetrics b{font-size:11px}
+#relayCard .qTools{margin-top:3px;padding-block:3px}
+#relayCard .qMetrics{font-size:9px}
+}
+@media(max-width:830px),(max-height:595px){
+#relayCard #qFoot{white-space:nowrap;font-size:9px;padding:12px 5px 5px}
+#relayCard #qUntil{font-size:9px}
+#relayCard .qTools{gap:3px}
+#relayCard .qTools button{padding-inline:5px}
+}
+@media(max-height:490px){
+#relayCard .qTools button{padding-inline:4px}
+#relayCard #qFoot{font-size:8px}
+}
+@media(max-width:355px){
+#relayCard #qFoot{font-size:8px}
+#relayCard .qTools button{padding-inline:4px}
+}
+#driveStrip{pointer-events:auto;position:relative;width:min(328px,85vw);padding:9px 12px 8px;margin-top:10px;color:#e7edf2;font-size:11px;letter-spacing:.03em;line-height:1.2;background:linear-gradient(112deg,#08111cdd,#07101dcc);border:1px solid #a8c8e532;border-radius:7px;backdrop-filter:blur(13px);box-shadow:0 2px 18px #0001}
+#drivePhase{color:#f5ce96;min-width:7em}
+#driveCount{font:12px var(--mono);color:#e6f6fc}
+.driveLine,#driveExtras{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#driveStrip button{font-size:11px;min-height:21px;cursor:pointer}
+#driveReset,#driveNow,#chase{font-weight:500;border:1px solid #89b7c33d;border-radius:4px;padding:0 7px;color:#91ecda;background:#5482a822}
+#driveExtras:has(button:not([hidden])){margin-top:6px}
+#driveExtras #chase{margin-left:auto}
+#driveStrip button:hover{background:#c4eeff25;color:white}
+#driveTrack{margin:1px 10px 0;position:relative;height:38px}
+#driveSeek{display:block;appearance:none;width:calc(100% + 10px);height:18px;margin:0 -5px;cursor:pointer;background:transparent;accent-color:#83ebdc;touch-action:none}
+#driveSeek::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#8af4de var(--ran),#405669 var(--ran))}
+#driveSeek::-webkit-slider-thumb{appearance:none;height:10px;width:10px;margin-top:-4px;background:#edfff9;box-shadow:0 0 9px #6ffff6;border-radius:100%}
+#driveMarks{position:relative}
+#driveMarks button{position:absolute;transform:translateX(-50%);border-radius:3px;min-width:24px;text-align:center;color:#afc3cc;font:12px var(--mono)}
+#driveMarks button:before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:4px;height:4px;pointer-events:none;border-radius:100%;background:currentColor}
+#driveMarks button.hit{color:#81f5dc}
+#driveStrip button:disabled{opacity:.46;cursor:default}
+#relayCard .qFrame{aspect-ratio:640/470}
+#relayCard{width:clamp(260px,22.4vw,338px)}
+#relayCard .qFrame small{font-size:10px}
+#relayCard #qFoot{align-items:center}
+#qFrameTag{pointer-events:none}
+#relayCard #qSwap:disabled{opacity:.55}
+@media(max-height:720px),(max-width:920px){#relayCard{width:clamp(220px,23vw,272px)}#driveStrip{width:268px;padding:6px 8px;margin-top:7px}#driveCount{font-size:11px}#driveTrack{height:36px}#driveExtras:has(button:not([hidden])){margin-top:2px}#driveStrip button{font-size:10px}}
+@media(max-width:650px),(max-aspect-ratio:87/100){#relayCard{width:clamp(174px,48vw,221px);top:clamp(88px,11.5vh,104px)}#driveStrip{width:min(290px,90vw)}#relayCard .qFrame small{font-size:8px}#driveStrip #drivePhase{min-width:5em}#driveCount{font-size:11px}#driveStrip{font-size:10px}#driveExtras #chase{position:absolute;right:-1px;top:-26px;background:#091924eb}body:has(#driveStrip:not([hidden])) #details{display:none}}
+@media(max-height:535px){#relayCard{width:179px;top:52px}body:has(#driveStrip:not([hidden])) :is(#facts,#details){display:none}#driveStrip{width:238px;padding:3px 7px}#driveStrip #driveExtras{display:none}#driveTrack{height:34px}#driveStrip #drivePhase{min-width:5em}#driveStrip #driveCount{font-size:10px}#driveStrip{font-size:10px}#siteOps,#lunarOps{margin-top:5px}}
+@media(max-height:440px){#driveStrip{width:211px;margin-top:2px}#driveStrip #driveCount{font-size:9px}#driveStrip #drivePhase{min-width:4.6em}#driveStrip #driveReset{padding:0 4px}}
+
+#relayCard[data-on=false] #qBig{display:none}
+#relayCard #qBig{display:grid;place-items:center;z-index:2;position:absolute;top:7px;right:8px;width:24px;height:24px;border-radius:4px;background:#05131aa6;color:#fff}
+#relayCard #qBig svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+#qFoot,#qFrameTag{pointer-events:none}
+#qCamera{cursor:zoom-in}
+#relayCard.expanded #qCamera{cursor:zoom-out}
+#relayCard.expanded{width:min(calc(92vw - 325px),max(340px,calc((100vh - 380px)*1.36)),694px);bottom:113px;box-shadow:0 5px 40px #0007}
+#relayCard.expanded #qBig svg{transform:rotate(180deg)}
+#relayCard #qBig:hover{background:#1d3342d9}
+#relayCard.expanded #qFoot{font-size:12px;padding:26px 12px 9px}
+#universeFacts:has(#chase:not([hidden])) #details{display:none}
+@media(max-width:659px),(max-aspect-ratio:87/100){
+ #relayCard.expanded{top:82px;bottom:auto;width:min(calc(100vw - 2 * var(--edge)),max(236px,calc((100dvh - 464px)*1.36)))}
+ #relayCard #qBig{width:19px;height:19px;top:5px;right:5px}
+ #universeFacts:has(#chase:not([hidden])) #facts{display:none}
+ #driveStrip #chase{display:none}
+ #driveStrip:has(#driveNow[hidden]) #driveExtras{display:none}
+ #relayCard:not(.expanded) #qUntil{max-width:43px}
+ #driveStrip{max-width:94vw}
+}
+@media(max-height:545px) and (min-width:660px){
+ #relayCard.expanded{top:50px;bottom:auto;width:min(50vw,calc((100vh - 153px)*1.36))}
+ #relayCard.expanded :is(.qRoute,.qHead,.qMetrics,.qTools){display:none}
+ #universeFacts:has(#chase:not([hidden])) #facts{display:none}
+}
+@media(max-width:659px) and (max-height:690px){
+ #relayCard .qMetrics{display:none}
+ #relayCard.expanded{top:80px;width:min(90vw,calc((100dvh - 337px)*1.36))}
+ #relayCard.expanded :is(.qRoute,.qHead,.qMetrics,.qTools){display:none}
+}
+</style><style>
+/* Mission portal */
+body:not([data-phase=orbit]) > :is(main,#sky,.shade,#overlay,#loading){visibility:hidden;pointer-events:none}
+.pBack,.filmNav{display:flex;align-items:center}
+/* Shared navigation */
+.filmNav{position:absolute;top:max(24px,env(safe-area-inset-top));left:max(var(--rail),env(safe-area-inset-left));gap:16px;transition:opacity .35s}
+#opening[data-quiet=true] .filmNav:not(:focus-within){opacity:0;pointer-events:none}
+#opening[data-quiet=true] .filmNav:not(:focus-within) button{pointer-events:none}
+.pBack{gap:8px;min-height:38px;padding:0 14px;background:#080e19b5;backdrop-filter:blur(12px);border:1px solid #ffffff47;border-radius:7px;letter-spacing:.08em}
+.pBack svg{width:16px}
+.filmNav span{letter-spacing:.13em;color:#e3ebf7;font-size:12px;text-shadow:0 2px 8px black}
+#pEnd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(ellipse at 65% 40%,#0b152166,#02050df5),#0008}
+#pEnd h2{font-size:clamp(25px,3.75vw,72px);margin:0 0 .25em;letter-spacing:.14em;font-weight:560}
+#pEnd>div{display:flex;gap:14px}
+#pEnd button{border:1px solid #ffffff50;padding:12px clamp(15px,2vw,40px);border-radius:6px;background:#0a1019a1;display:flex;align-items:center;gap:10px;font-size:clamp(12px,1vw,18px);letter-spacing:.08em}
+#pEnd #pNext{background:#ffbd8a;color:#101419;border-color:#ffbd8a}
+#pEnd #pNext:hover{background:#ffe6d2}#opening:has(#pEnd:not([hidden])) #filmControls{display:none}
+#orbitHome{order:-1;color:#ffe4c8}
+#pLoadBack{position:fixed;z-index:40;top:24px;left:var(--edge)}
+body:not([data-phase=orbit]) #pLoadBack,#loading[hidden]+#pLoadBack{display:none}
+#loading{font-size:clamp(12px,1.4vw,19px);text-align:center;padding:10vw;background:radial-gradient(ellipse at 55% 73%,#122233,#05080f 70%)}
+#loading:before{content:'';width:45px;height:45px;border:1px solid #bbdbff47;border-top-color:#ffc08a;border-radius:50%;margin:0 auto 28px;animation:pSpin 1.4s linear infinite}
+@keyframes pSpin{to{transform:rotate(360deg)}}
+@media(max-width:990px){#orbitHome span{display:none}}
+@media(max-width:500px){.filmNav span{display:none}.pBack{font-size:12px;min-height:34px}}
+@media(max-height:460px){.filmNav{top:10px}#pEnd{gap:10px}}
+</style><style>
+#opening{--rail:clamp(18px,3.25vw,86px);--heat:#ffc28d;--ash:#bacde1;background:#0c1827;touch-action:none;color:#f3f7fc;font-variant-numeric:tabular-nums}
+#lvView,#lvView canvas,#lvShade{position:absolute;inset:0;width:100%;height:100%;outline:none;touch-action:none;display:block}
+#lvView{cursor:grab}#lvView:active{cursor:grabbing}
+#lvShade{pointer-events:none;background:linear-gradient(#020916b3,transparent 21%,transparent 55%,#01071214 65%,#010711e8 91%,#030915fc)}
+.lvHeader,#lvFoot,#lvClock,#lvTitle{position:absolute;left:var(--rail);right:var(--rail);text-shadow:0 2px 8px #081325a6;pointer-events:none}
+.lvHeader,.lvMark,#lvTools,#lvTools button,.lvTransport,.lvInstruments,.lvMetrics,#lvIgnite{display:flex;align-items:center}
+.lvHeader{top:max(3.45vh,env(safe-area-inset-top));gap:20px}
+.lvHeader button{min-height:36px;letter-spacing:.07em;font-size:12px}
+#lvTools{margin-left:auto;gap:8px}
+#lvTools button,.lvHeader .pBack,#lvScale{border:1px solid #e7f2ff47;border-radius:7px;background:#06101ea1;backdrop-filter:blur(14px);color:#f8fbff;padding:0 10px;gap:7px}
+#lvTools button:hover,.lvHeader .pBack:hover,#lvScale:hover{border-color:#f7d2a2;color:var(--heat)}
+#lvTools #lvGuide[aria-pressed=true]{color:#ffd9b1;border-color:#ffd2ab85}
+#lvTools #lvNext{padding:0 14px;background:#e7eff5eb;color:#101922;border-color:transparent}
+#lvTools #lvNext:hover{background:#ffe3c8}
+.lvMark{color:#dfe8ed;letter-spacing:.16em;font-size:13px}.lvMark b{font:500 14px var(--mono);color:var(--heat)}
+#lvTitle,#lvClock{top:calc(7vh + 40px);right:auto}
+#lvTitle>div{font-size:11px;letter-spacing:.18em;color:#f5e4cf;display:flex;align-items:center;gap:10px}
+#lvTitle i{width:24px;height:2px;background:#ffab68}#lvTitle em{opacity:.65;font:11px var(--mono)}
+#lvTitle h2{font-size:clamp(30px,3.15vw,74px);font-weight:570;margin:9px 0;letter-spacing:.08em;line-height:1.26}
+#lvStatus,#lvRate{font-size:clamp(12px,.91vw,19px);color:#edf5fa;letter-spacing:.1em}
+#lvClock{left:auto;right:var(--rail);text-align:right}
+#lvTime{font:500 clamp(19px,1.6vw,38px) var(--mono);letter-spacing:.055em;margin-bottom:6px}
+#lvRate{font-size:12px}
+#lvFoot{bottom:max(2.45vh,env(safe-area-inset-bottom),12px);--dial:clamp(107px,min(10.8vw,18.5vh),194px)}
+.lvInstruments{justify-content:center;gap:clamp(12px,2.65vw,61px);margin-bottom:2px}
+.lvMetrics{flex:1;justify-content:space-evenly;padding:12px 0;position:relative;gap:6px;max-width:44%;background:linear-gradient(90deg,#08111d27,#101e30aa);border-block:1px solid #d3e4ed2e;border-radius:2px 16px 16px 2px}
+.lvRight{background:linear-gradient(90deg,#101e30aa,#08111d27);border-radius:16px 2px 2px 16px}
+.lvMetrics>div{white-space:nowrap;text-align:left;font-family:var(--mono);width:28%;padding-left:1vw}
+.lvMetrics label{display:block;color:#c4d4e1;font:clamp(11px,.86vw,19px) var(--font);letter-spacing:.12em;margin-bottom:4px}
+.lvMetrics b{font-size:clamp(17px,1.78vw,43px);font-weight:500;line-height:1.18}
+.lvMetrics small{font-size:clamp(10px,.8vw,18px);color:#c8d4e2}
+.lvLeft>div:first-child label{color:var(--heat)}.lvRight>div:first-child label{color:#9cdaff}
+.lvDial{flex:none;position:relative;width:var(--dial);height:var(--dial);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#162738 46%,#091726dc 65%,#03112480 68%,transparent 70%);box-shadow:0 0 35px #030a1599}
+.lvDial>svg{width:100%;height:100%;position:absolute;inset:0;stroke-width:1.4}
+#lvIgnite{position:relative;flex-direction:column;justify-content:center;width:67%;height:67%;border-radius:50%;background:radial-gradient(circle at 50% 15%,#ff9553 0,#dc5721 61%,#982b13);color:#fff;border:1px solid #ffdab2;box-shadow:0 0 18px #ff651e63,inset 0 0 0 4px #ffffff15;text-shadow:0 1px 5px #611c0b83;gap:4%;transition:filter .22s}
+#lvIgnite:hover{filter:brightness(1.18)}
+#lvIgnite:active{transform:scale(.96)}
+#lvIgnite[disabled]{filter:grayscale(.85)}
+#lvIgnite svg{width:30%;height:30%;stroke-width:1.75}
+#lvIgnite strong{font-size:calc(var(--dial)*.12);font-weight:600;letter-spacing:.12em;padding-left:.12em}
+#lvIgnite[data-play=true]{background:linear-gradient(#213445,#12202d);box-shadow:inset 0 0 0 4px #ffffff0b;border-color:#afc7d6a3}
+.lvTransport{gap:clamp(8px,1.35vw,30px);padding-top:1px}
+.lvTransport>button{width:28px;height:33px;display:grid;place-items:center}
+#lvScale{height:33px;width:84px;font:12px var(--font);pointer-events:auto}
+.lvTrack{flex:1;position:relative;height:54px;min-width:0;margin:0 10px}
+#lvSeek{position:absolute;bottom:0;left:0;width:100%;margin:0;height:24px;appearance:none;touch-action:none;background:linear-gradient(90deg,#ffbf86 var(--done),#b4c9df50 var(--done)) center/100% 2px no-repeat}
+#lvSeek::-webkit-slider-thumb{appearance:none;width:8px;height:14px;border-radius:2px;background:#ffdeac;box-shadow:0 0 11px #ffb25e}
+#lvSeek::-moz-range-thumb{width:8px;height:14px;background:#ffdeac}
+#lvChapters{position:absolute;inset:0 4px 12px}
+@media(min-width:691px) and (max-width:1180px){#lvChapters button[data-i="07"]{letter-spacing:0;padding-inline:0;font-size:0}#lvChapters button[data-i="07"]:before{content:"展翼";font-size:11px}#lvChapters button:not([data-i="07"]){letter-spacing:0;padding-inline:0;font-size:10px}}
+#lvChapters button{position:absolute;top:0;transform:translateX(-50%);padding:6px 5px 10px;white-space:nowrap;font-size:clamp(11px,.88vw,18px);letter-spacing:.08em;color:#ccd7e1;text-shadow:0 2px 4px #0007}
+#lvChapters button:after{content:'';width:2px;height:6px;background:#c6d3df;position:absolute;top:39px;left:50%;pointer-events:none}
+#lvChapters button[aria-current],#lvChapters button:hover{color:#ffca93}
+#lvChapters button[aria-current]:after{background:#ffbb73}
+#lvTip{position:absolute;bottom:50px;transform:translateX(-50%);border:1px solid #dcecff40;border-radius:5px;white-space:nowrap;font-size:12px;padding:7px 11px;background:#061222ed}
+#lvInfo{pointer-events:auto;touch-action:pan-y}#lvInfo p{line-height:1.8}#lvInfo a{color:#ffcd99}
+#lvLoading{position:absolute;inset:0;display:grid;place-content:center;background:#051121;letter-spacing:.14em;color:#def0ff;pointer-events:none}
+.lvHeader{z-index:2}
+@media(max-width:1060px){.lvInstruments{gap:6px}.lvMetrics>div{padding:0;width:auto}.lvMetrics b{font-size:16px}.lvMetrics small{font-size:10px}.lvMetrics{padding:9px 0}.lvTransport{gap:4px}.lvTrack{margin-inline:16px}}
+@media(max-width:850px){.lvMark{display:none}.lvMetrics>div:last-child{display:none}.lvMetrics{max-width:42%}.lvHeader{gap:6px}#lvTools button,.lvHeader .pBack{padding:0 8px;min-height:32px}.lvTrack{margin-inline:8px}#lvChapters button{letter-spacing:0;font-size:10px}#lvTools{gap:4px}#lvTitle h2{font-size:26px}}
+@media(max-width:690px){
+ #opening{--rail:14px}#lvTitle,#lvClock{top:75px}#lvTitle>div{font-size:9px;letter-spacing:.06em;gap:6px}#lvTitle h2{font-size:24px}#lvStatus,#lvRate{font-size:10px;letter-spacing:0}#lvTime{font-size:14px}
+ #lvTools button,#lvTools #lvNext,.lvHeader .pBack{padding:0 7px;font-size:10px}.lvHeader .pBack span{display:none}
+ #lvFoot{--dial:91px}.lvMetrics{background:none;border:0;flex-direction:column;align-items:flex-start;gap:7px}
+ .lvMetrics label{margin:0;font-size:10px}.lvMetrics b{font-size:16px}.lvRight{align-items:flex-end}.lvRight>div{text-align:right}
+ #lvScale{width:68px;height:30px;font-size:10px;padding:0 4px}#lvChapters button{font-size:0;width:10%;padding:10px 0}
+ #lvChapters button:before{content:attr(data-i);font:11px var(--mono)}#lvChapters button:after{top:36px}
+ .lvTrack{height:51px;margin-inline:4px}.lvTransport>button{width:20px}.lvHeader{top:18px}
+}
+@media(max-width:390px){#lvGuide span,#lvNext svg{display:none}#lvTitle>div{letter-spacing:0}#lvTitle h2{font-size:20px}}
+@media(max-height:570px) and (min-aspect-ratio:6/5){
+ .lvHeader{top:9px}#lvTitle,#lvClock{top:52px}#lvTitle h2{font-size:23px;margin:5px 0}#lvTitle>div,.lvMark{display:none}
+ #lvFoot{--dial:75px;bottom:3px}.lvTrack{height:44px}#lvChapters button:after{top:29px}.lvMetrics{flex-direction:row;justify-content:space-around;padding:5px}.lvMetrics b{font-size:14px}.lvMetrics label{font-size:10px}
+ #lvIgnite strong{font-size:10px}.lvInstruments{margin-bottom:0}.lvTransport{padding:0}.lvHeader button{min-height:29px}
+}
+#lvPicker{display:none}
+#lvCamera,#lvPicker{border:1px solid #e7f2ff47;background:#08111dbb;backdrop-filter:blur(12px);border-radius:6px;font:12px var(--font);padding:0 9px;height:36px;color:#f6f8fb}
+#lvTools option,#lvPicker option{background:#0c1521}
+#lvShot{display:none}
+#lvShade{background:linear-gradient(180deg,#030a17a3,transparent 18%,transparent 64%,#01050b12 69%,#010610c9 82%,#02070eff 97%)}
+#lvFoot{bottom:max(1.5vh,env(safe-area-inset-bottom),9px);--dial:clamp(96px,min(9.2vw,15.3vh),162px)}
+.lvMetrics{border:0;background:none;max-width:40%;padding:5px 0;justify-content:space-between}
+.lvMetrics>div{width:auto;min-width:22%;padding:0}
+.lvMetrics b{font-size:clamp(17px,1.68vw,39px);font-weight:400;letter-spacing:.01em}
+.lvMetrics label{font-size:clamp(10px,.82vw,18px)}
+.lvInstruments{justify-content:space-around;gap:18px}
+.lvDial{background:radial-gradient(circle,#030915ba 55%,#02081361 71%,transparent 72%);box-shadow:none}
+#lvIgnite{width:62%;height:62%;background:radial-gradient(circle at 62% 23%,#ec7943,#ca401e 75%);border:1px solid #ffa67b;box-shadow:0 0 15px #ea4c1c54,inset 0 0 0 3px #fcaa7826}
+#lvIgnite[data-play=true]{background:#06101a9c;box-shadow:none}
+#lvIgnite strong{font-size:clamp(11px,1vw,19px)}
+#lvHeader,#lvTitle,#lvClock{text-shadow:0 2px 6px #0007,0 0 22px #0a142b6e}
+#lvTitle h2{font-size:clamp(25px,2.55vw,54px);font-weight:550}
+#lvTitle{top:calc(6.3vh + 37px)}
+#lvTitle>div{letter-spacing:.11em}
+.lvTrack{height:49px}#lvChapters button:after{top:34px}
+#lvMarker{position:absolute;bottom:22px;right:2px;font:10px var(--mono);letter-spacing:.08em;color:#9dacba}
+@media(min-width:980px){.lvMetrics{border-bottom:1px solid #ffffff35;padding-bottom:12px}.lvRight{text-align:right}.lvRight>div{text-align:right}}
+@media(max-width:980px){.lvMark{display:none}.lvHeader{gap:4px}#lvCamera{height:32px;font-size:11px}#lvMarker{display:none}}
+@media(max-width:760px){#lvScale{width:65px}.lvTransport{gap:6px}}
+@media(max-width:690px){
+ #lvPicker{display:block;padding:0 4px;width:82px;font-size:11px;height:29px}
+ #lvCamera{padding:0 3px;width:77px;font-size:10px}
+ #lvChapters button{font-size:0;top:8px;height:24px;width:6%}#lvChapters button:after{top:23px;height:4px}#lvChapters button:before{display:none}
+ .lvTrack{height:44px}#lvGuide span,#lvNext svg,#lvFull{display:none!important}
+ #lvTitle h2{font-size:22px;margin:6px 0}
+ #lvTitle{top:70px}
+ .lvInstruments{gap:4px}#lvFoot{--dial:86px;bottom:max(9px,env(safe-area-inset-bottom))}
+ .lvMetrics{width:31%;padding:0}.lvMetrics b{font-size:15px}
+ #lvTools button{min-width:30px}#lvTools{gap:5px}
+}
+@media(max-width:370px){#lvTools{gap:3px}#lvTools button,.lvHeader .pBack{min-height:29px;min-width:28px;padding:0 5px}#lvTools #lvNext{padding:0 5px}#lvCamera{width:67px;height:29px}#lvTitle>div{display:none}#lvTitle{top:68px}#lvTitle h2{font-size:18px}#lvFoot{--dial:76px}}
+@media(max-height:570px) and (min-aspect-ratio:6/5){
+ #lvTitle{top:51px}#lvTitle h2{font-size:20px;margin:2px 0 6px}#lvTitle>div{display:none}
+ #lvClock{top:51px}#lvFoot{bottom:2px;--dial:69px}.lvTrack{height:42px}#lvChapters button:after{top:27px}
+ .lvMetrics b{font-size:14px}#lvIgnite strong{font-size:9px}
+}
+
+#lvCamera,#lvPicker,#lvTools>*,#lvScale,.lvTransport button,#lvSeek{pointer-events:auto}
+#lvSun:hover{color:#ffc88a;border-color:#e4b78173}
+@media(max-width:385px){#lvTools #lvHelp{display:none}#lvTools #lvSun{padding:0 4px}.lvHeader{left:10px;right:10px}#lvTools{gap:3px}}
+</style><style>
+#lvHeatKey{margin-top:14px;width:clamp(105px,13vw,210px);text-shadow:0 1px 5px #010912}
+#lvHeatKey i{display:block;height:5px;width:100%;background:linear-gradient(90deg,#172748,#235ae1 25%,#1ccecc 43%,#f6b533 64%,#ff4b0a 79%,#ffefca);position:relative;border-radius:3px}
+#lvHeatKey i:after{position:absolute;content:"";width:2px;height:11px;left:var(--warm);top:-3px;background:#fff;box-shadow:0 0 3px #000}
+#lvHeatKey small{padding-top:6px;color:#e1ebf6;display:flex;justify-content:space-between;font-size:11px;font-weight:500}
+#lvHeatKey[hidden]{display:none}
+@media(max-width:520px){#lvStatus{font-size:10px}.lvHeader #lvCamera{width:78px}#lvHeatKey small{font-size:9px}}
+
+
+#lvTitle #lvHeatKey{display:block;letter-spacing:.02em}
+#lvTitle #lvHeatKey[hidden]{display:none}
+#lvTitle #lvHeatKey i{display:block;width:100%;height:5px;background:linear-gradient(90deg,#172748,#235ae1 25%,#1ccecc 43%,#f6b533 64%,#ff4b0a 79%,#ffefca)}
+#lvTitle #lvHeatKey small{white-space:nowrap;line-height:1.4}
+#lvTitle #lvHeatKey span{font-size:inherit}
+</style><style>#lvTitle{isolation:isolate;text-shadow:0 1px 5px #051323e6}#lvTitle:before{content:"";position:absolute;inset:-76% -82% -68% -91%;background:radial-gradient(ellipse,rgba(3,12,25,.57),rgba(3,12,25,.27) 36%,transparent 71%);z-index:-1;pointer-events:none}#lvClock{text-shadow:0 1px 6px #04112a}</style><style>#portal,#workshop,#stageGK{position:fixed;inset:0;overflow:hidden;z-index:106;user-select:none;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:#f5f8ff;letter-spacing:0;font-weight:400;pointer-events:none;outline:none;--tint:#ffd096;--edgeG:clamp(20px,5.6vw,156px)}
+#stageGK{z-index:104;pointer-events:auto;touch-action:none;background:#010408}#stageGK canvas{width:100%;height:100%;cursor:grab;touch-action:none;display:block}
+#portal [hidden],#workshop [hidden],#portal[hidden],#stageGK[hidden],#workshop[hidden]{display:none!important}
+:is(#portal,#workshop) button{display:inline-flex;align-items:center;justify-content:center;gap:.6em;color:inherit;pointer-events:auto;cursor:pointer;background:none;border:0;border-radius:0;font:inherit;padding:0;transition:color .16s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+:is(#portal,#workshop) button:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+:is(#portal,#workshop) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6;flex:none}
+#portal .gBrand{position:absolute;top:5.2%;left:var(--edgeG);display:flex;align-items:center;gap:.62em;font-size:clamp(17px,1.36vw,32px);font-weight:600;letter-spacing:.14em}
+#portal .gBrand svg{width:2.55em;height:2.05em}
+#portal #pFull{position:absolute;top:5.2%;right:var(--edgeG);width:42px;height:42px;border:1px solid #bedaf32e;background:#0d162346;border-radius:50%;color:#e0ebfb}
+#portal #pFull:hover{background:#adc9ff24}
+#gHero{position:absolute;left:var(--edgeG);top:35%;transform:translateY(-26%);text-shadow:0 4px 38px #000b}
+#gHero h1{margin:0;font-size:min(5.95vw,12vh);line-height:1.25;white-space:nowrap;color:#fff;letter-spacing:-.025em;font-weight:750;-webkit-text-stroke:.012em}
+#gHero h1 span{font-family:Arial;padding:0 .1em;vertical-align:.045em;font-weight:500}
+#gHero p{margin:2.9vh 0 0;font-size:min(1.7vw,4.3vh);font-weight:400;letter-spacing:.27em;color:#dce6f1;display:flex;align-items:center;gap:1em}
+#gHero p:before{content:"";height:2px;width:2em;background:#ffab6a;box-shadow:0 0 12px #ff884d66}
+#gActions{display:flex;gap:1vw;position:absolute;left:var(--edgeG);bottom:15.5%}
+#portal #gActions button,#portal #pInspect{border:1px solid #d6ebff50;backdrop-filter:blur(18px);background:linear-gradient(115deg,#142031de,#060c18a1);border-radius:12px;box-shadow:0 8px 26px #0004,inset 0 1px #ffffff0e;--accent:#9fd2ff}
+#portal #gActions button{font-size:clamp(16px,min(1.42vw,3.4vh),36px);font-weight:600;padding:0 1.26em;width:15.7vw;min-width:10em;height:clamp(56px,5.1vw,136px);justify-content:flex-start}
+#portal #gActions #pLaunch{--accent:#ffc18d;background:linear-gradient(115deg,#38251ceb,#161418a1);border-color:#f1c19763}
+#portal #gActions svg{width:1.75em;height:1.75em;color:var(--accent)}
+#portal i{display:block;width:.49em;height:.49em;transform:rotate(-45deg);border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;margin-left:auto}
+#portal #pInspect{position:absolute;left:77%;top:78%;transform:translate(-50%,-50%);font-size:clamp(14px,1.03vw,24px);border-radius:32px;padding:.75em 1.25em;gap:.68em;background:#040d1cbd;--accent:#ffd096}
+#portal #pInspect svg{color:var(--tint)}
+#portal #gActions button:hover,#portal #gActions #pLaunch:hover,#portal #pInspect:hover,#portal[data-hover=true] #pInspect{border-color:var(--accent);box-shadow:0 0 25px #e5eeff25,inset 0 0 24px #fffbf119}
+#workshop{--pad:clamp(16px,2.7vw,90px);--top:clamp(60px,9vh,110px);--lg:clamp(18px,1.35vw,32px);--body:clamp(13px, .95vw,22px);--list:clamp(208px,16vw,430px);--info:clamp(268px,21vw,550px);font-size:var(--body)}
+#gNav{position:absolute;inset:0 0 auto;height:var(--top);display:flex;align-items:center;padding:0 var(--pad);gap:1.4em;background:linear-gradient(#050b14ba,transparent);z-index:4}
+#workshop #gNav>span{font-size:1.17em;letter-spacing:.09em;font-weight:bold;border-left:1px solid #ffffff40;padding-left:1.2em}
+#workshop #gDirectory{display:none}
+#workshop #gBack,#workshop #gDirectory{color:#c3d3e0;height:36px}#workshop #gBack:hover,#workshop #gDirectory:hover{color:white}
+#workshop .gPlate,#workshop .gSeg{border:1px solid #98c0ea38;border-radius:14px;background:#091320dc;box-shadow:0 10px 32px #0002;backdrop-filter:blur(15px);pointer-events:auto}
+#workshop .gSeg{display:flex;gap:3px;padding:4px;border-radius:11px}
+#workshop .gSeg button{font-weight:500;height:2.55em;padding:0 1.58em;color:#b7c8db;border-radius:7px}
+#workshop .gSeg button:hover,#workshop #gList button:hover{color:#fff;background:#233345}
+#workshop .gSeg button[aria-pressed=true]{background:#28394a;color:#fff;box-shadow:0 1px 4px #0003}
+#workshop #gModes button[aria-pressed=true]{background:#f8d5a4;color:#231a13;font-weight:650}
+#gTabs{position:absolute;left:50%;transform:translateX(-50%)}
+#gIndex,#gInfo{position:absolute;top:calc(var(--top) + 2vh);padding:1.3em}
+#gIndex{left:var(--pad);width:var(--list);bottom:5vh;display:flex;flex-direction:column;gap:1em;z-index:3}
+#gIndex .gFind{display:flex;align-items:center;color:#8ba0b9;gap:.6em;border-bottom:1px solid #ffffff26;padding-bottom:.8em}
+#gSearch{margin:0;border:0;background:none;color:#fff;font:inherit;padding:0;width:100%;outline:none}
+#gSearch::placeholder{color:#9fb1c4}
+#gList{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -.75em;scrollbar-width:thin;scrollbar-color:#607fa26e transparent;padding-right:3px}
+#gList h3{color:#95aabe;font-size:.86em;letter-spacing:.13em;margin:1.4em .76em .55em;display:flex;align-items:center;gap:10px;font-weight:500}
+#gList h3:first-child{margin-top:0}
+#gList h3:after{content:'';flex:1;height:1px;background:#b4d5ff1c}
+#workshop #gList button{white-space:normal;text-align:left;justify-content:flex-start;padding:.58em .65em;line-height:1.5;gap:.78em;color:#dae4f0;border-radius:7px;width:100%}
+#workshop #gList button:before{content:"";width:5px;height:5px;border:1px solid #869cb4;border-radius:50%;flex:none}
+#workshop #gList button[aria-current=true]{color:#ffd7a2;background:#b3834a26}
+#workshop #gList button[aria-current=true]:before{background:#ffd39c;border-color:#ffd39c;box-shadow:0 0 10px #ffbc74}
+#gInfo{right:var(--pad);width:var(--info);max-height:78vh;overflow:auto;padding:1.6em;line-height:1.74}
+#gInfo h2{font-size:var(--lg);line-height:1.4;font-weight:600;color:#fff;margin:.5em 0 .55em;letter-spacing:.03em}
+#gInfo small{color:var(--tint);font-weight:500;font-size:.92em}
+#gInfo p{color:#bdcce0;font-size:1em;margin:.65em 0}
+#gInfo dl{margin:1.2em 0 0;display:grid;grid-template-columns:auto 1fr;gap:.6em 0}
+#gInfo dt{color:#8ea4ba}#gInfo dd{text-align:right;color:#f5f8ff;margin:0;font-variant-numeric:tabular-nums}
+#gInfo .gSpec{border-top:1px solid #abc8db36;padding-top:1em;color:#b4daff;font-size:.94em;margin:1em 0 0}
+#gInfo .gRow{display:flex;gap:.65em;margin-top:1.2em}
+#workshop #gInfo .gRow button{flex:1;padding:.53em .1em;border-radius:7px;background:#152738;border:1px solid #7396ba50}
+#workshop #gInfo .gRow button:hover{border-color:#ffd09c}
+#workshop #gInfo .gRow button:first-child{color:#ffdbaf}
+#gFoot{position:absolute;bottom:4.8vh;left:calc(50% + (var(--list) - var(--info)) / 2);transform:translateX(-50%);display:grid;justify-items:center;gap:.9em}
+#gTools,#gRange{display:flex;align-items:center;gap:.7em}
+#workshop #gRange{padding:.74em 1.2em;border-radius:10px;font-size:.92em;color:#c3d4e7;width:100%;justify-content:space-between}
+#gRange input{accent-color:var(--tint);flex:1;min-width:5em;cursor:pointer}#gRange output{color:var(--tint);width:3.4em;text-align:right}
+#workshop #gOptions button{width:2.55em;padding:0}#gOptions svg{height:1.32em;width:1.32em}
+#workshop #gOptions button[aria-pressed=true]{color:var(--tint)}
+#gMarks{position:absolute;inset:0}
+#workshop #gMarks button{font-size:.92em;color:#dfeefd;position:absolute;left:0;top:0;padding:.38em .68em;background:#071421df;border:1px solid #a2b8cb61;border-radius:6px;line-height:1.3;box-shadow:0 3px 9px #01061266}
+#workshop #gMarks button:hover,#workshop #gMarks button[data-picked=true]{color:#ffe2b9;border-color:#ffd496}
+#gMarks i{position:absolute;height:1px;transform-origin:0 0;top:0;left:0;background:#a4c8e5ad;box-shadow:0 0 4px #000b}
+#gMarks i:before{content:"";position:absolute;width:6px;height:6px;top:-3px;left:-3px;box-shadow:0 0 0 1px #071124,0 0 0 4px #80c5ff5c;border-radius:50%;background:#cff4ff}
+#gMarks i[data-picked=true]:before{background:#ffdfa6;box-shadow:0 0 0 1px #24180b,0 0 0 4px #f09c3169}
+@media(max-width:1040px){
+ #workshop{--pad:18px;--list:184px;--info:236px}#gInfo{padding:1em}#workshop .gSeg button{padding:0 1em}
+ #gActions{gap:12px}#portal #gActions button{min-width:9.7em}}
+@media(max-width:890px),(max-height:560px){
+ #workshop{--top:58px;--list:0px}#workshop #gDirectory{display:inline-flex;margin-left:auto}#gIndex{width:min(280px,84vw);display:none;bottom:2vh;background:#091320fc!important}#gIndex.gOpen{display:flex}
+ #gNav>span{display:none}#gFoot{bottom:3vh}#workshop .gSeg button{padding:0 .76em}#workshop #gOptions button{width:2.3em}
+ #gHero{top:33%}#portal #gActions button{font-size:clamp(12px,1.8vw,16px);min-height:38px;height:3.4em}
+ #gInfo{max-height:calc(100% - 80px)}#portal #pInspect{font-size:12px}
+}
+@media(max-aspect-ratio:1/1){
+ #portal .gBrand,#portal #pFull{top:3.3%}#portal #pFull{width:34px;height:34px}
+ #gHero{top:13.5%;left:50%;transform:translateX(-50%);text-align:center}
+ #gHero h1{font-size:min(10.5vw,7vh)}#gHero p{font-size:min(3.9vw,2.75vh);justify-content:center;margin-top:1.3vh}
+ #gHero p:before{display:none}#gActions{left:50%;transform:translateX(-50%);bottom:6vh;gap:3vw}
+ #portal #gActions button{font-size:clamp(13px,3.6vw,21px);min-width:0;width:42vw;padding:0 .84em;height:clamp(44px,7vh,70px)}
+ #portal #pInspect{left:50%;top:80%;font-size:clamp(13px,2.5vw,18px)}
+}
+@media(max-width:680px),(max-aspect-ratio:1/1){
+ #workshop{--info:0px;--list:0px;--pad:12px;--top:58px}#workshop #gDirectory{display:inline-flex;margin-left:auto}
+ #gIndex{width:min(280px,84vw);display:none;bottom:2vh;background:#091320fc!important}#gIndex.gOpen{display:flex}
+ #gNav>span{display:none}#workshop .gSeg button{padding:0 .85em;height:2.4em}#workshop #gOptions button{width:2.2em}
+ #gFoot{bottom:max(10px,2vh)}#gInfo{left:var(--pad);right:var(--pad);top:auto;bottom:calc(max(10px,2vh) + 54px);max-height:24vh;width:auto;padding:1em}
+ #workshop[data-style=explode] #gInfo{bottom:calc(max(10px,2vh) + 105px);max-height:19vh}
+ #gInfo dl{display:none}#gInfo .gSpec{margin:.45em 0 0;padding-top:.45em}#gInfo p{margin:.36em 0;font-size:12px}#gInfo h2{font-size:16px;display:inline;margin-right:8px}#gInfo small{display:block;font-size:11px}#gInfo .gRow{margin-top:.6em}
+ #gInfo[data-overview=true] .gSpec{display:none}#gInfo[data-overview=true]{padding:.76em 1.05em}#workshop #gMarks button{font-size:11px}
+}
+@media(max-width:385px),(max-height:450px){
+ #workshop{font-size:12px}#workshop .gSeg button{padding:0 .62em}
+ #workshop #gOptions button{width:2em}#workshop #gRange{padding:.55em .86em}
+ #portal .gBrand{font-size:13px}#portal #pFull{width:30px;height:30px}#portal #pFull svg{width:15px}
+ #portal #gActions button{font-size:12px}#portal #pInspect{padding:.5em .8em}}
+@media(max-width:680px) and (min-aspect-ratio:4/3){
+ #gInfo{left:auto;top:56px;bottom:auto;max-height:62vh;width:186px}#gFoot{left:35%}
+}
+#workshop #gBack:focus:not(:focus-visible),#workshop #gBack:focus{outline:0}
+#workshop #gBack:focus-visible{box-shadow:0 1px #ffca92}
+#workshop #gMarks button.gDot{width:19px;height:19px;border:1px solid #f1f8ffcc;box-shadow:0 0 0 4px #75d5ff38,0 0 6px #001127;border-radius:50%;background:#071422c9;color:#eca;height:19px;padding:0;font:15px/1 Arial}
+#workshop #gMarks button.gDot:hover{background:#183651}
+#gHero h1{letter-spacing:.007em}
+@media(max-width:680px),(max-aspect-ratio:1/1){
+ #workshop #gInfo[data-overview=false]{padding:.76em 1em}
+ #workshop #gInfo[data-overview=false] h2{font-size:15px}
+ #workshop #gInfo[data-overview=false] .gRow{margin:.2em 0 0;position:sticky;bottom:-.75em;padding:.4em 0;background:#091320}
+ #workshop #gInfo[data-overview=false] .gRow button{padding:.3em .1em}
+}
+#workshop{--tint:#ffd29b;--stageColor:#99e6ff;--body:clamp(13px,.96vw,21px);--info:clamp(290px,21.5vw,500px)}
+#workshop .gPlate,#workshop .gSeg{background:linear-gradient(135deg,#122132f5,#080f1aee);border-color:#9db8d934}
+#workshop #gInfo{padding:1.36em;max-height:84vh;scrollbar-width:thin;scrollbar-color:#58718c70 transparent}
+#gInfo dl{margin:1.25em 0 .8em;font-size:.98em;line-height:1.58;gap:.55em .4em}
+#gInfo dt{color:#99afc6}#gInfo dd{letter-spacing:.02em}
+#workshop #gInfo p{line-height:1.72;margin:.55em 0}
+#workshop #gList button{padding-block:.60em}
+#workshop #gList button[data-animate=true]:after{content:'';width:0;height:0;border-left:6px solid #90c6d9;border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:auto;opacity:.74}
+#workshop #gList button[aria-current=true]:after{border-left-color:#ffd29b}
+#workshop #gList h3{color:#91a8c2}
+#workshop #gInfo h2{letter-spacing:.015em}
+#workshop .gDemos{display:grid;gap:.63em;margin-top:1.3em}
+#workshop #gInfo button.gDemo{width:100%;border:1px solid #7cdef359;line-height:1;padding:.76em .62em;background:linear-gradient(105deg,#17556e7d,#102838c4);color:#a2ebff;border-radius:8px;font-weight:600;gap:.55em}
+#workshop #gInfo button.gDemo.green{color:#9deccc;border-color:#7dffd93d;background:linear-gradient(105deg,#18534972,#0c2b2b8c)}
+#workshop #gInfo button.gDemo svg{width:1.25em;height:1.25em}
+#workshop #gInfo button.gDemo:hover{border-color:currentColor;box-shadow:inset 0 0 22px #88fff315}
+#workshop #gInfo .gRef{padding:.38em 0 1em;margin:0;line-height:1.5;background:none;font-size:.89em;border:none}
+#workshop #gInfo .gRef summary{color:#9eb4c4;font-weight:400;cursor:pointer}
+#workshop #gInfo .gRef a{color:#9adffc;text-decoration:underline;text-underline-offset:3px}
+#workshop .gFade{display:flex;align-items:center;gap:.61em;margin-top:1.4em;font-size:.91em;color:#c4d3e2;white-space:nowrap}
+#workshop .gFade input{accent-color:#adcde3;cursor:pointer;flex:1;width:0;min-width:50px;height:15px}
+#workshop .gFade output{width:2.9em;text-align:right;color:#bed9ed}
+#workshop #gInfo .gRow{margin-top:1em;gap:.35em}
+#workshop #gInfo .gRow button{font-size:.94em}
+#workshop #gInfo .gRow button:last-child{max-width:34%}
+#workshop #gInfo #gDone{color:#d6e5f3;padding:.63em .9em;background:#192737;border:1px solid #91b9d248;border-radius:8px;width:100%}
+#workshop #gInfo #gDone:hover{border-color:var(--stageColor)}
+#workshop #gInfo #gNote{font-size:.87em;color:#9ab3ca;margin:1.1em 0}
+#gSteps{display:grid;gap:.25em;margin-top:1em}
+#workshop #gSteps button{padding:.48em .67em;background:#1123373b;border:1px solid transparent;border-radius:7px;justify-content:flex-start;gap:1.06em;color:#aabac9;line-height:1.4}
+#workshop #gSteps button span{font:inherit;font-size:.88em;font-variant-numeric:tabular-nums;opacity:.79}
+#workshop #gSteps button[aria-current=step]{color:var(--stageColor);background:color-mix(in srgb,var(--stageColor) 9%,#0a141f);border-color:color-mix(in srgb,var(--stageColor) 27%,transparent)}
+#workshop #gSteps button:hover{color:#fff;background:#193246}
+#gPhase{border-top:1px solid #98b6da30;padding-top:1.05em;margin-top:1.08em;color:#d8e3ee;line-height:1.7;min-height:6.2em}
+#gPhase strong{display:none}
+#workshop[data-playing=true] #gFoot{width:min(45vw,660px);bottom:3.5vh}
+#workshop[data-playing=true] #gOptions{position:fixed;right:var(--pad);top:calc((var(--top) - 3em) / 2)}
+#workshop[data-playing=true] #gFoot{transform:none;left:calc(50% + (var(--list) - var(--info)) / 2);translate:-50% 0}
+#workshop[data-playing=true] #gTools{display:none}
+#workshop #gPlayer{display:flex;gap:.76em;padding:.56em .85em;align-items:center;justify-content:center;width:100%}
+#workshop #gRun{border-radius:50%;background:var(--stageColor);height:2.45em;width:2.45em;flex:none;color:#0b1925}
+#workshop #gPlayer button:hover{filter:brightness(1.2)}
+#workshop #gPlayer svg{width:1.32em;height:1.32em}
+#workshop #gSpeed{width:3.3em}
+#gRail{position:relative;flex:1;height:2em;display:flex;align-items:center}
+#gRail i{height:9px;width:1px;position:absolute;top:calc(50% - 4px);pointer-events:none;background:#8eb3ce}
+#workshop #gSeek{appearance:none;width:100%;height:18px;margin:0;padding:0;cursor:pointer;background:transparent;outline-offset:1px}
+#gSeek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--stageColor) 0 var(--pct),#627789 var(--pct) 100%);border-radius:6px}
+#gSeek::-webkit-slider-thumb{appearance:none;margin-top:-5px;border-radius:50%;background:var(--stageColor);height:13px;width:13px;box-shadow:0 0 10px #86dfff80}
+#workshop #gSeek{accent-color:var(--stageColor)}
+#gMarks .gLiveTag{position:absolute;top:0;left:0;font-size:.93em;pointer-events:none;white-space:nowrap;border:1px solid #799bbc55;color:#d6e1ed;background:#0b1929ee;padding:.4em .8em;border-radius:6px}
+#gMarks .gLiveTag[data-on=true]{color:var(--stageColor);border-color:var(--stageColor)}
+#workshop[data-playing=true] #gMarks i:before{width:4px;height:4px;left:-2px;top:-2px;box-shadow:0 0 0 2px #b8e9ff44}
+#workshop[data-playing=true] #gMarks i[data-picked=true]:before{background:var(--stageColor)}
+#workshop #gShortcut{display:none}
+#workshop[data-playing=true] #gShortcut{display:flex;margin-left:auto;align-items:center}
+#workshop[data-playing=true] #gShortcut button{width:2.65em;height:2.55em;color:#aac4da}
+#workshop #gShortcut button[aria-pressed=true]{color:#ffdaaa}
+#workshop #gShortcut svg{width:1.34em;height:1.34em}
+@media(max-width:1100px){#workshop{--info:250px}#workshop #gInfo{padding:1.08em}}
+@media(max-width:890px),(max-height:560px){
+ #workshop[data-playing=true] #gShortcut{display:none}
+ #workshop #gInfo{top:calc(var(--top) + .4em);max-height:calc(100% - var(--top) - 16px)}
+ #workshop[data-playing=true] #gFoot{width:min(52vw,540px)}
+ #workshop #gInfo .gRow button{font-size:.89em}
+}
+@media(max-width:680px),(max-aspect-ratio:1/1){
+ #workshop{--info:0px;--list:0px}
+ #workshop #gInfo{top:auto;padding:.8em 1.08em;max-height:33vh}
+ #workshop #gInfo[data-overview=true] dl{display:none}
+ #workshop #gInfo .gDemos{display:flex;gap:.55em;margin:.57em 0 0;font-size:.93em}
+ #workshop #gInfo button.gDemo{padding:.63em .44em}
+ #workshop #gInfo .gRef{padding:.15em 0 .56em}
+ #workshop #gInfo dl{display:grid;gap:.24em;margin:.4em 0;font-size:.91em}
+ #workshop #gInfo small{display:inline;margin-right:1em}
+ #workshop #gInfo p{margin:.4em 0;line-height:1.51}
+ #workshop #gInfo .gFade{margin-top:.68em}
+ #workshop #gInfo .gRow{margin-top:.24em}
+ #workshop #gInfo .gRow button{padding:.33em}
+ #workshop #gInfo #gNote{margin:.32em 0}
+ #workshop[data-playing=true] #gFoot{width:calc(100vw - 2 * var(--pad));bottom:max(10px,2vh);gap:0}
+ #workshop[data-playing=true] #gInfo{bottom:calc(max(10px,2vh) + 57px);max-height:30vh}
+ #workshop #gPlayer{padding:.47em .71em;gap:.5em}
+ #workshop #gSteps{display:flex;margin-top:.5em;gap:.42em}
+ #workshop #gSteps button{font-size:0;flex:1;justify-content:center;padding:5px 0}
+ #workshop #gSteps button span{font-size:12px}
+ #workshop #gPhase{font-size:12px;border:0;min-height:3.4em;line-height:1.56;margin:.5em 0 .2em;padding:0}
+ #gPhase strong{display:inline;margin-right:.8em;color:var(--stageColor)}
+ #workshop #gInfo #gDone{padding:.32em}
+ #gMarks .gLiveTag{font-size:11px;padding:.3em .4em}
+}
+@media(max-width:680px) and (min-aspect-ratio:4/3){
+ #workshop #gInfo{right:9px;left:auto;top:54px;bottom:6px;width:186px;max-height:calc(100% - 60px)}
+ #workshop #gInfo .gDemos{display:grid}
+ #workshop[data-playing=true] #gFoot{left:calc(50% - 98px);width:calc(100% - 212px)}
+ #workshop[data-playing=true] #gInfo{top:54px;bottom:6px;max-height:calc(100% - 60px)}
+}
+#gInfo #gTime{font-size:.96em;display:flex;align-items:center;gap:1em;justify-content:space-between;line-height:1.8;color:#b4c9dc}
+#gTime b{font-weight:600;color:var(--stageColor);font-variant-numeric:tabular-nums}
+#workshop #gTime+#gNote{margin-top:.27em}
+#workshop #gPhase{min-height:5.1em}
+#workshop #gInfo h2{font-weight:650}
+@media(max-width:680px),(max-aspect-ratio:1/1){
+ #workshop #gInfo #gTime{display:inline-flex;gap:.42em;font-size:11px;line-height:1.45}
+ #workshop #gInfo #gTime+#gNote{margin-left:.89em;display:inline}
+ #workshop #gInfo #gDone{margin-top:.5em}
+ #workshop #gPhase{min-height:3.3em}
+ #workshop[data-playing=true] #gInfo{max-height:34vh}
+}
+@media(max-height:735px) and (min-aspect-ratio:1/1) {
+ #workshop[data-playing=true] #gInfo{padding:1em}
+ #workshop #gSteps{margin-top:.55em}
+ #workshop #gSteps button{padding-block:.3em}
+ #workshop #gInfo #gNote{margin-bottom:.6em}
+ #workshop #gPhase{margin-top:.55em;padding-top:.55em;min-height:4.38em}
+}</style><style>#duet{--dq:#75e5d2;--dqo:#ffbc70;--line:#263847;color:#e4eef6;background:linear-gradient(135deg,#102332,#07121e 53%,#091622);width:min(865px,95vw);max-height:min(880px,94dvh);padding:0;overflow:hidden;border:1px solid #44596c;box-shadow:0 35px 150px #000c;font:13px var(--font);pointer-events:auto;text-align:left}
+#duet[open]{display:flex;flex-direction:column}
+#duet .dqBody{padding:19px 25px 23px;overflow:auto;scrollbar-color:#415666 transparent;overscroll-behavior:contain;min-height:0}
+#duet .dqHead,#duet .dqSpace,#duet .dqActions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#duet .dqHead{padding:19px 26px 11px}
+#duet small{font-size:11px;color:#96b4c6;letter-spacing:.06em}
+#duet h2{font-weight:600;margin:4px 0 0;font-size:22px;letter-spacing:.07em}
+#duet button,#duet select{cursor:pointer;color:inherit;font:inherit;background:#101e2b;border:1px solid #354a5c;border-radius:6px;padding:7px 10px;line-height:1.5;max-width:100%;height:auto;white-space:nowrap}
+#duet :is(button,select):disabled{opacity:.47;cursor:default}
+#duet button:not(:disabled):hover,#duet select:hover{border-color:#7dc6d6;color:white}
+#duet #dqClose{font-size:23px;line-height:1;width:34px;height:34px;padding:0}
+#duet .dqTabs{display:flex;gap:22px;padding:0 25px;border-bottom:1px solid var(--line)}
+#duet .dqTabs button{background:none;border:0;border-radius:0;border-bottom:2px solid transparent;color:#98adbf;padding:8px 0 10px}
+#duet .dqTabs [aria-pressed=true]{color:var(--dq);border-color:currentColor}
+#duet .dqSpace{font-size:12px;color:#99b1c2;line-height:1.6}
+#duet .dqRow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 15px}
+#duet label{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:1 1 auto;color:#99b1c2;font-size:12px;min-width:0}
+#duet select{color:#e9f2f7;font-size:12px;min-width:0;font-variant-numeric:tabular-nums;padding:7px 4px}
+#duet .dqGraph{margin:10px 0 14px;padding:12px 15px;background:#030b13b8;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#duet .dqGraph canvas{cursor:crosshair;display:block;height:clamp(130px,22dvh,217px);width:100%;margin:7px 0;touch-action:pan-y}
+#duet .dqGraph svg{display:block;width:100%;height:auto;max-height:225px}
+#duet .dqMono,#duet td,#duet b{font-variant-numeric:tabular-nums}
+#duet .dqGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#duet .dqGrid div{min-width:0;background:#122333;border-radius:7px;padding:10px 12px}
+#duet .dqGrid b{display:block;margin-top:4px;font:600 18px var(--mono);color:white}
+#duet .dqGrid span{color:#9fb5c6;font-size:11px}
+#duet .dqG,#duet .dqGrid b.dqG,#duet summary{color:var(--dq)}
+#duet .dqI,#duet .dqGrid b.dqI{color:var(--dqo)}
+#duet .dqActions{justify-content:flex-end;margin-top:17px}
+#duet .dqActions button:first-child{background:#16383e;border-color:#306a6c;color:#97ecdf}
+#duet p,#duet details{font:12.5px/1.8 var(--font);color:#b3c6d4;margin:10px 0 0}
+#duet summary{margin:8px 0}
+#duet .dqTable{overflow-x:auto}
+#duet table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+#duet td,#duet th{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);color:#d1e2ed}
+#duet td:first-child,#duet th:first-child{text-align:left}
+#duet th{color:#91aabd;font-weight:400}
+#duet .dqNote{border-left:2px solid var(--dqo);padding:7px 12px;background:#f9b5700b;color:#ebd6ba}
+#duet [hidden]{display:none!important}
+#feed .trace .tiny{gap:3px}
+#feed #dqOpen{font:600 12px var(--font);color:#8cddda;padding:0;cursor:pointer;white-space:nowrap}
+#feed #laser{font-size:10px}
+#feed .filters{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+#feed:not(.mini) .filters{display:grid}
+#feed .filters select{min-width:0;padding-left:4px}
+#feed .plot{height:clamp(59px,9vh,92px)}
+@media(max-width:680px){
+ #duet .dqHead{padding:13px 15px 6px}#duet h2{font-size:18px}#duet .dqBody{padding:12px 13px 16px}
+ #duet .dqTabs{padding:0 14px;gap:17px}#duet .dqGrid{grid-template-columns:repeat(2,1fr)}
+ #duet label{flex:1 1 40%}#duet .dqSpace{gap:3px;font-size:11px}#duet .dqGraph{padding:9px}
+ #duet .dqActions button{font-size:12px}#duet .dqGraph svg{max-height:none}#duet .dqGrid b{font-size:16px}
+ #feed .filters{grid-template-columns:1fr}
+ #feed #dqOpen{font-size:10px}#feed #laser{font-size:9px}#feed .plot{height:51px}
+}
+@media(max-height:650px){#feed .plot{height:42px}#feed .trace{padding-block:3px}}
+
+
+#feed .filters select{width:100%}
+#duet .dqGraph svg{stroke:none}
+#duet .dqGraph svg text{font-weight:400}
+#duet .dqGraph svg circle{pointer-events:all}
+#dqLaunch{white-space:nowrap}
+@media(max-width:940px){#dqLaunch span{display:none}}
+@media(max-width:530px){.tools #dqLaunch svg{width:15px}#dqLaunch{padding:0 5px}}
+@media(max-width:410px){.tools{gap:3px}.tools .bt{min-width:23px;padding-inline:3px}}
+
+@media(max-width:415px){#duet .dqTabs{gap:0;justify-content:space-between;font-size:12px;padding-inline:12px}}
+@media(max-width:490px){#duet .dqTable td,#duet .dqTable th{font-size:10.5px;padding:7px 3px}#duet #dqTrack,#duet #dqCase{font-size:11px}}
+</style><style>#highFlight{position:fixed;inset:0;z-index:100;overflow:hidden;isolation:isolate;user-select:none;outline:none}#highFlight{--rail:clamp(18px,3.25vw,86px);--heat:#ffc28d;--ash:#bacde1;background:#0c1827;touch-action:none;color:#f3f7fc;font-variant-numeric:tabular-nums}
+#hvView,#hvView canvas,#hvShade{position:absolute;inset:0;width:100%;height:100%;outline:none;touch-action:none;display:block}
+#hvView{cursor:grab}#hvView:active{cursor:grabbing}
+#hvShade{pointer-events:none;background:linear-gradient(#020916b3,transparent 21%,transparent 55%,#01071214 65%,#010711e8 91%,#030915fc)}
+.hvHeader,#hvFoot,#hvClock,#hvTitle{position:absolute;left:var(--rail);right:var(--rail);text-shadow:0 2px 8px #081325a6;pointer-events:none}
+.hvHeader,.hvMark,#hvTools,#hvTools button,.hvTransport,.hvInstruments,.hvMetrics,#hvIgnite{display:flex;align-items:center}
+.hvHeader{top:max(3.45vh,env(safe-area-inset-top));gap:20px}
+.hvHeader button{min-height:36px;letter-spacing:.07em;font-size:12px}
+#hvTools{margin-left:auto;gap:8px}
+#hvTools button,.hvHeader .pBack,#hvScale{border:1px solid #e7f2ff47;border-radius:7px;background:#06101ea1;backdrop-filter:blur(14px);color:#f8fbff;padding:0 10px;gap:7px}
+#hvTools button:hover,.hvHeader .pBack:hover,#hvScale:hover{border-color:#f7d2a2;color:var(--heat)}
+#hvTools #hvGuide[aria-pressed=true]{color:#ffd9b1;border-color:#ffd2ab85}
+#hvTools #hvNext{padding:0 14px;background:#e7eff5eb;color:#101922;border-color:transparent}
+#hvTools #hvNext:hover{background:#ffe3c8}
+.hvMark{color:#dfe8ed;letter-spacing:.16em;font-size:13px}.hvMark b{font:500 14px var(--mono);color:var(--heat)}
+#hvTitle,#hvClock{top:calc(7vh + 40px);right:auto}
+#hvTitle>div{font-size:11px;letter-spacing:.18em;color:#f5e4cf;display:flex;align-items:center;gap:10px}
+#hvTitle i{width:24px;height:2px;background:#ffab68}#hvTitle em{opacity:.65;font:11px var(--mono)}
+#hvTitle h2{font-size:clamp(30px,3.15vw,74px);font-weight:570;margin:9px 0;letter-spacing:.08em;line-height:1.26}
+#hvStatus,#hvRate{font-size:clamp(12px,.91vw,19px);color:#edf5fa;letter-spacing:.1em}
+#hvClock{left:auto;right:var(--rail);text-align:right}
+#hvTime{font:500 clamp(19px,1.6vw,38px) var(--mono);letter-spacing:.055em;margin-bottom:6px}
+#hvRate{font-size:12px}
+#hvFoot{bottom:max(2.45vh,env(safe-area-inset-bottom),12px);--dial:clamp(107px,min(10.8vw,18.5vh),194px)}
+.hvInstruments{justify-content:center;gap:clamp(12px,2.65vw,61px);margin-bottom:2px}
+.hvMetrics{flex:1;justify-content:space-evenly;padding:12px 0;position:relative;gap:6px;max-width:44%;background:linear-gradient(90deg,#08111d27,#101e30aa);border-block:1px solid #d3e4ed2e;border-radius:2px 16px 16px 2px}
+.hvRight{background:linear-gradient(90deg,#101e30aa,#08111d27);border-radius:16px 2px 2px 16px}
+.hvMetrics>div{white-space:nowrap;text-align:left;font-family:var(--mono);width:28%;padding-left:1vw}
+.hvMetrics label{display:block;color:#c4d4e1;font:clamp(11px,.86vw,19px) var(--font);letter-spacing:.12em;margin-bottom:4px}
+.hvMetrics b{font-size:clamp(17px,1.78vw,43px);font-weight:500;line-height:1.18}
+.hvMetrics small{font-size:clamp(10px,.8vw,18px);color:#c8d4e2}
+.hvLeft>div:first-child label{color:var(--heat)}.hvRight>div:first-child label{color:#9cdaff}
+.hvDial{flex:none;position:relative;width:var(--dial);height:var(--dial);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#162738 46%,#091726dc 65%,#03112480 68%,transparent 70%);box-shadow:0 0 35px #030a1599}
+.hvDial>svg{width:100%;height:100%;position:absolute;inset:0;stroke-width:1.4}
+#hvIgnite{position:relative;flex-direction:column;justify-content:center;width:67%;height:67%;border-radius:50%;background:radial-gradient(circle at 50% 15%,#ff9553 0,#dc5721 61%,#982b13);color:#fff;border:1px solid #ffdab2;box-shadow:0 0 18px #ff651e63,inset 0 0 0 4px #ffffff15;text-shadow:0 1px 5px #611c0b83;gap:4%;transition:filter .22s}
+#hvIgnite:hover{filter:brightness(1.18)}
+#hvIgnite:active{transform:scale(.96)}
+#hvIgnite[disabled]{filter:grayscale(.85)}
+#hvIgnite svg{width:30%;height:30%;stroke-width:1.75}
+#hvIgnite strong{font-size:calc(var(--dial)*.12);font-weight:600;letter-spacing:.12em;padding-left:.12em}
+#hvIgnite[data-play=true]{background:linear-gradient(#213445,#12202d);box-shadow:inset 0 0 0 4px #ffffff0b;border-color:#afc7d6a3}
+.hvTransport{gap:clamp(8px,1.35vw,30px);padding-top:1px}
+.hvTransport>button{width:28px;height:33px;display:grid;place-items:center}
+#hvScale{height:33px;width:84px;font:12px var(--font);pointer-events:auto}
+.hvTrack{flex:1;position:relative;height:54px;min-width:0;margin:0 10px}
+#hvSeek{position:absolute;bottom:0;left:0;width:100%;margin:0;height:24px;appearance:none;touch-action:none;background:linear-gradient(90deg,#ffbf86 var(--done),#b4c9df50 var(--done)) center/100% 2px no-repeat}
+#hvSeek::-webkit-slider-thumb{appearance:none;width:8px;height:14px;border-radius:2px;background:#ffdeac;box-shadow:0 0 11px #ffb25e}
+#hvSeek::-moz-range-thumb{width:8px;height:14px;background:#ffdeac}
+#hvChapters{position:absolute;inset:0 4px 12px}
+@media(min-width:691px) and (max-width:1180px){#hvChapters button[data-i="07"]{letter-spacing:0;padding-inline:0;font-size:0}#hvChapters button[data-i="07"]:before{content:"采样";font-size:11px}#hvChapters button:not([data-i="07"]){letter-spacing:0;padding-inline:0;font-size:10px}}
+#hvChapters button{position:absolute;top:0;transform:translateX(-50%);padding:6px 5px 10px;white-space:nowrap;font-size:clamp(11px,.88vw,18px);letter-spacing:.08em;color:#ccd7e1;text-shadow:0 2px 4px #0007}
+#hvChapters button:after{content:'';width:2px;height:6px;background:#c6d3df;position:absolute;top:39px;left:50%;pointer-events:none}
+#hvChapters button[aria-current],#hvChapters button:hover{color:#ffca93}
+#hvChapters button[aria-current]:after{background:#ffbb73}
+#hvTip{position:absolute;bottom:50px;transform:translateX(-50%);border:1px solid #dcecff40;border-radius:5px;white-space:nowrap;font-size:12px;padding:7px 11px;background:#061222ed}
+#hvInfo{pointer-events:auto;touch-action:pan-y}#hvInfo p{line-height:1.8}#hvInfo a{color:#ffcd99}
+#hvLoading{position:absolute;inset:0;display:grid;place-content:center;background:#051121;letter-spacing:.14em;color:#def0ff;pointer-events:none}
+.hvHeader{z-index:2}
+@media(max-width:1060px){.hvInstruments{gap:6px}.hvMetrics>div{padding:0;width:auto}.hvMetrics b{font-size:16px}.hvMetrics small{font-size:10px}.hvMetrics{padding:9px 0}.hvTransport{gap:4px}.hvTrack{margin-inline:16px}}
+@media(max-width:850px){.hvMark{display:none}.hvMetrics>div:last-child{display:none}.hvMetrics{max-width:42%}.hvHeader{gap:6px}#hvTools button,.hvHeader .pBack{padding:0 8px;min-height:32px}.hvTrack{margin-inline:8px}#hvChapters button{letter-spacing:0;font-size:10px}#hvTools{gap:4px}#hvTitle h2{font-size:26px}}
+@media(max-width:690px){
+ #highFlight{--rail:14px}#hvTitle,#hvClock{top:75px}#hvTitle>div{font-size:9px;letter-spacing:.06em;gap:6px}#hvTitle h2{font-size:24px}#hvStatus,#hvRate{font-size:10px;letter-spacing:0}#hvTime{font-size:14px}
+ #hvTools button,#hvTools #hvNext,.hvHeader .pBack{padding:0 7px;font-size:10px}.hvHeader .pBack span{display:none}
+ #hvFoot{--dial:91px}.hvMetrics{background:none;border:0;flex-direction:column;align-items:flex-start;gap:7px}
+ .hvMetrics label{margin:0;font-size:10px}.hvMetrics b{font-size:16px}.hvRight{align-items:flex-end}.hvRight>div{text-align:right}
+ #hvScale{width:68px;height:30px;font-size:10px;padding:0 4px}#hvChapters button{font-size:0;width:10%;padding:10px 0}
+ #hvChapters button:before{content:attr(data-i);font:11px var(--mono)}#hvChapters button:after{top:36px}
+ .hvTrack{height:51px;margin-inline:4px}.hvTransport>button{width:20px}.hvHeader{top:18px}
+}
+@media(max-width:390px){#hvGuide span,#hvNext svg{display:none}#hvTitle>div{letter-spacing:0}#hvTitle h2{font-size:20px}}
+@media(max-height:570px) and (min-aspect-ratio:6/5){
+ .hvHeader{top:9px}#hvTitle,#hvClock{top:52px}#hvTitle h2{font-size:23px;margin:5px 0}#hvTitle>div,.hvMark{display:none}
+ #hvFoot{--dial:75px;bottom:3px}.hvTrack{height:44px}#hvChapters button:after{top:29px}.hvMetrics{flex-direction:row;justify-content:space-around;padding:5px}.hvMetrics b{font-size:14px}.hvMetrics label{font-size:10px}
+ #hvIgnite strong{font-size:10px}.hvInstruments{margin-bottom:0}.hvTransport{padding:0}.hvHeader button{min-height:29px}
+}
+#hvPicker{display:none}
+#hvCamera,#hvPicker{border:1px solid #e7f2ff47;background:#08111dbb;backdrop-filter:blur(12px);border-radius:6px;font:12px var(--font);padding:0 9px;height:36px;color:#f6f8fb}
+#hvTools option,#hvPicker option{background:#0c1521}
+#hvShot{display:none}
+#hvShade{background:linear-gradient(180deg,#030a17a3,transparent 18%,transparent 64%,#01050b12 69%,#010610c9 82%,#02070eff 97%)}
+#hvFoot{bottom:max(1.5vh,env(safe-area-inset-bottom),9px);--dial:clamp(96px,min(9.2vw,15.3vh),162px)}
+.hvMetrics{border:0;background:none;max-width:40%;padding:5px 0;justify-content:space-between}
+.hvMetrics>div{width:auto;min-width:22%;padding:0}
+.hvMetrics b{font-size:clamp(17px,1.68vw,39px);font-weight:400;letter-spacing:.01em}
+.hvMetrics label{font-size:clamp(10px,.82vw,18px)}
+.hvInstruments{justify-content:space-around;gap:18px}
+.hvDial{background:radial-gradient(circle,#030915ba 55%,#02081361 71%,transparent 72%);box-shadow:none}
+#hvIgnite{width:62%;height:62%;background:radial-gradient(circle at 62% 23%,#ec7943,#ca401e 75%);border:1px solid #ffa67b;box-shadow:0 0 15px #ea4c1c54,inset 0 0 0 3px #fcaa7826}
+#hvIgnite[data-play=true]{background:#06101a9c;box-shadow:none}
+#hvIgnite strong{font-size:clamp(11px,1vw,19px)}
+#hvHeader,#hvTitle,#hvClock{text-shadow:0 2px 6px #0007,0 0 22px #0a142b6e}
+#hvTitle h2{font-size:clamp(25px,2.55vw,54px);font-weight:550}
+#hvTitle{top:calc(6.3vh + 37px)}
+#hvTitle>div{letter-spacing:.11em}
+.hvTrack{height:49px}#hvChapters button:after{top:34px}
+#hvMarker{position:absolute;bottom:22px;right:2px;font:10px var(--mono);letter-spacing:.08em;color:#9dacba}
+@media(min-width:980px){.hvMetrics{border-bottom:1px solid #ffffff35;padding-bottom:12px}.hvRight{text-align:right}.hvRight>div{text-align:right}}
+@media(max-width:980px){.hvMark{display:none}.hvHeader{gap:4px}#hvCamera{height:32px;font-size:11px}#hvMarker{display:none}}
+@media(max-width:760px){#hvScale{width:65px}.hvTransport{gap:6px}}
+@media(max-width:690px){
+ #hvPicker{display:block;padding:0 4px;width:82px;font-size:11px;height:29px}
+ #hvCamera{padding:0 3px;width:77px;font-size:10px}
+ #hvChapters button{font-size:0;top:8px;height:24px;width:6%}#hvChapters button:after{top:23px;height:4px}#hvChapters button:before{display:none}
+ .hvTrack{height:44px}#hvGuide span,#hvNext svg,#hvFull{display:none!important}
+ #hvTitle h2{font-size:22px;margin:6px 0}
+ #hvTitle{top:70px}
+ .hvInstruments{gap:4px}#hvFoot{--dial:86px;bottom:max(9px,env(safe-area-inset-bottom))}
+ .hvMetrics{width:31%;padding:0}.hvMetrics b{font-size:15px}
+ #hvTools button{min-width:30px}#hvTools{gap:5px}
+}
+@media(max-width:370px){#hvTools{gap:3px}#hvTools button,.hvHeader .pBack{min-height:29px;min-width:28px;padding:0 5px}#hvTools #hvNext{padding:0 5px}#hvCamera{width:67px;height:29px}#hvTitle>div{display:none}#hvTitle{top:68px}#hvTitle h2{font-size:18px}#hvFoot{--dial:76px}}
+@media(max-height:570px) and (min-aspect-ratio:6/5){
+ #hvTitle{top:51px}#hvTitle h2{font-size:20px;margin:2px 0 6px}#hvTitle>div{display:none}
+ #hvClock{top:51px}#hvFoot{bottom:2px;--dial:69px}.hvTrack{height:42px}#hvChapters button:after{top:27px}
+ .hvMetrics b{font-size:14px}#hvIgnite strong{font-size:9px}
+}
+
+#hvCamera,#hvPicker,#hvTools>*,#hvScale,.hvTransport button,#hvSeek{pointer-events:auto}
+#hvSun[aria-pressed=true]{color:#ffc88a;border-color:#e4b78173}
+@media(max-width:385px){#hvTools #hvHelp{display:none}#hvTools #hvSun{padding:0 4px}.hvHeader{left:10px;right:10px}#hvTools{gap:3px}}
+
+#hvHeatKey{margin-top:14px;width:clamp(105px,13vw,210px);text-shadow:0 1px 5px #010912}
+#hvHeatKey i{display:block;height:5px;width:100%;background:linear-gradient(90deg,#172748,#235ae1 25%,#1ccecc 43%,#f6b533 64%,#ff4b0a 79%,#ffefca);position:relative;border-radius:3px}
+#hvHeatKey i:after{position:absolute;content:"";width:2px;height:11px;left:var(--warm);top:-3px;background:#fff;box-shadow:0 0 3px #000}
+#hvHeatKey small{padding-top:6px;color:#e1ebf6;display:flex;justify-content:space-between;font-size:11px;font-weight:500}
+#hvHeatKey[hidden]{display:none}
+@media(max-width:520px){#hvStatus{font-size:10px}.hvHeader #hvCamera{width:78px}#hvHeatKey small{font-size:9px}}
+
+
+#hvTitle #hvHeatKey{display:block;letter-spacing:.02em}
+#hvTitle #hvHeatKey[hidden]{display:none}
+#hvTitle #hvHeatKey i{display:block;width:100%;height:5px;background:linear-gradient(90deg,#172748,#235ae1 25%,#1ccecc 43%,#f6b533 64%,#ff4b0a 79%,#ffefca)}
+#hvTitle #hvHeatKey small{white-space:nowrap;line-height:1.4}
+#hvTitle #hvHeatKey span{font-size:inherit}
+#hvTitle{isolation:isolate;text-shadow:0 1px 5px #051323e6}#hvTitle:before{content:"";position:absolute;inset:-76% -82% -68% -91%;background:radial-gradient(ellipse,rgba(3,12,25,.57),rgba(3,12,25,.27) 36%,transparent 71%);z-index:-1;pointer-events:none}#hvClock{text-shadow:0 1px 6px #04112a}
+#portal #gActions #pHigh{--accent:#8fe0d1;background:linear-gradient(110deg,#143638da,#09191fa6);border-color:#88d7cc57}
+#portal #gActions #pHigh:hover{border-color:var(--accent)}
+@media(min-aspect-ratio:1/1) and (max-width:1140px){#portal #gActions button{min-width:0;width:18.2vw;padding:0 .8em;font-size:min(1.7vw,17px)}}
+@media(max-aspect-ratio:1/1){
+ #gActions{width:92vw;gap:1.45vw}
+ #portal #gActions button{width:auto;flex:1;gap:4px;min-width:0;padding:0 1vw;font-size:clamp(11px,3.13vw,18px);justify-content:center}
+ #portal #gActions button i{display:none}
+ #portal #gActions svg{width:1.46em;height:1.46em}
+}
+#highFlight[hidden],#highFlight [hidden]{display:none!important}
+#hvOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hvTitle,#hvClock{pointer-events:none}
+#hvTelemetry,#hvLab{position:absolute;right:var(--rail);top:calc(7vh + 112px);border:1px solid #c2ddff33;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#07121fd6,#050b14bc);color:#e6eef8;box-shadow:0 8px 38px #01071133;backdrop-filter:blur(13px);pointer-events:auto}
+#hvTelemetry{width:clamp(185px,15vw,340px)}
+#hvTelemetry button,#hvLab button{display:block;text-align:left;pointer-events:auto;border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0}
+#hvTelemetry button{width:100%;padding:9px 13px;font-size:clamp(11px,.84vw,17px)}
+#hvTelemetry #hvMap{color:#c8daeb;font:clamp(10px,.75vw,16px) var(--mono);text-align:center;padding:0 9px 9px}
+#hvPlan{width:100%;height:auto;display:block}
+#hvTelemetry #hvScience{border-top:1px solid #c6e5ff2c}
+#hvScience span{display:flex;align-items:center;gap:7px;line-height:1.95}
+#hvScience i{width:5px;height:5px;border-radius:50%;background:#7b91a7}
+#hvScience b{margin-left:auto;font-weight:400;color:#b3c4d6}
+#hvScience [data-on=true] b{color:#95f0dc}
+#hvScience [data-on=true] i{background:#7affda;box-shadow:0 0 11px #62ffda}
+#hvTelemetry button:hover{background:#a5ddff14}
+#hvLab{width:clamp(283px,22vw,460px);padding:14px 17px;max-height:calc(90dvh - 305px);overflow:auto;touch-action:pan-y;font-size:clamp(12px,.88vw,17px);scrollbar-width:thin;background:#081521ed;z-index:4}
+#hvLab .htTabs{display:flex;gap:17px;border-bottom:1px solid #b3cced33}
+#hvLab .htTabs button{padding:4px 0 10px;color:#adc4dd;border-bottom:2px solid transparent}
+#hvLab .htTabs [aria-pressed=true]{color:#ffce9d;border-bottom-color:currentColor}
+#hvLab #hvClose{float:right;font-size:21px;line-height:1;padding:0 5px}
+#hvLab p,#hvVerdict{line-height:1.7;color:#b4cbdb;font-size:.96em;margin:.8em 0}
+#hvLab h3{font-size:1.07em;font-weight:520;margin:1em 0}
+.htValue{display:flex;justify-content:space-between;line-height:1.95;color:#abc3d9}
+.htValue b{font-weight:500;color:#e9f4ff;font-family:var(--mono)}
+#hvLab .htGo{background:#15333d;border:1px solid #679ba986;padding:7px 9px;color:#a5eee2;border-radius:6px;text-align:center;width:100%}
+.htStack,#hvWord{display:flex;gap:4px}
+.htStack i,#hvWord b{padding:5px 3px;border:1px solid #91bee254;background:#152b42;flex:1;text-align:center;font:inherit;color:#bfddf9;border-radius:4px}
+.htStack i:nth-child(2){flex:3}
+#hvWord .flipped,.htStack i:nth-child(2){color:#ffcf91;border-color:#c7a77e86;background:#462b1a}
+#hvOrbitData{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;margin-top:8px}
+#hvInfo{font-variant-numeric:tabular-nums;padding:0;overflow:hidden}
+#hvInfo[open]{display:flex;flex-direction:column}
+#hvInfo h2{margin:0;padding:16px 48px 13px 22px;font-size:18px;border-bottom:1px solid #829cbc44}
+#hvInfo .exit{right:16px;top:8px;width:36px;height:36px}
+#hvScroll{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:8px 22px 18px;scroll-padding-top:12px;scrollbar-color:#557d91 transparent;scrollbar-width:thin}
+@media(max-width:600px){#hvInfo h2{padding-left:14px}#hvScroll{padding-inline:14px}}
+#hvTankLive{display:block;pointer-events:auto;padding:6px 10px;margin-top:10px;border:1px solid #9eeada55;border-radius:6px;color:#afe8da;text-shadow:none;font:clamp(11px,.84vw,16px) var(--mono);background:#0b1c29ba;letter-spacing:normal;cursor:pointer}
+#hvTankLive:after{content:' ›';color:#89cdc0}
+#hvTankLive:hover{border-color:#87e5d7;background:#123a41dd}
+#hvPrior,#hvMassData{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px;border-block:1px solid #829cbc44;padding-block:8px}
+#hvPrior .htValue,#hvMassData .htValue{gap:10px;font-size:.94em}#hvMassData b{color:#a8e8de}#hvPrior{border-bottom:0}#hvPrior b{color:#ffcd99}
+@media(max-width:720px){#hvPrior,#hvMassData{grid-template-columns:1fr}#hvTankLive{font-size:10px;padding:4px 8px;margin-top:7px}}
+@media(max-height:470px){#hvTankLive{margin-top:5px;padding:3px 6px}}
+#hvChapters button:first-child{transform:none;padding-left:0}
+#hvChapters button:first-child:after{left:0}
+#hvChapters button:last-child{transform:translateX(-50%)}
+@media(max-width:1060px){#hvTelemetry{width:160px}#hvTelemetry button{padding:7px 10px}#hvTitle h2{font-size:24px}}
+@media(max-width:850px){#hvTelemetry{width:148px}#hvMapText{font-size:9px}#hvTools #hvNext{display:none}}
+@media(max-width:690px){
+ #hvTitle{max-width:62vw}#hvStatus{display:block;line-height:1.6;font-size:10.5px}
+ #hvClock{top:70px}#hvRate{font-size:10px}
+ #hvTelemetry,#hvLab{top:auto;bottom:calc(166px + env(safe-area-inset-bottom))}
+ #hvTelemetry{width:151px}#hvScience span{line-height:1.66}
+ #hvLab{max-height:calc(100dvh - 253px)}
+ #hvTelemetry #hvMap{display:none}
+ #hvOrbitData{grid-template-columns:1fr}
+ #hvTitle h2{font-size:19px}
+ #hvTools #hvHelp{display:flex}#hvTime{font-size:13px}
+ #hvChapters button[data-i]{font-size:0}
+ #hvChapters button:last-child{transform:translateX(-50%)}
+}
+@media(max-height:650px){#hvTelemetry #hvMap{display:none}#hvTelemetry{top:auto;bottom:145px}#hvLab{top:55px;max-height:calc(100dvh - 96px)}}
+@media(max-height:480px){#hvTelemetry{bottom:115px;width:141px}#hvTelemetry button{padding:5px 8px}#hvScience span{line-height:1.5}}
+@media(max-width:355px){#hvTools #hvSun{display:none}#hvTitle h2{font-size:16px}#hvTime{font-size:11px}}
+
+
+#hvTelemetry:has(#hvMap[hidden]){background:#030e19a1}
+#hvTelemetry #hvMap[hidden]+#hvScience{border-top:none}
+@media(min-width:691px) and (max-width:1130px){
+ #hvChapters button[data-i]{letter-spacing:0;padding-inline:0;font-size:10px}
+ #hvChapters button[data-i="h7"],#hvChapters button[data-i="h8"]{font-size:0}
+ #hvChapters button[data-i="h7"]:before{content:"巡测";font-size:10px}
+ #hvChapters button[data-i="h8"]:before{content:"近地";font-size:10px}
+}
+@media(max-height:460px) and (min-aspect-ratio:6/5){
+ #hvTelemetry{bottom:116px;top:auto}
+ #hvClock{top:56px}
+ #hvTools #hvHelp{display:flex}
+}
+
+</style><style>#workshop #gInfo .gAudit{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:6px;text-align:left;width:100%;padding:.85em .83em;border:1px solid #6ccfe355;border-radius:9px;background:linear-gradient(118deg,#143349d9,#0c2133aa);margin:.7em 0;color:#e9f9ff;transition:background .18s;cursor:pointer}
+#workshop #gInfo .gAudit:hover{background:#1b435a}
+#gInfo .gAudit em{display:block;font-family:inherit;color:#acd2e1;font-size:.88em;font-style:normal;line-height:1.55}
+#gInfo .gAudit b{font:600 1.28em/1.45 var(--mono,monospace);font-variant-numeric:tabular-nums}
+#gInfo .gAudit small{color:#d3e7f8;font-size:.79em;margin-left:4px}
+#gInfo .gAudit i{font-style:normal;color:#93d6e9;font-size:1.24em}
+#gInfo .gAudit strong{font-size:.86em;font-weight:500;color:#ace9f5}
+#workshop #gInfo .gAudit.sub{padding:.66em .6em;grid-template-columns:auto 1fr auto;font-size:.92em}
+#gInfo .sub strong:nth-child(2){text-align:right}
+#workshop #gInfo[data-overview=true] dl{margin-top:.83em;gap:.42em 0}
+#workshop #gInfo[data-overview=true] .gDemos{margin-top:.9em}
+#gAccount{position:fixed;inset:0;margin:auto;box-sizing:border-box;border-radius:15px;outline:0;border:1px solid #405770;background:linear-gradient(140deg,#102335,#091628 38%,#06101e);color:#e6f1fa;width:min(815px,94vw);height:min(770px,89dvh);max-height:none;padding:0;font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;user-select:text;pointer-events:auto;font-variant-numeric:tabular-nums;box-shadow:0 32px 132px #000d;overscroll-behavior:contain}
+#gAccount::backdrop{background:#010612aa;backdrop-filter:blur(6px)}
+#gAccount *{box-sizing:border-box}
+#gAccount[open]{display:flex;flex-direction:column;overflow:hidden;max-width:none}
+#gAccount header{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;justify-content:normal;align-items:center;gap:0 .6em;padding:1.25em 1.8em 0;border-bottom:1px solid #87bedc33;flex:none}
+#gAccount button,#gAccount summary{cursor:pointer;color:inherit;font:inherit;outline-offset:2px;pointer-events:auto;touch-action:manipulation}
+#gAccount h2{margin:0;font-size:1.12em;letter-spacing:.07em;font-weight:600}
+#gAccount nav{grid-column:1/-1;display:flex;gap:1.85em}
+#gAccount button{border:0;background:none;padding:.9em 0 .74em;color:#a6c4d5;font-weight:500;border-bottom:2px solid transparent}
+#gAccount button[aria-pressed=true]{color:#8fe8f5;border-color:currentColor}
+#gAccount #gExit{grid-row:1;grid-column:2;min-width:1.28em;min-height:1.28em;font-size:1.6em;padding:0;line-height:1}
+#gAccount button:hover,#gAccount summary:hover{color:#ffdaa6}
+#gAccount article{min-height:0;flex:1 1 auto;overflow:auto;scrollbar-width:thin;scrollbar-color:#537890 transparent;padding:1.25em 1.8em 1.75em;overscroll-behavior:contain;touch-action:pan-y}
+#gAccount h3{font-size:1.02em;margin:1.5em 0 .4em;font-weight:550;color:#edf6ff}
+#gAccount p{color:#b5cada;margin:.5em 0 .84em;font-size:.94em;line-height:1.78}
+#gAccount b{font-weight:600}
+#gAccount a{color:#86e1f2;text-decoration:underline;text-decoration-color:#8fe8f550;text-underline-offset:3px}
+#gAccount .gaGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;margin:.15em 0 1.2em}
+#gAccount .gaGrid div{background:#223f564e;border:1px solid #a1d5fb28;padding:.72em 1em;border-radius:8px;color:#a5c3d9;font-size:.91em}
+#gAccount .gaGrid b{display:block;font-size:1.48em;font-family:Consolas,monospace;color:#edf9ff;margin-top:.17em}
+#gAccount .gaGrid div:first-child b{color:#91f0da}
+#gAccount .gaLine{display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) 18% 24%;gap:5px;padding:.62em .5em;line-height:1.45}
+#gAccount .gaLine span:not(:first-child){text-align:right}
+#gAccount details{margin:0;color:inherit;font:inherit;border-bottom:1px solid #85bdde24}
+#gAccount details[open]{background:#142d46aa}
+#gAccount summary{color:#e3effc}
+#gAccount summary span:first-child::before{content:'＋';color:#78c5df;margin-right:.5em}
+#gAccount details[open] summary span:first-child::before{content:'−';display:inline-block;width:1em}
+#gAccount .gaHead{color:#8fb0c7;font-size:.94em;border-bottom:1px solid #91c0dc40}
+#gAccount .gaItem{padding:.38em .6em .48em 1.8em;font-size:.91em;color:#d5eaf8}
+#gAccount .gaItem small{grid-column:1/-1;color:#9eb8d0;font-size:.89em}
+#gAccount .gaTotal{color:#97edda;border-top:1px solid #7fbcdd45}
+#gAccount .gaWarn{background:#da842012;border-left:2px solid #e8b577;color:#f4cca4;padding:.7em 1em;margin:1em 0}
+#gAccount .gaBar{height:7px;display:flex;gap:2px;background:#3b638144;margin:.5em 0 .9em;border-radius:3px;overflow:hidden}
+#gAccount .gaBar i{background:#88dac9}
+#gAccount .gaBar i:nth-child(2){background:#efb878}
+#gAccount .gaTools{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}
+#gAccount .gaTools button{padding:.34em .85em;border-radius:5px;border:1px solid #55728e;font-size:.9em}
+#gAccount .gaTools button[aria-pressed=true]{background:#143449;border-color:currentColor}
+#gAccount #gPlot{display:block;width:100%;height:198px}
+#gAccount #gLegend{display:flex;gap:1.6em;font-size:.93em;justify-content:center}
+#gAccount .gaCite{line-height:1.9;padding:.1em .5em}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #workshop #gInfo .gAudit{margin:.4em 0;padding:.4em .8em}
+ #gInfo .gAudit em{display:inline;margin-right:.44em}#gInfo .gAudit b{font-size:1.03em}
+ #gInfo .gAudit small{display:inline;font-size:.8em}
+ #gAccount{font-size:12px;width:96vw;height:92dvh}#gAccount header,#gAccount article{padding:1em 1em 0}
+ #gAccount nav{gap:.6em;justify-content:space-between}#gAccount article{padding-bottom:1em}
+ #gAccount .gaGrid{gap:.33em}#gAccount .gaGrid div{padding:.44em}
+ #gAccount .gaGrid b{font-size:1.15em}#gAccount .gaLine{grid-template-columns:minmax(0,1fr) 19% 24%}
+ #gAccount #gLegend{gap:.78em}
+}
+@media(max-width:385px){#gInfo .gAudit em{display:block}#gAccount nav{gap:.3em}#gAccount .gaGrid div{min-width:0;padding:.32em}#gAccount .gaGrid b{font-size:1.02em}#gAccount .gaLine{padding-left:.18em;padding-right:.18em}#gAccount .gaItem{padding-left:.75em}}
+</style><style>
+#opening #lvTitle #lrLaunch{display:flex;align-items:center;gap:9px;pointer-events:auto;margin-top:14px;min-height:33px;color:#ffd3a0;padding:4px 10px;border:1px solid #fbb97955;border-radius:6px;letter-spacing:.045em;background:#0b1724cc;font:500 12px/1.45 var(--font);backdrop-filter:blur(12px)}
+#opening #lvTitle #lrLaunch:hover{background:#243444;border-color:#ffcd8c}
+#lrLaunch span{font:12px var(--mono);color:#f2f7fa;padding-left:10px;border-left:1px solid #e8f1fa40}
+#opening #liftReview{background:linear-gradient(133deg,#122539,#091523 42%,#07111d);position:fixed;inset:0;padding:0;margin:auto;max-width:none;max-height:none;width:min(680px,94vw);height:min(705px,91dvh);border:1px solid #425b73;border-radius:16px;box-shadow:0 25px 100px #000a;overflow:hidden;text-align:left;color:#edf5ff;font:14px/1.62 var(--font);font-variant-numeric:tabular-nums;letter-spacing:0;pointer-events:auto;user-select:text}
+#liftReview[open]{display:flex;flex-direction:column}
+#liftReview *{box-sizing:border-box}
+#liftReview::backdrop{background:#01060cc4;backdrop-filter:blur(5px)}
+#liftReview .lrHead{padding:22px 26px 0;flex:none;border-bottom:1px solid #89abcd38}
+#liftReview small{font-size:11px;color:#f6c386;letter-spacing:.12em}
+#liftReview h2{margin:3px 0 9px;font-size:24px;line-height:1.4}
+#liftReview h3{font-size:15px;margin:20px 0 2px}
+#liftReview button{pointer-events:auto;color:inherit;cursor:pointer}
+#liftReview #lrQuit{float:right;font:25px/1.2 Arial;color:#a3bdd1;margin:0 -4px 0 0;width:34px;height:34px}
+#liftReview #lrTabs{display:flex;gap:26px;align-items:end}
+#liftReview #lrTabs button{font-size:14px;padding:8px 0 11px;color:#a8c1d6;border-bottom:2px solid transparent}
+#liftReview #lrTabs button[aria-pressed=true]{color:#ffce91;border-color:#ffbd77}
+#liftReview #lrScroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#476780 transparent;scrollbar-width:thin;padding:20px 26px}
+#liftReview .lrTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#liftReview .lrTiles div{color:#a6c0d5;font-size:12px;background:#8ccfff0a;border:1px solid #81abc638;border-radius:8px;padding:12px 14px}
+#liftReview b{display:block;font:600 21px/1.45 var(--mono);color:#f2f7fc}
+#liftReview .lrTiles div:last-child b{color:#88e7da}
+#liftReview p{font-size:13px;line-height:1.8;color:#bad0df;margin:13px 0}
+#liftReview a{color:#8cdbef;text-decoration:none}
+#liftReview a:hover{text-decoration:underline}
+#liftReview details{border-top:1px solid #92a8bd3d;padding:12px 0 0;margin:16px 0 0;color:#c0d7e9}
+#liftReview summary{cursor:pointer;font-size:13px}
+#liftReview .lrNote{border-left:2px solid #efb878;padding-left:12px;color:#dccab6}
+#lrInstant{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#ddd0b9;margin:18px 0 9px;gap:9px}
+#liftReview .lrRow{display:grid;grid-template-columns:1.14fr repeat(4,1fr);text-align:right;gap:5px;font-size:13px;padding:12px 5px;color:#e4eff8;border-bottom:1px solid #83b8d22d;align-items:center}
+#liftReview .lrRow>span:first-child{text-align:left}
+#liftReview .lrRow small{font-size:11px;letter-spacing:0;color:#8ea9bd;display:block}
+#liftReview .lrRow:first-child{font-size:12px;color:#99b7c9;background:#5db0c60d;padding:8px 5px}
+#liftReview .lrOn{background:linear-gradient(90deg,#69b5dc1a,transparent)}
+#liftReview .lrOn span:first-child{color:#91e9dc}
+#lrCompare .lrRow{grid-template-columns:1.30fr 1fr 1fr .9fr}
+#liftReview .lrFit{margin:17px 0 5px;display:grid;align-items:center;grid-template-columns:34% 1fr;gap:25px}
+#liftReview .lrFit svg{display:block;width:100%;height:auto}
+#liftReview .lrFit b{font-size:25px}
+#liftReview .lrFit p{margin:5px 0 10px;font-size:12px}
+#liftReview label{font-size:12px;color:#c2d7e7}
+#liftReview input{accent-color:#f7bf7c;pointer-events:auto;width:100%;margin:7px 0;touch-action:pan-y}
+#liftReview .lrGo{font-size:13px;color:#85deea;display:inline-block;padding:7px 12px;border:1px solid #5999a780;background:#183e4b5e;border-radius:6px}
+#liftReview .lrGo:hover{background:#1b4453}
+#opening #lvChapters button[data-i="07"]:before{content:none}
+@media(min-width:1031px) and (max-width:1250px){#opening #lvChapters button{font-size:10px;letter-spacing:0;padding-inline:1px}}
+@media(max-width:1030px){#opening #lvPicker{display:block;max-width:105px;height:31px;font-size:11px;padding:0 5px}#opening #lvChapters{display:none}#opening .lvTrack{height:30px}#opening #lvSeek{bottom:3px}}
+@media(max-width:690px){#opening #lvPicker{width:76px;font-size:10px;padding:0 2px}#opening #lvTitle #lrLaunch{font-size:11px;margin-top:9px;gap:6px;min-height:27px;padding:3px 7px}#lrLaunch span{font-size:10px;padding-left:6px}#liftReview .lrHead{padding:14px 13px 0}#liftReview h2{font-size:19px;margin-bottom:3px}#liftReview #lrTabs{gap:0;justify-content:space-between}#liftReview #lrTabs button{font-size:12px;padding:8px 0}#liftReview #lrScroll{padding:13px}#liftReview .lrTiles{gap:4px}#liftReview .lrTiles div{padding:8px 5px;font-size:10px}#liftReview .lrTiles b{font-size:clamp(12px,3.45vw,17px)}#liftReview .lrRow{font-size:11px;padding:10px 0;gap:2px}#liftReview .lrRow small,#liftReview .lrRow:first-child{font-size:10px;padding-inline:0}#liftReview p{font-size:12px}#liftReview .lrFit{gap:12px}#liftReview .lrFit b{font-size:18px}#lrInstant{font-size:11px}}
+@media(max-width:370px){#opening #lvPicker{width:64px}#opening #lvScale{width:51px}#opening #lvTitle #lrLaunch span{display:none}}
+@media(max-height:480px){#opening #lvTitle #lrLaunch{margin-top:5px;min-height:25px}#liftReview .lrHead{padding-top:9px}#liftReview h2{font-size:17px;margin:0}#liftReview .lrHead small{display:none}}
+
+#liftReview #lrSense label{font-size:13px;color:#c4d5e0}#lrRateValue{color:#87e5d7;font-variant-numeric:tabular-nums}#liftReview #lrRate{width:100%;height:22px;margin:4px 0 9px;accent-color:#87e5d7}#liftReview #lrRoom b{font-size:clamp(13px,2.3vw,18px);white-space:nowrap}
+</style><style>
+#ogMission[hidden],#ogReturn[hidden],#ogMission [hidden]{display:none!important}
+body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#feed,#jump){display:none!important}
+#ogMission,#ogReturn{pointer-events:auto;order:9;margin-left:auto;display:flex;align-items:center;gap:clamp(14px,2vw,36px);font-size:12px;color:#abc2d1;line-height:1.15;min-width:0;white-space:nowrap}
+#ogMission>span{display:grid;gap:2px;font-size:10px;min-width:5.5em}
+#ogMission b{color:#edf6ff;font:600 13px/1.07 var(--mono);font-variant-numeric:tabular-nums}
+#ogMission button,#ogReturn{border:1px solid #f5c89952;background:#47362766;color:#ffdaa5;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:0;border-radius:6px;cursor:pointer;padding:6px 10px;min-height:28px}
+#ogMission button:focus-visible,#ogReturn:focus-visible{outline:2px solid #f6dcb4}
+#ogMission #ogFocus,#ogMission #ogHigh,#ogReturn{color:#92eedb;background:#153737aa;border-color:#6ee8d149}
+#ogMission #ogFocus{display:flex;align-items:center;gap:7px;max-width:12em}
+#ogPhase{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ogFocus i{width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;flex-shrink:0}
+#ogMission button:hover,#ogReturn:hover{color:white;border-color:currentColor;background:#28666277}
+@media(max-width:1150px){#ogMission #ogTrackMass{display:none}#ogMission{gap:16px}}
+@media(max-width:960px){body[data-linked=true] .navRow:has(#ogMission:not([hidden])) .magnify{display:none}#ogMission{flex:1;justify-content:space-between;gap:3px}}
+@media(max-width:660px){#ogMission button,#ogReturn{padding:5px 6px;font-size:10px}#ogMission #ogFocus{max-width:6.4em;gap:4px}#ogMission b{font-size:11px}#ogMission>span{font-size:9px;min-width:0}#ogMission #ogFocus i{display:none}}
+@media(max-width:410px){#ogMission #ogFocus{max-width:4.4em;line-height:1.1}#ogMission button{padding:4px 5px}#ogMission b{font-size:10px}#ogMission>span{font-size:9px}body[data-linked=true] #jump{display:none!important}}
+@media(max-width:359px){#ogMission #ogFocus{display:none}}
+@media(max-height:420px){body[data-linked=true] .infoBlock{max-height:65px;overflow:hidden}}
+</style><style>#opening #gcTime{display:block;color:#bad4e9;font:11px var(--mono);margin-top:6px}
+#opening #gcMode,#opening #gcWindow{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto}
+#opening #gcWindow{color:#acd9ec;font-size:12px;padding:.45em .65em;background:#0c1b28bb;border-radius:4px;border:1px solid #7395af55;margin-left:7px;line-height:1.3;white-space:nowrap}
+#opening .gcTag{position:absolute;z-index:3;pointer-events:none;white-space:nowrap;font-size:12px;color:#7ae7d7;filter:drop-shadow(0px 1px 4px #000)}
+.gcTag:before{content:"";position:absolute;top:-4px;left:-4px;width:6px;height:6px;background:currentColor;border:1px solid #fff7;border-radius:100%;box-shadow:0 0 14px currentColor}
+.gcTag span{position:absolute;left:10px;top:9px;background:#020d19c9;border:1px solid #d2ebff26;padding:4px 8px;border-radius:4px;letter-spacing:.08em}
+#opening #gcSubject{color:#ffbd75}
+.gcTag.gcRight span{left:auto;right:10px}.gcTag.gcTop span{top:auto;bottom:8px}
+#opening #lvMarker{display:none}#opening[data-chasing="true"] #lvSun,#opening[data-chasing="true"] #lvCamera{display:none}
+#opening #lvNext{white-space:nowrap}
+#opening #lvChapters button{white-space:nowrap;font-size:clamp(10px,.79vw,13px);padding-left:0;padding-right:0}
+#opening #lvChapters button[data-i="01"]{margin-left:8px}
+#opening #lvChapters button:last-child{margin-left:-8px}
+#liftReview #lrTabs{column-gap:clamp(8px,1.4vw,26px);justify-content:flex-start}
+#liftReview #lrTabs button{white-space:nowrap}
+#liftReview table.gwTable{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#liftReview .gwTable th,#liftReview .gwTable td{padding:9px 1px;text-align:right;border-bottom:1px solid #91b4c633}
+#liftReview .gwTable th{color:#9bbbd2;font-weight:500}#liftReview .gwTable :is(th,td):first-child{text-align:left}
+#liftReview .gwPick{display:flex;flex-wrap:wrap;gap:5px}
+#liftReview .gwPick button{font-size:11px;padding:7px 10px;color:#bed0e3;background:#11202e;border:1px solid #293d51;border-radius:5px}
+#liftReview .gwPick button[aria-pressed=true]{color:#ffcc91;background:#36271d;border-color:#ffbf7859}
+#gwWhy{min-height:3.3em}
+@media(max-width:1280px){#opening #lvPicker{display:block;max-width:88px;height:31px;font-size:11px;padding:0 4px}#opening #lvChapters{display:none}}
+@media(max-width:700px){#liftReview #lrTabs{gap:0;justify-content:space-between}#liftReview #lrTabs button{font-size:11px}#opening #gcWindow{font-size:10px;margin-left:3px;padding:.46em .4em}
+#opening #gcTime{font-size:9px}#opening .gcTag{font-size:10px}#opening #lvNext{font-size:10px;padding:0 6px}
+#liftReview table.gwTable{font-size:11px}#opening #lvTitle #lrLaunch{padding:4px 5px}}
+@media(max-width:460px){#opening #lvNext svg{display:none}#opening #lvTitle #lrLaunch span{display:none}#opening #lvStatus{max-width:60vw}#opening #lvPicker{width:63px}#opening #lvGuide span{display:none}#opening #lvCamera{width:65px}}
+@media(max-width:365px){#liftReview #lrTabs button{font-size:10px}#opening #lvClock #gcTime{max-width:108px;line-height:1.4;white-space:nowrap}#opening #lvTitle h2{font-size:17px}}
+@media(max-height:500px){#opening #lvClock #gcTime{margin-top:2px}#opening #lvStatus{display:none}}
+
+
+#gcTrend{display:none;position:absolute;right:3.25vw;top:29%;width:clamp(168px,16vw,300px);color:#dceffd;background:linear-gradient(120deg,#08111bec,#0b1b29cd);border:1px solid #bddeff26;border-radius:9px;z-index:4;padding:12px;pointer-events:none}
+#gcTrend div{display:flex;align-items:center;justify-content:space-between;gap:5px;font:11px var(--mono);color:#a5c0d4}#gcTrend #gcScale{font-size:12px;color:#e6f4ff}
+#gcTrend svg{display:block;margin-top:9px;width:100%!important;height:auto!important;aspect-ratio:236/65;max-width:none}
+#opening[data-chasing=true] #gcTrend{display:block}
+#opening #gcTime{color:#ccdfec}
+#opening #gcWindow{margin:6px 0 0;display:block}
+#opening #gcWindow:hover{background:#1b394a}
+@media(max-width:1000px),(max-height:610px){#opening[data-chasing=true] #gcTrend{display:none}}
+#opening #lvChapters button[data-i="07"]{left:auto}
+#liftReview #lrTabs #gwTitle{color:#e5f8ff}
+</style><style>
+#portal .gAuthor{position:absolute;top:calc(5.2% + 21px);right:calc(var(--edgeG) + 61px);transform:translateY(-50%);font-size:clamp(12px,1vw,16px);line-height:1.45;letter-spacing:.055em;color:#c8d1df;white-space:nowrap;text-shadow:0 2px 8px #000;pointer-events:none}
+@media(max-height:640px){#portal .gAuthor{top:calc(3.3% + 21px)}}
+@media(max-width:700px){#portal .gAuthor{top:auto;bottom:calc(1.4vh + env(safe-area-inset-bottom));right:var(--edgeG);transform:none;font-size:11px}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='%23fa743e'/%3E%3Cellipse cx='20' cy='20' rx='21' ry='6' transform='rotate(-32 20 20)' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E"><meta name="copyright" content="© 2026 @lhd · 未经授权禁止商用"><style>#portal a.gAuthor{pointer-events:auto;text-decoration:none;z-index:12}#portal a.gAuthor:hover,#portal a.gAuthor:focus-visible{color:#ffd6a1;text-decoration:underline}</style></head>
+<body data-phase="home">
+<div id="stageGK"></div>
+<section id="portal" tabindex="-1" aria-label="东方红计划">
+ <div class="gBrand"><svg viewBox="0 0 64 52" aria-hidden="true"><defs><linearGradient id="ember" x2=".3" y2="1"><stop stop-color="#ffe6c2"/><stop offset=".5" stop-color="#ff9d54"/><stop offset="1" stop-color="#f4381d"/></linearGradient></defs><circle cx="31" cy="26" r="19" fill="url(#ember)" stroke="none"/><path d="M16 22C-7 43 1 50 34 31S67 -2 44 11" stroke-width="2.5"/><path d="M51 5l1 6 5 1-5 1-1 5-1-5-5-1 5-1z" fill="white" stroke="none"/></svg>东方红计划</div>
+ <a class="gAuthor" href="https://github.com/lidong-ai/ucas-sat1-lhd/blob/main/LICENSE.txt" target="_blank" rel="noopener" title="使用条款 · 未经授权禁止商用" aria-label="© @lhd，查看使用条款，未经授权禁止商用">© @lhd</a><button id="pFull" class="gIcon" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ <div id="gHero"><h1>东方红<span>-</span>国科一号</h1><p>伴飞观测与深空探测</p></div>
+ <nav aria-label="仿真场景" id="gActions">
+  <button id="pLaunch"><svg viewBox="0 0 48 48"><g transform="rotate(40 24 24)"><path d="M17 32V18Q17 10 24 2Q31 10 31 18V32ZM17 20 11 30V37L17 32M31 20 37 30V37L31 32M21 36 21 41M24 36V46M27 36V41"/><circle cx="24" cy="17" r="3.6"/></g></svg>发射与入轨<i></i></button>
+  <button id="pOrbit"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M11 21C-6 40 5 44 28 30S51 3 33 12M15 13Q33 16 36 31M11 29Q27 30 30 12"/><circle cx="40" cy="20" r="2.6" fill="currentColor"/></svg>在轨运行<i></i></button>
+ <button id="pHigh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="29" r="9"/><ellipse cx="24" cy="24" rx="23" ry="11" transform="rotate(-36 24 24)"/><path d="M24 24l14-10m-8 0 8-.5-2 7"/><circle cx="34" cy="7" r="2.5" fill="currentColor"/></svg>高轨探测<i></i></button>
+ </nav>
+ <button id="pInspect" aria-label="进入国科一号结构解析"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10"/></svg>结构解析<i></i></button>
+</section>
+<section id="workshop" hidden aria-label="三维结构解析">
+ <div id="gNav">
+  <button id="gBack"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>首页</button>
+  <span>结构解析</span>
+  <div id="gTabs" class="gSeg"><button data-ship="gk">国科一号</button><button data-ship="df">东方红一号</button></div>
+  <div class="gSeg" id="gShortcut"></div><button id="gDirectory" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>部件</button>
+ </div>
+ <div id="gIndex" class="gPlate">
+  <div class="gFind"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="gSearch" placeholder="查找部件" aria-label="查找部件"></div>
+  <div id="gList"></div>
+ </div>
+ <div id="gMarks"></div>
+ <div id="gInfo" class="gPlate" aria-live="polite"></div>
+ <div id="gFoot">
+  <div class="gPlate" id="gPlayer" hidden></div><div id="gRange" hidden class="gPlate"><label for="gSplit">拆解程度</label><input id="gSplit" type="range" min="0" max="100" value="80"><output id="gPct">80%</output></div>
+  <div id="gTools">
+   <div id="gModes" class="gSeg"><button data-mode="full">整星</button><button data-mode="cut">纵剖</button><button data-mode="explode">拆解</button></div>
+   <div id="gOptions" class="gSeg">
+    <button id="gLabels" title="部件标注" aria-label="显示部件标注" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><path d="m7 16 6-8h8m-7 4h7"/></svg></button>
+    <button id="gMinus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="gPlus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="gRestore" aria-label="复位" title="复位"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+   </div>
+  </div>
+ </div>
+</section>
+<div id="sky"></div><div class="shade"></div><canvas id="overlay" aria-hidden="true"></canvas>
+<main>
+<header><div><div class="eyebrow"><i></i><span id="kicker">目标　东方红一号 / 1970-034A</span></div><h1 id="titleName">国科一号</h1><div class="sub" id="sub">雁栖湖 · 伴飞观测与下传仿真</div></div>
+<div class="tools"><button id="destination" class="bt" aria-label="定位天体" title="定位天体，沿当前画面飞近" aria-expanded="false" aria-controls="destinations"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>定位</span></button>
+<div id="destinations" hidden>
+<label>近地轨道</label>
+<button data-hop="fleet">在轨相对位置<small>地球周边</small></button><button data-hop="satellite">国科一号<small>伴飞</small></button><button data-hop="target">东方红一号<small>1970-034A</small></button><button data-hop="css">天宫空间站<small>三舱构型</small></button><button data-hop="iss">International Space Station<small>ISS</small></button><button data-hop="hst">Hubble Space Telescope<small>HST</small></button>
+<label>地月空间</label><button data-hop="queqiao">鹊桥二号中继星<small>月背中继</small></button><button data-hop="ce4">嫦娥四号着陆器<small>冯·卡门坑</small></button><button data-hop="yutu">玉兔二号巡视器<small>首个月昼</small></button>
+<button data-hop="earth">地球</button><button data-hop="moon">月球</button><label>太阳系</label><button data-hop="sun">太阳</button><button data-hop="europa">木卫二</button><button data-hop="titan">土卫六</button><button data-hop="enceladus">土卫二</button><button data-hop="voyager">Voyager 1<small>172.63 AU</small></button><button data-hop="oort">奥尔特云<small>三维模拟</small></button>
+<label>星云与星系</label>
+<button data-hop="m42">猎户座星云<small>M 42</small></button><button data-hop="m1">蟹状星云<small>M 1</small></button><button data-hop="mw">银河系</button><button data-hop="m31">仙女座星系<small>M 31</small></button><button data-hop="m33">三角座星系<small>M 33</small></button><button data-hop="localGroup">本星系群<small>远景</small></button>
+</div>
+<button id="dqLaunch" class="bt" aria-label="双波长实验" title="双波长实验"><svg viewBox="0 0 24 24"><path stroke="#84efda" d="M2 9h5l3-6 3 6h9"/><path stroke="#ffbb71" d="M2 20h5l3-6 3 6h9"/></svg><span>双色实验</span></button>
+<button id="dustView" class="bt" aria-pressed="false" title="银河系尘埃红化图 · 沿视线累积的红化量" aria-label="切换全天尘埃红化图"><svg viewBox="0 0 24 24"><path d="M2 14c2-5 6-5 9-4s6 1 11-4M3 18c6-7 11 2 18-6M5 7l2-2M15 19l3-1"/></svg></button>
+<button class="bt primary" id="passes" title="过境窗口" aria-label="过境窗口"><svg viewBox="0 0 24 24"><path d="M3 7h18M7 2v5m10-5v5M3 5h18v16H3zM7 12h3m4 0h3M7 16h3m4 0h3"/></svg><span>过境窗口</span></button>
+<button class="bt" id="orbitHome" aria-label="返回任务首页" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg><span>任务首页</span></button><button class="bt" id="about" title="仿真设定与来源" aria-label="仿真设定与来源"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.4"/></svg></button>
+<button class="bt" id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
+<section class="infoBlock"><div class="station"><h2 id="station">雁栖湖校区</h2><span id="contact" class="status"></span></div><div class="readouts" id="metrics"></div><div id="contactText"></div></section>
+<aside id="relayCard" hidden data-on="false" aria-label="鹊桥二号月背中继演示">
+<div class="qHead"><button id="relayCollapse" aria-expanded="true" aria-controls="qBody">月背中继</button><span id="qStatus"></span></div>
+<div id="qBody">
+<div class="qFrame"><button id="qBig" type="button" title="放大接收画面" aria-pressed="false" aria-label="切换放大的地面接收画面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<canvas id="qCamera" width="640" height="470" aria-label="嫦娥四号跟拍玉兔二号的三维画面"></canvas>
+<div id="qWait" hidden><b id="qWaitReason"></b><span id="qWaitDetail"></span></div>
+<div id="qFoot"><span id="qSource"></span><span id="qStamp"></span></div>
+<small id="qFrameTag">嫦娥四号 · 跟拍重建</small>
+</div>
+<div class="qRoute"><span>月面</span><i><b id="qSparkA"></b></i><span>鹊桥二号</span><i><b id="qSparkB"></b></i><span id="qWhere"></span></div>
+<div class="qMetrics"><span>月面仰角<b id="qL"></b></span><span>地面站仰角<b id="qE"></b></span><span>单程光时<b id="qDelay"></b></span></div>
+<div class="qTools"><span id="qUntil"></span><button id="qSwap" title="切换发回图像的相机">月球车视角</button><button id="nextRelay">下一窗口</button></div>
+</div></aside>
+<aside class="feed" id="feed"><div class="titleRow"><button id="collapse" aria-label="折叠视频" aria-expanded="true"><b id="feedTitle">地面接收</b><svg viewBox="0 0 24 24"><path d="m5 10 7 7 7-7"/></svg></button><span class="status" id="rx"></span></div>
+<div class="camera"><canvas id="video" width="640" height="360" aria-label="国科一号光学跟拍的仿真画面"></canvas><div class="cross"></div><span class="camTag" id="frameTime"></span></div>
+<div class="liveMeta"><span id="source">国科一号跟拍</span><span id="delay"></span></div>
+<div class="trace"><div class="tiny"><button id="dqOpen" title="双波长实验、盲测与复核">激光回波 ↗</button><output id="laser"></output></div><canvas id="plot" class="plot" aria-label="最近 0.8 秒净回波，反双曲正弦刻度"></canvas><div class="foot"><span>净电子 / 拍 · 非线性刻度</span><span>4 kHz · 0.8 s</span></div></div>
+<div class="filters"><select id="case" aria-label="运动姿态"></select><select id="surface" aria-label="实验工况"><option value="dual">双色同步</option><option value="fold">仅翘曲</option><option value="split">同色分光</option><option value="mono">单色对照</option></select></div></aside>
+<section id="universeFacts"><div id="facts"></div><div id="details"></div><div id="titanBands" hidden><button class="bt" id="showHaze" aria-pressed="true">可见光雾霾</button><button class="bt" id="showIR" aria-pressed="false">938 nm 地表</button></div><section id="driveStrip" hidden aria-label="玉兔二号首个月昼巡视回放">
+<div class="driveLine"><span id="drivePhase"></span><b id="driveCount"></b><button id="driveReset" title="回到本次行驶的起始时刻">重放</button></div>
+<div id="driveTrack"><input type="range" step="any" min="0" value="0" aria-label="拖动回放首个月昼的巡视过程" id="driveSeek"><div id="driveMarks"></div></div>
+<div id="driveExtras"><button id="driveNow" hidden>跳至可用窗口</button><button id="chase" hidden>月面跟车 ↗</button></div>
+</section><div id="siteOps" hidden><button class="bt" id="bothSite">路线全景</button><button class="bt" id="otherSite">玉兔二号巡视器</button><button class="bt" id="goRelay">鹊桥二号 · 跟拍</button></div><div id="lunarOps" hidden><button class="bt" id="nearRelay">靠近中继星</button><button class="bt" id="orbitRelay">环月轨道</button><button class="bt" id="wideRelay">地月同框</button><button class="bt" id="seeSite">月背着陆点</button></div><div id="probeOps" hidden><button class="bt" id="probeScale">查看太阳系方位</button><button class="bt" id="probeEpoch" title="将行星时钟对齐到 Voyager 1 快照并暂停">行星对时</button></div><div id="fleetList" hidden><div><span>相对国科一号</span><span>距离 / km</span><span>变化率 / (km/s)</span></div><button type="button" id="row-css" style="--track:#ff978a" title="飞近天宫空间站"><span>天宫空间站</span><b id="css-range"></b><b id="css-speed"></b></button><button type="button" id="row-iss" style="--track:#91d7ff" title="飞近 International Space Station"><span>International Space Station</span><b id="iss-range"></b><b id="iss-speed"></b></button><button type="button" id="row-hst" style="--track:#65f4c4" title="飞近 Hubble Space Telescope"><span>Hubble Space Telescope</span><b id="hst-range"></b><b id="hst-speed"></b></button></div><div id="orbitOps" hidden><button class="bt" id="occlusion" aria-pressed="true">背面虚线</button><button class="bt" id="toPair">查看 500 m 编队</button><button class="bt" id="toGuoke">国科一号</button></div>
+<div id="iceOps" hidden><button class="bt" id="sectionIce">切开球壳</button><button class="bt" id="icePace">开启缩时</button></div><div id="frameOps" hidden><button class="bt" id="issRange">在轨相对位置</button><button class="bt" id="refShot">实拍对照</button><button class="bt" id="crabEpoch">查看 1999–2000 年</button><button class="bt" id="topdown">星盘俯视</button><button class="bt" id="normalView">地球方向</button></div><div id="frameCredit" hidden></div></section>
+<div id="dustKey" hidden>尘埃红化 E(B−V)　·　视线积分<br>低<i></i>高　 对数伪色</div>
+<aside id="observation" hidden><button id="refClose" aria-label="关闭实拍对照">×</button><img alt="历史观测影像" id="refImg"><div id="refWho"></div></aside>
+<div class="bottom"><div class="navRow"><div id="ogMission" hidden aria-label="伴飞进程">
+<button id="ogFocus" type="button" title="回到双星跟随镜头"><i></i><span id="ogPhase">伴飞</span></button>
+<span>星间距<b id="ogSpan"></b></span>
+<span>距离变化率<b id="ogRate"></b></span>
+<span title="星上剩余液体推进剂，不含增压气体">余推进剂<b id="ogFuel"></b></span>
+<span id="ogTrackMass">整星质量<b id="ogMass"></b></span>
+<button id="ogExit" type="button" title="跳至解编开始，接续播放">解编 →</button>
+<button id="ogHigh" type="button" hidden>进入高轨 →</button>
+</div>
+<button id="ogReturn" type="button" hidden>返回双星 ↗</button>
+<div class="magnify">
+<button id="home" title="返回近地总览（Home）" aria-label="返回近地总览"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></button>
+<button id="zoomIn" aria-label="拉近" title="拉近">＋</button>
+<input id="zoomAxis" type="range" min="0" max="1000" step="any" title="拖动连续缩放，从伴飞卫星到本星系群" aria-label="相机距离，按对数缩放">
+<button id="zoomOut" aria-label="拉远" title="拉远">−</button>
+<output id="rangeValue" title="镜头到当前取景中心的距离"></output>
+</div>
+<div class="gesture"><span class="desktop">指向缩放　拖动旋转　点选天体</span><span class="phone">双指缩放 · 点选天体</span></div>
+<div class="statusRow"><span>星间距 <b>500 m</b></span><span>轨道高度 <b id="alt"></b></span></div></div>
+<div class="player"><button class="play" id="play" aria-label="暂停"><svg id="icon" viewBox="0 0 16 16"></svg></button><div class="clockBox"><div><small id="date"></small><b id="time"></b></div></div>
+<div class="timeline"><canvas id="scale" class="scale"></canvas><input type="range" min="0" max="172800" step=".1" id="timebar" aria-label="北京时间轴"></div>
+<div class="ctrl"><select id="orbitRate" aria-label="在轨回放速度" hidden><option value="1">1×</option><option value="10">10×</option><option value="60" selected>60×</option><option value="300">300×</option><option value="900">900×</option></select><select id="iceSpeed" aria-label="奥尔特云缩时" hidden><option value="0">静止</option><option value="1">每秒 1 千年</option><option value="20" selected>每秒 2 万年</option><option value="200">每秒 20 万年</option></select><select id="chrono" hidden aria-label="星盘模拟倍速"><option value="1">每秒 100 万年</option><option value="6" selected>每秒 600 万年</option><option value="12">每秒 1,200 万年</option></select><select id="relaySpeed" hidden aria-label="月面与环月演示倍速"><option value="1">1×</option><option value="5">5×</option><option value="15">15×</option><option value="30">30×</option><option value="60">60×</option><option value="300">每秒 5 分钟</option><option value="900">每秒 15 分钟</option><option value="1800">每秒 30 分钟</option><option value="3600">每秒 1 小时</option></select><select id="skySpeed" hidden aria-label="天文时钟"><option value="1">1×</option><option value="3600">每秒 1 小时</option><option value="21600">每秒 6 小时</option><option value="86400">每秒 1 天</option><option value="432000">每秒 5 天</option></select><select id="speed" aria-label="仿真倍速"><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="10">10×</option><option value="60">60×</option><option value="300">300×</option><option value="900">900×</option></select><button class="bt pass" id="jump">下一次共视</button></div></div></div></main>
+<dialog id="schedule"><button class="exit" aria-label="关闭">×</button><h2>雁栖湖校区过境窗口</h2><p id="passSummary"></p><div class="columns"><span>日期</span><span>国科一号可见时段</span><span>最高仰角</span><span>本影内可直传</span></div><div id="windowList"></div><div class="windowsFoot"><label><input id="onlyJoint" type="checkbox"> 只看本影共视</label><button id="csv">导出窗口表 ↓</button></div></dialog>
+<dialog id="duet" aria-labelledby="dqTitle">
+<div class="dqHead"><div><small>东方红一号　 /　整星未分辨回波</small><h2 id="dqTitle">双波长观测</h2></div><button id="dqClose" aria-label="关闭">×</button></div>
+<div class="dqTabs"><button data-dq="0" aria-pressed="true">同步采样</button><button data-dq="3" aria-pressed="false">四窗复核</button><button data-dq="1" aria-pressed="false">跨窗盲测</button><button data-dq="2" aria-pressed="false">校核与边界</button></div>
+<div class="dqBody">
+<div class="dqPage">
+<div class="dqRow">
+<label>运动姿态<select id="dqCase"></select></label>
+<label>本影弧段<select id="dqArc"></select></label>
+<label>观测窗<select id="dqWindow"><option value="0">01　拟合</option><option value="1">02　拟合</option><option value="2">03　留出</option><option value="3">04　留出</option></select></label>
+<label>光路<select id="dqMode"><option value="dual">532 + 1064 nm</option><option value="split">532 nm 等分接收</option><option value="mono">532 nm 单路</option></select></label>
+<label>表面几何<select id="dqShape"><option value="flat">平面</option><option value="fold">仅翘曲 · 双斜面</option></select></label>
+</div>
+<div class="dqSpace"><span id="dqTime"></span><span id="dqLagText"></span></div>
+<div class="dqGraph"><div class="dqSpace"><span id="dqLabels"></span><span>净电子 / 拍　·　4 kHz</span></div>
+<canvas id="dqCanvas" tabindex="0" aria-label="五秒净回波，左右箭头逐拍查看"></canvas>
+<div class="dqSpace dqMono" id="dqHover"></div></div>
+<div id="dqRead" class="dqGrid"></div><p id="dqCaption"></p>
+<details id="dqOpts"><summary>更改编队、光路与标定假设</summary>
+<div class="dqRow">
+<label>相对位置<select id="dqLag"><option value="0">固定 500 m</option><option value="1">同轨等时滞后</option></select></label>
+<label>第二路滞后<select id="dqOffset"><option value="0">同步</option><option value="0.025">6.25 µs</option><option value="0.25">62.5 µs</option><option value="1">250 µs</option></select></label>
+<label>近红外效率<select id="dqEta"><option value=".0375">3.75%</option><option value=".15" selected>15%</option><option value=".3">30%</option></select></label>
+<label>反射指数<select id="dqK"><option value="21870">不同 · 代理</option><option value="24300">相同 · 校零</option></select></label>
+<label>窗间对数漂移<select id="dqDrift"><option value="0">无</option><option value=".01" selected>1% 标准差</option><option value=".02">2% 标准差</option></select></label>
+</div><p>三组光功率均为 4 mW，每窗 20 mJ。导出能量为仿真设定值，truth 列仅供复核。同色空白按单束发射、接收端等分处理。时差试验只错开发射，分别按散射时刻计算。侧重检查误配，禁用同步色比。可从原始记录复查门读数、标定值与时标。</p></details>
+<div class="dqActions"><button id="dqJump">在轨回放此窗</button><button id="dqCSV">导出逐拍记录 ↓</button></div>
+</div>
+<div class="dqPage" hidden>
+<div class="dqRow">
+<label>生成姿态<select id="dqTrack"></select></label><label>本影弧段<select id="dqPass"></select></label>
+<label>固定几何<select id="dqBend"><option value="flat">平面</option><option value="fold">双斜面</option></select></label>
+<label>色比试验量<select id="dqInject"><option value="0">0%　无变化</option><option value=".03">+3%</option><option value="-.03">−3%</option><option value=".07">+7%</option><option value="-.07">−7%</option></select></label>
+<label>基准与增益<select id="dqCal"><option value="yes">假设有标定</option><option value="no">无独立标定</option></select></label>
+</div>
+<p>本页单次试验固定星间距 500 m、同步双色、1% 窗漂移。姿态和色比试验量只用于生成回波。拟合只读取前两窗的校正对数比，使用四种转态合并的统计模型。试验量表示相对参考的整体色比变化。</p>
+<div class="dqActions"><button id="dqFit">计算前两窗</button><button id="dqTest" disabled>检验后两窗</button></div>
+<div id="dqTrain" aria-live="polite"></div><div id="dqResult" aria-live="polite"></div>
+<p class="dqNote">固定轨迹演示与独立盲测分开统计。演示使用有限距离积分和简化参考面，假定相对增益校准读数为零，模型保留 0.3% 的共用校准不确定度。重复试验沿用同一随机序列。</p>
+</div>
+<div class="dqPage" hidden>
+<div class="dqSpace"><select id="dqFamily" aria-label="盲测姿态族"></select><span>窗口级仿真　·　固定 500 m</span></div>
+<div id="dqBlind"></div></div>
+<div class="dqPage" hidden><div id="dqChecks"></div>
+<div class="dqActions"><button id="dqProof">下载结果包 ↓</button><button id="dqProtocol">下载实验方案 ↓</button></div></div>
+</div></dialog>
+
+<dialog id="help"><button class="exit" aria-label="关闭">×</button><h2>观测与下传设定</h2><p id="ogHelp" hidden>联动回放只覆盖伴飞至解编完成。星间距取两星星心的直线距离，距离变化率为正表示远离。发动机和姿态动作按任务情景演示。过站按仰角与国科一号位置重算，本影要求两星所见太阳均被地球完全遮住。解编后停止观测，保留测控链路演示。单独打开的双色实验使用原档案的独立基准。</p>
+<p>将鼠标指向天体或地表后滚动滚轮，双指缩放以两指中点为准。拖动旋转。点选行星后拉远可以观察其卫星。左下角的短滑杆可以直接从几米拉到太阳系，数值为镜头到取景中心的距离。点选天体、卫星或名称看近景，点击左下方的准星或按 Home 键回到近地总览。点选国科一号或朝其标记放大，近景会打开雁栖湖下传与激光回波。</p>
+<p>课程仿真按北京时间回放 2026 年 10 月 14、15 日。按空格暂停。时间轴上方蓝灰段表示两星同在本影，下方青色段表示国科一号过站，金色段表示两者重叠。点击窗口行可定位，星地信号动画已减速。回放到达星历末端后暂停，重新播放将从起点开始。</p>
+<h3>发射与入轨</h3><p>从任务首页可进入独立的三维发射场，观察概念三级运载火箭升空、分离与释放国科一号的过程。跨声速段的白雾是凝结云，密度变化以折射呈现。详细假设见发射模块的说明。</p><h3>轨道与站址</h3><p>用项目中 2026 年 10 月 13 日 21:17:20 UTC 的东方红一号两行轨道根数，经 SGP4 轨道模型传播。从首页单独进入时，国科一号按星心弦距 500 m 的理想编队演示，实际保持需要轨道控制。采用球形地球和太阳有限视半径判定本影。校区采用课程代表点 40.40863° N、116.66990° E，椭球高假设为 0 m。WGS 84 站心几何仰角门限为 10°，未引入山体、建筑与折射。窗口显示至秒，精度受轨道根数和假设站址影响。</p>
+<h3>视频与回波</h3><p>国科一号镜头从 500 m 外跟拍东方红一号。右侧显示同一场景的独立光学视角，本影中增亮以示意姿态，实际成像仍需辅助照明与曝光验证。两星同处本影时，默认以 4 kHz 同拍共轴发出 532 nm 与 1064 nm 激光，各 0.5 µJ。对 72 面分片积分，近红外为伪色，亮面提示贡献，接收端只能测到整星总和。本影连续曲线为仿真预览，实验只取完整弧段入影后第 180、600、1020、1440 秒起的四个 5 秒窗。点击「双色实验」核对。四种姿态均为自由刚体假设，起始相位各自固定。以 14 日 20:45:20 为参考，将原仿真视线对准当时国科一号的方向。其余时刻按惯性姿态和仿真星间视线逐拍重新计算。倍速同时推进轨道、姿态和采样时间，快放时画面会跳帧。</p>
+<h3>链路预算</h3><p id="budget"></p><p>青色箭头表示星地下传，绿色细线标出激光路径，亮段表示选取的一次脉冲，双色同路传播，去程为青白、回程为浅金，颜色只示意方向。以 500 m 估算，光脉冲往返约 3.34 微秒，小于两次发射的 250 微秒间隔。光路亮段按传播时间放慢 66 万倍示意，略去大部分等待时间。路径标记不表示真空中能从侧面直接看见光束。仿真按接收时间显示延迟后的跟拍帧及回波。下传中断时切回星上监视。时间轴与光路展示以几何和链路条件为准，射频传播和激光脉冲作慢放示意。</p>
+<h3>太阳系与观察尺度</h3>
+<p>滚轮以鼠标下的天体表面或定位点为缩放基准，近距离越过前景看远处时先调节镜头视场。没有命中实体时以当前焦平面或星空方向为基准。距离与天体半径使用同一比例，定位点、文字和太阳光晕不代表直径。太阳半径采用<a href="https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf" target="_blank" rel="noopener">国际天文学联合会标称值</a> 695,700 km，视直径由相机到日心的距离计算。1 AU 为 149,597,870.7 km。地球沿用半径 6,371 km 的球形外观，地面站仰角和轨道高度仍按原椭球模型计算。</p>
+<p>近地任务使用两天的轨道回放。进入天文尺度后，独立时钟从任务时刻起步，可在 366 天星历内调速。回到近地尺度后恢复离开时的任务时刻。八大行星、太阳和月球采用 JPL DE421 几何位置，四颗巨行星的中心由行星系质心及所列卫星的质量和位置估算。行星轨道线表示瞬时二体近似，月球轨迹取约一个恒星月的星历。行星轴向和平均自转速率取自 <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc" target="_blank" rel="noopener">JPL 行星常数</a>，贴图起始经度为示意。光晕、云层和曝光为渲染效果。</p>
+<h3>玉兔二号 · 首个月昼巡视</h3>
+<p>从“定位”进入玉兔二号。可以近看六轮行驶，也可以点“路线全景”查看两器和已驶过的路线。拖动巡视进度条可暂停定位，点击 X、A、A′、B′、D′、S1 可回看停靠点，点播放继续。按 Home 返回近地总览。</p>
+<p>以嫦娥四号为局部坐标原点，按<a target="_blank" rel="noopener" href="https://scis.scichina.com/en/2020/140901.pdf#page=7">Liu 等的交叉定位图 10</a>读取首个月昼 28 个路线点，再用分段曲线拟合图中标注的五段里程，合计 38.30 m。从离开着陆平台后的定位点 X 起算，到首夜休眠点 S1 为止。未计平台到 X 的 4.4 m。按图读点存在分米量级误差，行驶时刻、停留时长和转向过程由模型重建。</p>
+<p>模型取巡航速度 3 cm/s，起停有加减速，原地转向角速度上限约 2.2°/s。A、B′、D′ 的停驻偏航参考<a href="https://cjournal.hep.com.cn/1671-5497/CN/1159960188842336426" target="_blank" rel="noopener">《基于车辙图像的 CE-4 月球车挂钩牵引力判别》表 2</a>。D′ 后演示放倒桅杆，S1 按<a target="_blank" rel="noopener" href="https://www.sastind.gov.cn/n10086200/n10086344/c10156356/content.html">首夜休眠姿态</a>朝南停驻。桅杆收拢后只保留着陆器镜头。</p>
+<p>按六轮接触点估计俯仰与侧倾。车轮直径 0.30 m、宽 0.15 m，轮刺分两排交错，每排 12 个。取约 13% 的代表性直行滑转率来估计轮速与压痕间隔。车辙随各轮实际经过的位置逐渐显示。轮距、悬挂、细小地貌和压痕为近似模型，未求解月壤动力学。</p>
+<h3>月背地形与着陆器跟拍</h3>
+<p>着陆点与<a href="https://lroc.im-ldi.com/images/1100" target="_blank" rel="noopener">LROC 立体测量</a>配准，南纬 45.4561°、东经 177.5885°，参考球面以下约 5,927 m。着陆区以<a href="https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_CHANGE4" target="_blank" rel="noopener">NASA / GSFC / Arizona State University 的 NAC_DTM_CHANGE4 高程模型</a>为基底，局部小坑参考<a href="https://www.nature.com/articles/s41467-019-12278-3" target="_blank" rel="noopener">着陆区研究图 5</a>重建。车轮下方细节低于 5 m 地形格网分辨率，采用模拟起伏。月夜近景提供展示补光。</p>
+<p>选中鹊桥二号才开启地面接收画面。点击视频可放大或还原画面。嫦娥四号的地形地貌相机跟随巡视器，视场角取<a href="https://www.nssdc.ac.cn/nssdc_zh/html/task/change4.html" target="_blank" rel="noopener">国家空间科学数据中心公布的 22.9° × 16.9°</a>，画面从相机安装位置渲染，地形和设备可能遮住目标。进度条在月面显示当前状态，在回传时显示扣除单程光行时的影像进度。</p>
+<p><a href="https://www.cnsa.gov.cn/n6758823/n6758838/c6808659/content.html" target="_blank" rel="noopener">2019 年首次互拍</a>使用初代鹊桥。<a target="_blank" rel="noopener" href="https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10503942/content.html">鹊桥二号与嫦娥四号在 2024 年完成对通测试</a>。这里把历史路线放进模拟星历的一段连续可用窗口，压缩了跨天停驻、月午休眠和拍摄计划。跟拍和连续回传均为演示，不代表当年的采集方式或当前任务实况。</p>
+<h3>模拟回传窗口</h3>
+<p>按地面接收时刻反推两段几何光行时。演示要求两器看中继星的仰角均不低于 15°，中继星到<a href="https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10526391/content.html" target="_blank" rel="noopener">喀什或阿根廷深空站</a>的路径没有月球遮挡，且中继星在接收站的仰角不低于 10°。采用<a href="https://jdse.bit.edu.cn/sktcxb/cn/article/pdf/preview/10.15982/j.issn.2096-9287.2021.20210125.pdf#page=5" target="_blank" rel="noopener">公开站址坐标</a>和 WGS84 椭球，站高近似为零。共视时优先选仰角较高的站。拍摄另要求月面太阳高度至少 5°。三个角度门限均为本次演示假设。</p>
+<p>金色为月面上行，青色为对地下行。光点减速显示方向，单程光时仅计传播时间。按球形月球检查遮挡，未模拟局部地平线、链路功率、设备工作状态、数据缓存或地面站排班。“下一窗口”跳到下一段适合完整巡视演示的时刻。时间轴的青绿色短线标出这些日照和双段共视同时满足的机会。</p>
+<h3>鹊桥二号中继星</h3>
+<p>从“定位”进入近景，点“环月轨道”看中继星绕月运行，再点“地月同框”看它在地月之间的位置。进入月面或选中中继星后，默认用 30 倍速回放巡视，可调至 1 倍速。地心方向的遮挡仅按月球几何形状判断，不能据此确定地面站通信窗口。</p>
+<p>按<a target="_blank" rel="noopener" href="https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10503942/content.html">国家航天局公布的首次中继任务</a>与<a target="_blank" rel="noopener" href="https://castjournals.cast.org.cn/joweb/bhxbzk/CN/1335282432909095492">第一阶段设计参数</a>演示。半长轴 9,977.2 km，近月点高度约 400 km，轨道倾角 118°。采用<a target="_blank" rel="noopener" href="https://ssd.jpl.nasa.gov/sats/phys_par/">月球平均半径和引力参数</a>解开普勒方程，远月点高度约 16,080 km，周期约 24.84 小时。</p>
+<p>回放日期没有接入中继星实测星历。参考<a target="_blank" rel="noopener" href="https://hkxb.buaa.edu.cn/CN/abstract/abstract20449.shtml">《航空学报》轨道设计研究表 3</a>，在回放起点设升交点角 115.9°、近月点幅角 90°、平近点角 215°。以起始月赤道和投影的 J2000 春分点方向为参考，让升交点随太阳方位变化，近似太阳同步特性。忽略长期摄动和轨道机动，未切换至后续阶段。动画中的相位和绝对位置仅用于展示设计轨道。</p>
+<p>参考<a target="_blank" rel="noopener" href="https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250130?viewType=HTML">中继星天线热控设计论文中的结构图</a>重建 4.2 m 伞状中继天线、对地天线、平台和太阳翼。部分尺寸按公开图示估算。回传时大天线指向月面探测器所在区域，其余时间指向月心，太阳翼随日照方向转动，姿态和载荷指向均为示意。</p>
+<h3>近地轨道与深空</h3>
+<p>“在轨相对位置”默认 60 倍速。金线为伴飞双星，珊瑚色为天宫空间站，蓝色为 International Space Station，青绿色为 Hubble Space Telescope。箭头表示飞行方向，虚线表示地球背面的轨迹，可以关闭。总览中的双星共用一个标记，点“查看 500 m 编队”分辨两星。表中距离为各目标与国科一号在同一时刻的空间直线距离，变化率为负表示接近，为正表示远离。点表中任一行飞近目标。</p>
+<p>International Space Station 采用 <a target="_blank" rel="noopener" href="https://nasa-public-data.s3.amazonaws.com/iss-coords/2026-10-13/ISS_OEM/ISS.OEM_J2K_EPH.txt">NASA/JSC 于 2026 年 10 月 13 日发布的预报星历</a>。天宫空间站与 Hubble Space Telescope 采用 <a target="_blank" rel="noopener" href="https://satchecker.readthedocs.io/en/latest/tools_data_access.html">IAU CPS SatChecker</a> 存档的 CelesTrak 两行轨道根数，目录编号 48274 和 20580，历元分别为北京时间 10 月 14 日 20:57:56 和 20:49:37。通过 SGP4 传播至 14 日和 15 日，统一转到地心天球参考系。标记尺寸已放大。变轨和轨道预报误差会影响相对位置，近景高度以半径 6,371 公里的球形地球为基准。</p>
+<p><a target="_blank" rel="noopener" href="https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html">天宫空间站</a>按天和、问天、梦天三舱基本构型重建，省略临时停靠飞船。<a target="_blank" rel="noopener" href="https://science.nasa.gov/mission/hubble/overview/about-hubble/">Hubble Space Telescope</a> 采用展开太阳翼的外观。两者的姿态和太阳翼角度用于展示，未接入实际指向记录。</p>
+<p><a target="_blank" rel="noopener" href="https://science.nasa.gov/resource/voyager-3d-model/">Voyager 1 模型</a>取自 NASA，天线长度按<a target="_blank" rel="noopener" href="https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm">等离子体波仪器资料</a>调整。采用 <a target="_blank" rel="noopener" href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> 在北京时间 2026 年 12 月 13 日 08:00 的日心几何位置估算，目标 −31，中心 500@10。位置和姿态始终固定在日心惯性系，天线指向该时刻的地球，滚转角为示意，近景已补偿弱光曝光。进入近景时，行星时钟对齐快照日期，之后照常推进。点击“行星对时”可将行星恢复到快照时刻并暂停。点“查看太阳系方位”可对照外行星轨道。</p>
+<p>International Space Station 近景支持调出 2021 年实拍对照。三维网格来自 <a target="_blank" rel="noopener" href="https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/">NASA/JSC · Integrated Graphics, Operations, and Analysis Laboratory</a>，根据 NASA 资产精简。按局部轨道坐标系近似姿态，太阳翼采用模型固定构型。地影中提高暗部可见度。历史照片、模型构型和轨道预报对应的时间不同。</p>
+<p>拖动距离滑块可从伴飞卫星拉远至本星系群，点选星云、星系或空间站会沿同一场景飞近。相机移动只用于漫游。深空天体按地球方向与文献距离定位，不做光行时校正或整个本星系群的动力学预报。</p>
+<p>近邻恒星取自 <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">Astronexus · HYG v4.1</a>。选取距离不超过 1,600 秒差距且视星等不超过 8.25 或距离不超过 55 秒差距的记录，转换位置、绝对星等与色指数。该数据子集依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 共享。银河系大尺度结构以<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1608.00971">薄盘、厚盘与核球</a>统计近似表示，未重建各旋臂。工具栏的<a target="_blank" rel="noopener" href="https://lambda.gsfc.nasa.gov/product/foreground/fg_sfd_info.html">尘埃图层</a>按 SFD 1998 全天累积红化量进行对数伪色显示，远离太阳后渐隐。</p>
+<p>星系模型由巡天图像的光度分布采样生成，深度与核球形状为近似。沿半径采用<a href="https://arxiv.org/pdf/0909.3846#page=22" target="_blank" rel="noopener">仙女座的倾斜环</a>与<a href="https://www.aanda.org/articles/aa/pdf/2014/12/aa24033-14.pdf#page=13" target="_blank" rel="noopener">三角座的中性氢旋转曲线</a>，旋向依据<a href="https://doi.org/10.3847/1538-4357/ab001b" target="_blank" rel="noopener">盖亚自行测量</a>。星盘计时与任务时钟分离，运动点不代表单颗恒星。蟹状星云的两期观测可直接切换，<a href="https://www.cfht.hawaii.edu/en/news/HeartofTheCrab/" target="_blank" rel="noopener">蟹状星云</a>与<a href="https://doi.org/10.1086/301324" target="_blank" rel="noopener">猎户座星云核心</a>的视线纵深按形态近似重建。</p>
+
+<h3>天然卫星和主小行星带</h3>
+<p>火星、木星、土星、天王星和海王星周围分别选取 2、4、7、5、2 颗天然卫星。按 <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a> 母星中心几何星历插值，轨道线画出当前的近似密切椭圆。极轴和自转采用 <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc" target="_blank" rel="noopener">NAIF 行星常数</a>，海卫二采用约 11.594 小时的自转周期，极轴和初始相位为示意。</p>
+<p>主带选取 6,000 颗有编号的小行星。谷神星、灶神星、智神星与健神星按 Horizons 日心星历插值，其余 5,996 颗使用 <a href="https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html" target="_blank" rel="noopener">JPL 小天体数据库</a> 同一历元的轨道根数进行二体近似。定位点的尺寸、亮度和可见密度用于辨认位置，不能用于推断实际大小、光度或碰撞概率。</p>
+<p>画面按同一时刻的几何位置绘制，未模拟光行时造成的天体视位置偏移。卫星进出母星影区按有限太阳角径近似。未逐一计算互掩测光、表面热过程和全部多体摄动。跟拍、脉冲和下传均为任务设想，天体星历与发射概念动画的精度不同。</p>
+<p>影像致谢 Courtesy NASA/JPL-Caltech、USGS、DLR、Dawn 和 Voyager 团队及 Project Atlas。形状数据另有 ESA SPICE Service、Peter Thomas（火卫二）、Willner 等的贡献。火卫一、火卫二、谷神星、灶神星采用任务形状模型。土卫六可见光雾霾为近似着色，海卫二、智神星、健神星采用程序纹理。部分缺测及暗区用程序补面，可能存在拼接色差。贴图初始经度为示意，不能用作地貌测量依据。</p>
+<details><summary>模型依据与影像来源</summary><p>银河星空取自 <a href="https://svs.gsfc.nasa.gov/3895/" target="_blank" rel="noopener">NASA SVS / Ernie Wright · Deep Star Maps 2012</a>，交互星图按 J2000 赤道坐标显示，亮度为展示调整。发射场天空采用 <a href="https://polyhaven.com/a/kloppenheim_06_puresky" target="_blank" rel="noopener">Poly Haven / Greg Zaal 与 Jarod Guest · Kloppenheim 06 Pure Sky</a>。</p><p><a href="https://ssd.jpl.nasa.gov/planets/eph_export.html" target="_blank" rel="noopener">JPL 行星与月球星历</a> · <a href="https://celestrak.org/publications/AIAA/2006-6753/" target="_blank" rel="noopener">SGP4 轨道模型</a> · <a href="https://mapcarta.com/W977104862" target="_blank" rel="noopener">校区参考点</a></p><div id="additional"></div><p>水星、金星云层、土星及其环、天王星、海王星和太阳纹理由 Solar System Scope / INOVE 提供，基于 NASA 影像，部分色彩增强。火星采用 NASA / USGS Viking 全球拼图。木星采用 <a href="https://www.planetary.org/space-images/merged-cassini-and-juno" target="_blank" rel="noopener">Björn Jónsson 的 Cassini 与 Juno 合成图</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>），来源为 NASA / JPL-Caltech / SSI / Southwest Research Institute / Malin Space Science Systems / ASI / INAF / JIRAM。网格在 Blender 5.2.5 中生成，网页按星历施加光照、形状与自转。</p><p id="credits">地球地表与夜灯采用 NASA Earth Observatory 的 Blue Marble 与 Black Marble，海陆遮罩基于 NOAA ETOPO 2022。云层、月球与太阳纹理来自 <a href="https://www.solarsystemscope.com/textures/" rel="noopener" target="_blank">Solar System Scope / INOVE</a>（<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>）。采用 <a href="https://paulb7-atlas-universe.static.hf.space/" rel="noopener" target="_blank">Project Atlas · Universe</a> 发布的影像和同源云图，已裁减分辨率并转码。</p><p><a download="原仿真结果.zip" id="gkZip">原仿真结果包</a></p></details>
+</dialog>
+
+<section id="highFlight" aria-label="国科一号高轨探测" hidden tabindex="-1">
+<div id="hvView" tabindex="0" aria-label="三维变轨仿真，拖动环绕、右键平移、滚轮或双指缩放，双击回到自动跟拍"></div>
+<canvas id="hvOverlay" aria-hidden="true"></canvas>
+<div id="hvShade"></div>
+<div class="hvHeader">
+ <button id="pHighBack" class="pBack" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg><span>任务首页</span></button>
+ <span class="hvMark"><b>03</b>　/　高轨探测</span>
+ <div id="hvTools">
+  <select id="hvCamera" aria-label="镜头机位" title="切换镜头机位"><option value="cinema">综合运镜</option><option value="follow">卫星跟拍</option><option value="aft">尾部四机</option><option value="probe">离子探头</option><option value="orbit">轨道全景</option></select>
+  <button id="hvSun" aria-pressed="true" aria-label="切换暗部补光" title="暗部补光 · 仅辅助观察模型"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
+  <button id="hvGuide" title="恢复自动跟拍与构图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/><circle cx="12" cy="12" r="3"/></svg><span>自动跟拍</span></button>
+  <button id="hvReset" title="回到变轨起点" aria-label="回到变轨起点"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M4 11a8.5 8.5 0 1 1 1.7 6.4"/></svg></button>
+  <button id="hvHelp" title="操作、模型与来源" aria-label="操作、模型与来源"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.4"/></svg></button>
+  <button id="hvFull" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  <button id="hvNext" title="返回东方红伴飞轨道">在轨运行<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</div>
+<div id="hvTitle">
+ <div><i></i> 东方红计划 <em>/</em> 高椭圆轨道</div>
+ <h2 id="hvPhase">调姿准备</h2>
+ <span id="hvStatus">解编后离场</span><button type="button" id="hvTankLive" aria-label="高轨余液与消耗核算" aria-haspopup="dialog"></button>
+ <div id="hvHeatKey" hidden><i></i><small>低<span>相对热强度</span>高</small></div>
+</div>
+<div id="hvClock"><div id="hvTime">T+ 00:00:00</div><span id="hvRate">待命</span></div>
+<div id="hvTelemetry">
+<button id="hvMap" title="轨道全景与卫星跟拍" aria-label="切换轨道远景"><canvas id="hvPlan" width="432" height="252"></canvas><span id="hvMapText"></span></button>
+<button id="hvScience" aria-label="展开任务与仪器" aria-expanded="false"><span><i></i>冷离子<b id="hvIon"></b></span><span><i></i>太空算力<b id="hvChip"></b></span></button>
+</div>
+<div id="hvLab" hidden>
+<button id="hvClose" aria-label="关闭任务详情">×</button>
+<div class="htTabs"><button id="hvIons" aria-pressed="true">冷离子</button><button id="hvSEU">太空算力</button></div>
+<div id="hvColdPage"><h3>迎流采样</h3>
+<div class="htValue"><span>地心磁纬</span><b id="hvLat"></b></div><div class="htValue"><span>相对速度参考值</span><b id="hvFlow"></b></div>
+<div id="hvEnergies"><div class="htValue"><span>H⁺ 参考动能</span><b id="hvH"></b></div><div class="htValue"><span>O⁺ 参考动能</span><b id="hvO"></b></div></div>
+<p id="hvNote"></p><p>假设低空等离子体随地球共转。动能取相对速度折算值，实际能谱还受离子外流和星体电势影响。</p>
+<button class="htGo" id="hvToCold">定位采样窗口 →</button></div>
+<div id="hvCompPage" hidden><h3>存储芯片 · 单粒子翻转</h3>
+<div class="htStack"><i>硅</i><i>存储芯片</i><i>硅</i><i>硅</i></div>
+<p>三层硅探测器记录带电粒子通过的时刻与能量沉积，配合静态随机存储器的写入、回读和比对，查找时间符合事件。</p>
+<div id="hvWord"></div><div id="hvVerdict"></div>
+<button id="hvFault" class="htGo">注入一位翻转</button>
+<p>8 位字自检，最低位编号 0。翻转由手动注入，不能据此推算在轨错误率或算力。</p></div>
+</div>
+
+<div id="hvFoot">
+ <div class="hvInstruments">
+  <div class="hvMetrics hvLeft"><div><label>惯性速度</label><b id="hvSpeed">0.000</b> <small>km/s</small></div><div><label>推力加速度</label><b id="hvAccel">0.0</b> <small>m/s²</small></div><div><label>累计速度增量</label><b id="hvLoad">0.00</b> <small>m/s</small></div></div>
+  <div class="hvDial"><svg viewBox="0 0 152 152" aria-hidden="true">
+   <circle cx="76" cy="76" r="73" stroke="#dceeff44" stroke-width="1"/>
+   <path d="M28 124 A68 68 0 1 1 124 124" stroke="#d2dfed8c" stroke-width="5" stroke-dasharray="1 4.33" stroke-linecap="butt"/>
+   <path d="M33 119 A61 61 0 0 1 69.7 15.32 M82.3 15.32 A61 61 0 0 1 119 119" stroke="#e2f3ff33" stroke-width="3"/>
+   <path id="hvSpArc" pathLength="1" d="M33 119 A61 61 0 0 1 69.7 15.32" stroke="#ffad6e" stroke-width="3.5"/>
+   <path id="hvHtArc" pathLength="1" d="M119 119 A61 61 0 0 0 82.3 15.32" stroke="#8fd8ff" stroke-width="3.5"/>
+   <path d="M76 6v10M7 76h12m114 0h12M45 133q31 17 62 0" stroke="#e1f0ffac"/>
+   </svg><button id="hvIgnite" aria-label="启动" disabled><svg viewBox="0 0 24 24"><path d="M12 2v10m-5-7a9 9 0 1 0 10 0"/></svg><strong>启动</strong></button>
+  </div>
+  <div class="hvMetrics hvRight"><div><label>高度</label><b id="hvAlt">0.000</b> <small>km</small></div><div><label id="hvField">磁纬</label><b id="hvMach">0.00</b> <small id="hvUnit">°</small></div><div><label id="hvField2">径向速度</label><b id="hvQ">0.0</b> <small id="hvUnit2">km/s</small></div></div>
+ </div>
+ <div class="hvTransport"><select id="hvPicker" aria-label="选择飞行阶段"></select>
+   <button id="hvPrev" aria-label="上一阶段" title="上一阶段"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+   <div class="hvTrack"><div id="hvChapters"></div><span id="hvMarker"></span><input id="hvSeek" aria-label="高轨过程回放" type="range" min="0" max="10000" step=".1" value="0"><output id="hvTip" hidden></output></div>
+   <button id="hvForward" aria-label="下一阶段" title="下一阶段"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+   <select id="hvScale" aria-label="时间倍率" title="演示模式会在关键阶段放慢"><option value="0">演示</option><option value=".25">0.25×</option><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option><option value="300">300×</option><option value="1000">1000×</option><option value="3000">3000×</option></select>
+ </div>
+</div>
+<div id="hvLoading" role="status">载入高椭圆轨道</div>
+<dialog id="hvInfo"><button class="exit" aria-label="关闭">×</button><h2>高轨探测</h2><div id="hvScroll">
+<p>按中央启动键开始。点时间轴的阶段名可跳转。拖动旋转，滚轮或双指缩放，右键平移，双击复位。空格控制播放，左右键逐秒移动。演示按阶段变速，时钟显示仿真时间。点轨道小图切换视角，点载荷状态查看实验。</p>
+<h3>伴飞和升轨共用一套推进系统</h3>
+<p>贮箱段与四台尾部轨控推力器从发射起随星携带。首次点火抬升远地点，整星掉头后用同一组推力器反向修正。选择“尾部四机”可近看喷口。环框边缘的小喷口用于姿控。</p>
+<p id="hvTankData"></p><div id="hvPrior"></div><div id="hvMassData"></div><p id="hvClearData"></p>
+<p>滑行时整星对日，低空采样时切换为迎流姿态。以上为概念设计预算。按液体初装量的 2% 留作不可用残液，余量还需覆盖后续姿控、维持和处置。尚需实测干质量、耗量与贮箱残液，并验证连续点火能力、热控、结构与姿态稳定性。</p>
+<h3>400 × 60,000 km 高椭圆轨道</h3>
+<p>近、远地点高度来自课程草稿第 2 页“本实验”。以 6,371 km 球形地球为基准，以第二次点火后的首个完整远地点至远地点弧段为准。近、远地点由数值积分定位。等效半长轴和偏心率由两拱点估算，倾角、升交点和近地点幅角取修正关机瞬间的密切轨道值。</p>
+<div id="hvOrbitData"></div>
+<h3>两次有限时长变轨</h3>
+<p id="hvBurnData"></p>
+<p>高轨入口沿用交会模块解编结束时的时刻、星体位置、速度与剩余质量。燃烧期间按恒推力、变质量积分，主推沿速度方向抬升远地点，远地点附近反向修正近地点。全段按地球中心引力及扁率项 J₂ 积分。未计高阶重力项、日月引力、阻力、光压、导航与控制误差。调姿为平滑运动学演示。星历供地球自转和日照使用，暗部补光可关闭。</p>
+<h3>观测条件</h3>
+<p id="hvColdData"></p>
+<p>太空算力任务沿用草稿第 3 页的硅片与存储器叠层设计。这里演示读回比对、翻转定位与恢复，实际在轨错误率需要粒子谱、器件截面和屏蔽数据。芯片自检与冷离子观测分时安排。任务切换只表示计划。</p>
+<p>地球引力参数取自 <a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">JPL 天文常数</a>，磁轴依据 <a href="https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt" target="_blank" rel="noopener">国际地磁参考场第 14 版</a> 的一阶系数及年变率估算。地球与银河图沿用在轨模块。返回在轨运行将回到原伴飞场景。</p></div></dialog>
+
+</section>
+<section id="opening" aria-label="国科一号三维发射场" hidden tabindex="-1">
+<div id="lvView" aria-label="“综合运镜”会穿插箭载回望和喷管特写。“外部跟拍”保留全程外景。选“塔架仰拍”可回到发射工位看近景，离台后自动跟拍。点日出图标可回看首次飞出地影。拖动环绕，滚轮或双指捏合缩放，右键拖动平移" tabindex="0"></div>
+<div id="lvShade"></div>
+<div class="lvHeader">
+ <button id="pFilmBack" class="pBack" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg><span>任务首页</span></button>
+ <span class="lvMark"><b>01</b>　/　发射与入轨</span>
+ <div id="lvTools">
+  <select id="lvCamera" aria-label="镜头机位" title="切换镜头机位"><option value="outside" selected>外部跟拍</option><option value="cinema">综合运镜</option><option value="tower">塔架仰拍</option><option value="cluster">四机尾视</option><option value="heat">气动热图</option><option value="rim">掠地跟拍</option><option value="joint">一级分离</option><option value="joint2">二级分离</option><option value="bay">整流罩剖视</option><option value="cargo">星箭接口</option><option value="hinge">翼根特写</option><option value="hull">箭载回望</option><option value="bell">喷管近景</option></select>
+  <button id="lvSun" title="回看首次飞出地影" aria-label="回看首次飞出地影"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4m-9 3 2 2m16-2-2 2M6 5l1 2m11-2-1 2"/></svg></button>
+  <button id="lvGuide" title="恢复自动跟拍与构图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/><circle cx="12" cy="12" r="3"/></svg><span>自动跟拍</span></button>
+  <button id="lvReset" title="返回发射台" aria-label="返回发射台"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M4 11a8.5 8.5 0 1 1 1.7 6.4"/></svg></button>
+  <button id="lvHelp" title="操作、模型与来源" aria-label="操作、模型与来源"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.4"/></svg></button>
+  <button id="lvFull" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  <button id="lvNext" title="进入在轨运行">在轨运行<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</div>
+<div id="gcTrend"><div><span id="gcScale2"></span><span id="gcScale"></span></div><svg viewBox="0 0 236 65" aria-label="本段星间距离随时间变化"><path stroke="#63829a55" d="M3 5H233M3 32H233M3 60H233"/><path id="gcPath" fill="none" stroke-width="1.6" stroke="#73e5d3"/><path id="gcCursor" stroke="#ffbf70" stroke-dasharray="2 2"/><circle id="gcDot" fill="#ffbf70" r="3.5"/></svg></div><div id="gcObserver" class="gcTag" hidden><span>国科一号</span></div><div id="gcSubject" class="gcTag" hidden><span>东方红一号</span></div><div id="lvTitle">
+ <div><i></i> 东方红计划 <em>/</em> 发射仿真</div>
+ <h2 id="lvPhase">发射准备</h2>
+ <span id="lvStatus">三级运载器 · 沿海场景示意</span><button id="lrLaunch" type="button" aria-haspopup="dialog">运力核算<span id="lrMass">组合体 248.20 t</span> ›</button><button type="button" id="gcWindow">窗口核查 ›</button>
+ <div id="lvHeatKey" hidden><i></i><small>低<span>相对热强度</span>高</small></div>
+</div>
+<div id="lvClock"><div id="lvTime">T− 00:00:03</div><span id="lvRate">待命</span><small id="gcTime"></small></div>
+<div id="lvFoot">
+ <div class="lvInstruments">
+  <div class="lvMetrics lvLeft"><div><label>对地速度</label><b id="lvSpeed">0.0</b> <small>m/s</small></div><div><label>对地加速度</label><b id="lvAccel">0.0</b> <small>m/s²</small></div><div><label>过载</label><b id="lvLoad">1.00</b> <small>g</small></div></div>
+  <div class="lvDial"><svg viewBox="0 0 152 152" aria-hidden="true">
+   <circle cx="76" cy="76" r="73" stroke="#dceeff44" stroke-width="1"/>
+   <path d="M28 124 A68 68 0 1 1 124 124" stroke="#d2dfed8c" stroke-width="5" stroke-dasharray="1 4.33" stroke-linecap="butt"/>
+   <path d="M33 119 A61 61 0 0 1 69.7 15.32 M82.3 15.32 A61 61 0 0 1 119 119" stroke="#e2f3ff33" stroke-width="3"/>
+   <path id="lvSpArc" pathLength="1" d="M33 119 A61 61 0 0 1 69.7 15.32" stroke="#ffad6e" stroke-width="3.5"/>
+   <path id="lvHtArc" pathLength="1" d="M119 119 A61 61 0 0 0 82.3 15.32" stroke="#8fd8ff" stroke-width="3.5"/>
+   <path d="M76 6v10M7 76h12m114 0h12M45 133q31 17 62 0" stroke="#e1f0ffac"/>
+   </svg><button id="lvIgnite" aria-label="点火" disabled><svg viewBox="0 0 24 24"><path d="M12 2v10m-5-7a9 9 0 1 0 10 0"/></svg><strong>点火</strong></button>
+  </div>
+  <div class="lvMetrics lvRight"><div><label>高度</label><b id="lvAlt">0.000</b> <small>km</small></div><div><label id="lvField">马赫数</label><b id="lvMach">0.00</b> <small id="lvUnit"></small></div><div><label id="lvField2">动压</label><b id="lvQ">0.0</b> <small id="lvUnit2">kPa</small></div></div>
+ </div>
+ <div class="lvTransport"><select id="lvPicker" aria-label="选择飞行阶段"></select>
+   <button id="lvPrev" aria-label="上一阶段" title="上一阶段"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+   <div class="lvTrack"><div id="lvChapters"></div><span id="lvMarker">绕行一周</span><input id="lvSeek" aria-label="发射过程回放" type="range" min="0" max="10000" step=".1" value="0"><output id="lvTip" hidden></output></div>
+   <button id="lvForward" aria-label="下一阶段" title="下一阶段"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+   <select id="lvScale" aria-label="时间倍率" title="演示模式会在关键阶段放慢"><option value="0">演示</option><option value=".25">0.25×</option><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option><option value="300">300×</option></select>
+ </div>
+</div>
+<div id="lvLoading" role="status">载入三维发射场</div>
+<dialog id="liftReview" aria-labelledby="liftLabel">
+<div class="lrHead"><button id="lrQuit" type="button" aria-label="关闭">×</button><small>东方红-国科一号　 /　 任务 01</small><h2 id="liftLabel">运力核算</h2>
+<div id="lrTabs"><button type="button" data-lr="0" aria-pressed="true">分级质量</button><button type="button" data-lr="1" aria-pressed="false">包络与接口</button><button type="button" data-lr="2" aria-pressed="false">入轨复核</button><button type="button" data-lr="3">发射窗口</button><button type="button" data-lr="4">伴飞预算</button></div></div>
+<div id="lrScroll">
+<div class="lrSheet">
+<div class="lrTiles"><div>整星<b>620 kg</b></div><div>箭侧转接预留<b>80 kg</b></div><div>合计送入轨道<b>700 kg</b></div></div>
+<p>按长征四号丙的三级构型和装载量作初筛。卫星已含星侧半环及星上推进剂。箭侧半环和转接座随末级飞行，分离后留在箭上。</p>
+<div id="lrInstant"></div>
+<div id="lrStages"></div>
+<p class="lrNote">上方质量含尚未分离的所有上级和载荷，不能逐级相加。前两级还含 1.30 t 整流罩。各级推进剂计入偏二甲肼和四氧化二氮。</p>
+<details id="lrSense"><summary>余量对预留比例有多敏感</summary>
+<p>把每级装载量的一部分留作不可用量。保持本次耗量不变，负数表示该级出现缺口。各级余量不能互相借用，也不能换算为多带的载荷。</p>
+<label for="lrRate">各级按同一比例预留　<output id="lrRateValue"></output></label>
+<input type="range" id="lrRate" min="0" max="5" value="2" step=".1" aria-label="各级推进剂预留百分比">
+<div id="lrRoom" class="lrTiles" aria-live="polite"></div>
+<p id="lrLimit"></p></details>
+<details><summary>估算条件与来源</summary><p>按各级干质量 9.50 / 4.00 / 1.70 t 分配。各级装载 182 / 35 / 14 t，初始合计 248.20 t。干质量、转接件、罩重及等效比冲属于仿真假设。以起飞推力 2,992 kN 核算，初始推重比约 1.23。一级推力随气压变化，计入阻力。二、三级按变质量模型估算。各级余量可在上方调整预留比例复核。</p>
+<p><a href="https://newspaceeconomy.ca/wp-content/uploads/2023/06/itu-handbook-for-small-satellites-draft-october-2022.pdf#page=127" target="_blank" rel="noopener">国际电信联盟《小卫星手册》草案　表 7.1.2-8 ↗</a><br>
+<a href="https://www.faa.gov/sites/faa.gov/files/space/additional_information/2018_AST_Compendium.pdf#page=185" target="_blank" rel="noopener">美国联邦航空管理局　发动机推力量级 ↗</a><br>
+<a href="https://orbitaldebris.jsc.nasa.gov/quarterly-news/pdfs/ODQNv22i3.pdf" target="_blank" rel="noopener">美国国家航空航天局　末级质量与双机配置 ↗</a></p></details>
+</div>
+<div class="lrSheet" hidden>
+<div class="lrTiles"><div>整流罩外径<b>4.00 m</b></div><div>参考可用直径<b>3.60 m</b></div><div>收拢外包络<b>3.360 m</b></div></div>
+<div class="lrFit"><svg viewBox="-205 -205 410 410" role="img" aria-label="横截面，整流罩外壁、可用包络和收拢卫星最大径向外接圆"><circle r="199" stroke="#8199b0" fill="#94bede0a" stroke-width="2"/><circle r="187.84" stroke="#637c94" fill="none"/><circle r="180" stroke="#61eee0" stroke-dasharray="6 5" stroke-width="2" fill="#35f0cc0c"/><circle id="lrTest" r="168.023" stroke="#ffbb76" fill="#d0a76d09" stroke-width="2"/><path d="M-157 0H157M0-157V157" stroke="#8fa5c050"/><circle r="52" fill="#172939" stroke="#9ab0c0"/><path d="M0-157V-52M0 157V52" stroke="#cbdae5" stroke-width="3"/><path d="M-50 -32L-90 -78L-96 -69L-54 -23ZM50 -32L90 -78L96 -69L54 -23Z" fill="#406692" stroke="#9eb9d2"/><circle r="19" fill="#081725" stroke="#91aabd"/></svg>
+<div><small>单边剩余空间</small><b id="lrGap"></b><p>青色虚线为参考包络，橙圈表示收拢外接圆叠加假定偏移。仅作横截面示意。</p>
+<label for="lrDrift">偏心与挠度假设　<output id="lrMove"></output></label>
+<input id="lrDrift" type="range" min="0" max="150" step="5" value="0" aria-label="单边偏移假设，毫米"></div></div>
+<p>网页与 Blender 模型的内件净半径至少约 1.878 m，按模型计算余量约 198 mm。按更小的公开可用包络核算，单边余量约 120 mm。尚需核实实际罩型沿高度的限界及动态变形。</p>
+<button class="lrGo" data-jump="bay">查看整流罩剖视　→</button>
+<p>教学箭总高 50 m，罩长 9.98 m，收拢星高约 2.68 m。星箭分离环螺栓圆直径 381 mm，24 处连接。转接座高 314 mm，已给紧固件留出避让槽。上环随星，下环随箭。需要承载、刚度、振动与分离冲击试验。</p>
+<button class="lrGo" data-jump="cargo">查看星箭分离　→</button>
+<p><a href="https://www.spacechina.com/n25/n2014789/n2014809/c3216125/content.html" target="_blank" rel="noopener">中国航天科技集团　长四丙 4 米整流罩飞行记录 ↗</a></p>
+</div>
+<div class="lrSheet" hidden>
+<div class="lrTiles"><div>近地点高度<b>436 km</b></div><div>远地点高度<b>1,990 km</b></div><div>轨道倾角<b>68.43°</b></div></div>
+<p>依据东方红一号 2026 年 10 月 14 日的项目轨道档案。两行轨道根数的卫星编号为 04382。显示高度采用地心距减 6,371 km。</p>
+<div id="lrCompare"></div>
+<p>入轨后保留目标的实际相位差。先进入约 436 km 的近圆停泊轨道，滑行约 843 秒，再点火约 18 秒。两次工作间的滑行时长和重启条件尚待型号方确认。</p>
+<button class="lrGo" data-jump="relight">看三级再点火　→</button>
+<h3>末级余量 · 按 2% 预留</h3><p>三级两次点火累计提供约 4.01 km/s 速度增量。初次点火前质量 16.40 t，末次关机时约 4.15 t。剩余推进剂约 1.75 t，其中按装载量的 2% 预留 0.28 t，余约 1.47 t。</p>
+<p class="lrNote">沿海教学场景采用 14 日的轨道面候选。分离时目标仍在 6,770 km 外，后续调相、接近与离场耗液另计。实际点火窗口未确认。</p>
+<p>长四丙公开的 700 km 太阳同步轨道运力为 3 t。不同轨道不能直接相减求余量。实际任务需单独确认运力曲线和接口。</p>
+<p><a target="_blank" rel="noopener" href="https://m.spacechina.com/n2014789/n2014804/c4590001/content.html">中国航天科技集团　公开运力 ↗</a>　<a target="_blank" rel="noopener" href="https://file.spacechina.com/n25/n146/n238/n12985/c15345/content.html">三级二次启动 ↗</a></p>
+</div><div class="lrSheet" hidden>
+<div class="lrTiles"><div>核查区间 · 北京时间<b>10/14–15</b></div><div>真实发射窗口<b>未确认</b></div><div>三级复燃<b>条件待核</b></div></div>
+<h3>发射中心经过目标轨道面</h3>
+<table class="gwTable"><thead><tr><th>2026 年</th><th>酒泉 · 北行 / 南行</th><th>太原 · 北行 / 南行</th></tr></thead>
+<tbody><tr><td>10 月 14 日</td><td>13:03 / 22:19</td><td>12:12 / 21:40</td></tr><tr><td>10 月 15 日</td><td>12:51 / 22:07</td><td>12:00 / 21:28</td></tr></tbody></table>
+<p>以<a target="_blank" rel="noopener" href="https://ir.canterbury.ac.nz/server/api/core/bitstreams/f984fdf7-1c99-4e8b-8520-53f5f99a5749/content#page=16">场址概略位置 ↗</a>、地球自转和一号星历求过面瞬间，取到分钟。场址过面不足以确定点火时间。仍缺射向和落区限制、入轨误差、气象、测控与放行资料。</p>
+<h3>沿海教学场景 · 历史回放</h3>
+<div class="gwPick"><button data-trial="0">14 日 · 轨道面最接近</button><button data-trial="1">15 日 · 轨道面最接近</button><button data-trial="2">两天 · 分离距离最小</button></div>
+<p id="gwWhy"></p>
+<p class="lrNote">本片采用 14 日的轨道面候选，保留实际相位差。演示场景沿用原来的球面位置，与上表两座发射中心独立。时间均来自 2026 年 10 月的项目档案。</p>
+<h3>三级二次点火</h3>
+<p>近圆停泊后滑行 843.0 s，复燃 17.84 s，估计用液 581 kg，速度增量约 382.4 m/s。末级关机仍余约 1.75 t。<a href="https://file.spacechina.com/n25/n146/n238/n12985/c15345/content.html" rel="noopener" target="_blank">长四丙具备二次启动能力 ↗</a>。公开资料不足以确认该时长下的贮箱状态、沉底、热控、再启动和最短稳定工作时间。未单列滑行姿控与沉底工质。</p><p><a target="_blank" rel="noopener" href="https://www.sohu.com/a/708868624_121254561">风云三号 F 星任务报道 ↗</a>记载滑行约 600 s、再工作约 35 s。本次所需滑行长约 243 s，不能据此认定已验证。若只把滑行缩到 600 s，在相同圆轨道上点火位置将提前约 15.7°。</p>
+<button class="lrGo" data-jump="relight">看复燃过程　→</button>
+</div>
+<div class="lrSheet" hidden>
+<div class="lrTiles"><div>星箭分离时<b>6,770 km</b></div><div>名义星心间距<b>500 m</b></div><div>维持时长<b>109.53 min</b></div></div>
+<p>分离时国科一号在前，先延长轨道周期，让一号从另一高度通过。约八圈后在后方 10 km 匹配速度，再逐段靠近。500 m 指两颗卫星质心的理想间距。</p>
+<table class="gwTable"><thead><tr><th>阶段</th><th>完成 · 北京时间</th><th>耗液 / kg</th></tr></thead>
+<tbody><tr><td>调相及匹配</td><td>15 日 13:37</td><td>18.202</td></tr><tr><td>接近至 500 m</td><td>15 日 15:22</td><td>6.642</td></tr><tr><td>主动维持一圈</td><td>15 日 17:11</td><td>0.132</td></tr><tr><td>解编至 50 km</td><td>15 日 18:51</td><td>2.295</td></tr><tr><td>高轨入口</td><td>592.73 kg</td><td>合计 27.271</td></tr></tbody></table>
+<p>按分离后状态积分地球扁率影响。近距段用规定的间距曲线反算相对加速度和等效耗液。需要约 6 N 量级的合成推力，微推力器按 220 s 等效比冲估算，未校核最小冲量、推力方向与控制分配。</p>
+<details><summary>失去控制后还能保持 500 m 吗</summary>
+<p>从伴飞开始后四个时刻分别停止修正，只保留相对重力作用，继续积分一圈。不同起始相位下的最小间距如下。</p>
+<table class="gwTable"><thead><tr><th>停止时刻</th><th>最小间距</th><th>最大间距</th></tr></thead><tbody>
+<tr><td>伴飞开始</td><td>438 m</td><td>592 m</td></tr>
+<tr><td>1/4 圈</td><td>202 m</td><td>510 m</td></tr>
+<tr><td>1/2 圈</td><td>451 m</td><td>586 m</td></tr>
+<tr><td>3/4 圈</td><td>500 m</td><td>1,404 m</td></tr></tbody></table>
+<p>四个确定性算例仅用于发现风险，未估计失控概率。若任何时候均不得进入 500 m 范围，本方案还不满足要求。</p></details>
+<p class="lrNote">500 m 是名义设定值，未留误差缓冲。无双方精密定轨协方差、相对导航、故障漂移和避碰验证，无法给出实际安全保证。<a href="https://ntrs.nasa.gov/api/citations/20230002470/downloads/CA_Handbook_CM%20Version%202-24-23.docx.pdf" target="_blank" rel="noopener">交会风险评估参考 ↗</a></p>
+<button class="lrGo" data-moment="first">远距调相</button>　<button class="lrGo" data-moment="gate">10 km 接近</button>　<button class="lrGo" data-moment="join">进入伴飞</button>
+</div>
+</div></dialog>
+
+<dialog id="lvInfo"><button class="exit" aria-label="关闭">×</button><h2>发射与入轨</h2>
+ <p>“综合运镜”会穿插箭载回望和喷管特写。“外部跟拍”保留全程外景。选“塔架仰拍”可回到发射工位看近景，离台后自动跟拍。点日出图标可回看首次飞出地影。拖动环绕，滚轮或双指捏合缩放。右键拖动或双指移动可平移。点选箭体、分离件或卫星可跟随该部位。双击或选“自动跟拍”恢复构图。点选阶段跳转，空格暂停或继续，按逗号、句号前后微调 0.05 秒。</p>
+ <p>选择“四机尾视”“气动热图”“掠地跟拍”或“星箭接口”可直接查看对应阶段。画面处于所选阶段时保留当前任务时刻。切回“综合运镜”可继续自动跟拍。</p>
+ <h3>时间与遥测</h3>
+ <p>演示模式压缩巡航时间，在点火、跨声速和各次分离前后放慢。进度条按演示时长分段，T 时钟显示从点火开始的仿真秒数。选择 1× 可按实时时长观察。左、右弧分别表示对地速度与高度，相应满量程为 8 km/s 和 2,000 km。调相后左弧改为接近进度（对数），右弧为星上剩余液体比例。距离变化率为负表示两星靠近。两条轨迹绘制最近一圈已飞过的路径，光点只标位置。</p>
+ <p>对地速度相对旋转地球，对地加速度取速率对时间的导数。过载是加速度计比力除以标准重力，滑行时接近 0 g。地心惯性速度包含地球自转。地球按球体近似，大气采用无风<a href="https://ntrs.nasa.gov/citations/19770009539" target="_blank" rel="noopener">标准大气</a>，86 公里以上不显示马赫数。<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure/" target="_blank" rel="noopener">动压</a>由密度与相对空气速率计算。</p>
+ <h3>夜间发射与首次出影</h3>
+ <p>按回放时刻和星历计算太阳方向。以地球球面遮挡太阳圆面的比例判定本影、半影和阳照，按晴空气柱近似低空消光。日出图标会跳至首次出影前约 7 秒。地表随地球自转。低空海岸、厂区、天气与灯光为模拟场景。夜间在箭体和卫星边缘增加摄影补光，补光不计入太阳辐照、供电和热控计算。</p>
+ <h3>太阳翼收放</h3>
+ <p>选“整流罩剖视”看发射时的收拢状态。抛罩后双翼仍锁紧。星箭分离并消旋后，按“太阳翼展开”看双翼转动，选“翼根特写”观察转轴与限位销。拖动时间轴可回看。</p>
+ <p>本方案假设分离后 12 秒开始解锁，32 秒完成锁定。单翼转动 90°，双翼外缘间距由约 1.19 米增至 3.04 米。动作参考 <a href="https://ntrs.nasa.gov/citations/20180003009" target="_blank" rel="noopener">NASA 太阳翼机构试验</a>。这里演示刚体运动，未模拟柔性振动、锁紧冲击和姿态耦合。</p>
+ <h3>载荷与光学效果</h3>
+ <p>参照长征四号系列。一级四个主喷口，二级一主四游，三级双喷口。点击“运力核算”查看各级用量、收拢间隙和入轨结果。620 kg 整星含星侧分离环，另给箭侧结构分配 80 kg。探杆保持固定。仍需核对动态包络与接口承载。</p>
+ <p>在可见光下，气流密度变化表现为局部折射。选择“气动热图”可查看整流罩迎风面的伪彩示意。颜色随空气密度、相对速度、表面朝向和受热历史变化，仅表示本次上升中的相对强度。未计算实际壁温或热流，也未模拟再入。镜头节奏和强光处理参考 <a target="_blank" rel="noopener" href="https://github.com/vokako/starship-flight-15-cg">Starship Flight 15 CG</a>。</p>
+ <h3>场景与物理边界</h3>
+ <p>场景参考<a href="https://www.cmse.gov.cn/xwzx/202204/t20220414_49510.html" target="_blank" rel="noopener">文昌发射场</a>和 <a href="https://www.spacex.com/launches/crew12" target="_blank" rel="noopener">SpaceX 发射影像</a>。俯视海岸采用生成的示意地表纹理。50 米高的三级教学箭、沿海布景和时序均为演示设定。实际长征四号丙的发射场和批次构型另行确定。Blender 建立米制箭体模型并烘焙局部遮蔽，Three.js 实时渲染。太阳方位按回放时间计算。夜景采用暗部增亮，画面亮度仅供观察。跨声速时的微弱折射表现密度跃变，白雾表现湿空气局部降温凝结。<a target="_blank" rel="noopener" href="https://science.nasa.gov/image-article/apod-2021-april-24-streak-and-plume-from-spacex-crew2-launch/">羽流</a>、烟雾与<a target="_blank" rel="noopener" href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/schlieren-systems/">折射</a>只做视觉近似，未求解流场。喷管热辉光按点火时长与关机冷却示意，不代表实测温度。</p>
+ <p>上升段采用连续位置和速度插值。各级关机后脱离，分离件采用短时相对运动和自转示意。<a target="_blank" rel="noopener" href="https://www.space.com/spacex-rocket-fairing-separation-launch-video.html">整流罩分离</a>时两半壳体分别外移与翻转。星箭分离后，成对小推力脉冲抑制残余转动，反作用轮完成平滑转向和对地定姿。姿控构型参考 <a href="https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/" target="_blank" rel="noopener">NASA 小卫星姿控资料</a>，未模拟内部轮系与磁卸载。</p>
+ <p>以项目中 2026 年 10 月 14 日东方红一号的星历为参照，先停泊，再由三级二次点火进入 436 × 1,990 km 椭圆。大气段布景与光照为示意。分离后按地球自转映射星历，含地球扁率项。远景光点用于定位。点击右上“入轨调相”可直接查看相位差和接近过程，到达后自动转入在轨运行。真实窗口、避碰与执行条件待核。进入“在轨运行”将切换到独立的伴飞场景。所有读数均为仿真值。</p></dialog>
+</section>
+<style>
+#packStatus{position:fixed;z-index:2147483646;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(350px,88vw);border:1px solid #809db055;border-radius:12px;background:#061320ed;color:#f0f7ff;padding:13px 16px;box-shadow:0 6px 28px #0007;font:13px/1.6 system-ui;letter-spacing:.04em;box-sizing:border-box}
+#packStatus[hidden],#packRetry[hidden]{display:none}
+#packStatus output{float:right;font-variant-numeric:tabular-nums;color:#a5ecd9}
+#packRail{height:3px;background:#25394c;margin-top:8px;overflow:hidden;border-radius:3px}
+#packRail i{display:block;width:100%;height:100%;background:#84e0cc;transform-origin:left;transform:scaleX(0);transition:transform .15s}
+#packRetry{color:#ffe0af;background:transparent;border:0;font:inherit;cursor:pointer;float:right}
+@media(max-width:850px){#packStatus{top:70px}}
+</style>
+<div id="packStatus" role="status"><button id="packRetry" hidden>重试</button><output id="packPct"></output><span id="packText">载入三维首页</span><div id="packRail"><i></i></div></div>
+<script>/*! © 2026 @lhd · 原创部分禁止未经授权商用 · 第三方内容依原许可 · LICENSE.txt */
+(()=>{"use strict";const e=e=>document.getElementById(e);const t=e("opening");const n=document.querySelector("main"),c=e("sky");const o=window.FlightOpening={active:true,mode:null};const i=(t,n)=>{e(t).title=n;e(t).setAttribute("aria-label",n)};const l=e("portal");let u="pLaunch";function r(){e("workshop").hidden=o.mode!=="structure";e("stageGK").hidden=!["structure","home"].includes(o.mode);document.dispatchEvent(new Event("gkroute"))}function h(){const t=!!document.fullscreenElement;e("pFull").dataset.alt=String(t);i("pFull",t?"退出全屏":"全屏");e("pFull").hidden=!document.fullscreenEnabled}document.addEventListener("fullscreenchange",h);h();e("pFull").onclick=f;function d(e){n.inert=e;c.inert=e}function s(n,i=false){if(n!=="home"&&!window.siteReady(n)){window.loadScene(n,()=>s(n,i));return}const h=o.mode;if(h===n)return;if(!i){try{if(h==="home"&&n!=="home")history.pushState({dfh:n},"");else if(n!=="home")history.replaceState({dfh:n},"");else if(history.state?.dfh===h){history.back();return}}catch{}}o.mode=n;o.active=n!=="orbit";document.body.dataset.phase=n;if(h==="orbit"){document.querySelectorAll("dialog[open]").forEach(e=>e.close());document.dispatchEvent(new Event("flightopening"))}if(h==="high"){e("highFlight").hidden=true;document.dispatchEvent(new Event("highmode"))}if(h==="launch")document.dispatchEvent(new Event("launchmode"));d(o.active);l.hidden=n!=="home";t.hidden=n!=="launch";r();if(n==="home"){document.title="东方红-国科一号｜三维交互式全流程物理仿真平台";if(h)e(u).focus({preventScroll:true})}else if(n==="structure"){u="pInspect";document.title="结构解析 · 东方红-国科一号";e("workshop").setAttribute("tabindex","-1");e("workshop").focus({preventScroll:true})}else if(n==="high"){document.title="高轨探测 · 东方红-国科一号";u="pHigh";e("highFlight").hidden=false;e("highFlight").focus({preventScroll:true});document.dispatchEvent(new Event("highmode"))}else if(n==="launch"){document.title="发射与入轨 · 东方红-国科一号";u="pLaunch";t.focus({preventScroll:true});document.dispatchEvent(new Event("launchmode"))}else{document.title="在轨运行 · 东方红-国科一号";u="pOrbit";if(!e("loading")?.hidden)e("pLoadBack")?.focus({preventScroll:true});else c.querySelector("canvas")?.focus({preventScroll:true});document.dispatchEvent(new Event("flightenter"))}}function a(){s("home")}function m(){s("orbit")}e("pInspect").onclick=()=>s("structure");e("gBack").onclick=a;e("pLaunch").onclick=()=>s("launch");e("pOrbit").onclick=m;e("pFilmBack").onclick=e("orbitHome").onclick=a;e("lvNext").onclick=m;e("pHigh").onclick=()=>s("high");e("pHighBack").onclick=a;e("hvNext").onclick=m;window.addEventListener("popstate",e=>s(["launch","orbit","structure","high"].includes(e.state?.dfh)?e.state.dfh:"home",true));try{history.replaceState({dfh:"home"},"")}catch{}async function f(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch{}}s("home",true)})();</script>
+<script>/*! © 2026 @lhd · 原创部分禁止未经授权商用 · 第三方内容依原许可 · LICENSE.txt */
+(()=>{"use strict";const e={core:["assets/core-7e6d26bb2f617f05.json",3736191,"7e6d26bb2f617f05d54780b202c8afd0db338410d76e19ccceb506109887f919"],earth:["assets/earth-be3686cb7b2d3716.json",4741896,"be3686cb7b2d3716f3c1a2be05226e76d37db8d4a2e3bfc5d09a0c999a5e0899"],motion:["assets/motion-554f9ea16dbda935.json",2072405,"554f9ea16dbda9352dea0e9af0909c1de8c1797c572f8ff1d06fd9fd103f18ed"],sky:["assets/sky-1dac8347bec3c872.json",2144191,"1dac8347bec3c872f2625389a877f0042efc4b67a45a610706092958723dec6a"],flight:["assets/flight-0d0790153b37dab6.json",9313231,"0d0790153b37dab68549b39a1c1a2f10e7d87aa6c9dfdecba35083a3a35352e7"],orbit:["assets/orbit-59ab8a5d051d13bf.json",4552406,"59ab8a5d051d13bf89dbc395b246b150bf2a5fc1eb235968cf1d4a17cf3f0601"],models:["assets/models-0c4bc9b89efca5a5.json",11973120,"0c4bc9b89efca5a5321f5570d81efbe7c1a237a6d15dbc95eb393b344b5c0f7a"],stars:["assets/stars-20950740ca09eb35.json",4643367,"20950740ca09eb356f908763bc01c62e9a5be9b22ad7db25149d9c8ac88d68ac"],station:["assets/station-dd83e634f311fd56.json",9449274,"dd83e634f311fd566b68cf4be93d8a7d6cb8f6646665673bf762d3950566eda5"],lab:["assets/lab-4d7c40a1ef9a13af.json",356809,"4d7c40a1ef9a13af53020b477ff5d17e4511bda55fe5198fab87dfb8cd0369dc"]};const t={home:["core","earth"],structure:["motion"],high:["motion","sky"],launch:["motion","sky","flight"],orbit:["motion","sky","orbit","models","stars","station","lab"]};const a={home:"三维首页",structure:"结构解析",launch:"发射与入轨",orbit:"在轨运行",high:"高轨探测"};const o=e=>document.getElementById(e);const n=o("packStatus"),s=o("packRetry"),r=o("packPct"),c=o("packText"),d=n.querySelector("i");const i={},f={},l={},b=new Set,h=new Set;const u={2:"imagerySources",3:"planetMaps",4:"orbitTelemetryData",5:"thirdPartyLicenses",8:"duetMeta",11:"orbitEphemerisData",15:"blenderModels",17:"satelliteShapes",20:"surveyArchive",22:"starPositions",25:"issAsset",30:"lvData",32:"dqPriors",33:"dqEvidence",34:"dqBundle"};let m=null,y;function w(){if(!m||!s.hidden)return;if(!m.keys.length){r.textContent="";d.style.transform="scaleX(1)";c.textContent="初始化"+a[m.mode];return}const e=m.keys.reduce((e,t)=>e+(l[t]||0),0);const t=Math.min(1,e/m.total);r.textContent=Math.floor(t*100)+"%";d.style.transform="scaleX("+t+")";c.textContent=(t<1?"载入":"初始化")+a[m.mode]}async function p(e,t){const a=await crypto.subtle.digest("SHA-256",e);return Array.from(new Uint8Array(a),e=>e.toString(16).padStart(2,"0")).join("")===t}async function E(t){const[a,o,n]=e[t],s=new URL(a,document.baseURI).href;let r,c;try{c=await(y??=caches.open("ucas-sat1-lhd-v1"));const d=await c.match(s);if(d){const f=await d.arrayBuffer();if(await p(f,n))r=f;else await c.delete(s)}}catch{}if(!r){const b=new AbortController;let h;function u(){clearTimeout(h);h=setTimeout(()=>b.abort(),60000)}try{u();const m=await fetch(s,{signal:b.signal,cache:"no-cache"});if(!m.ok)throw Error(a+" "+m.status);const E=new Uint8Array(o),g=m.body.getReader();let k=0;for(;;){const{value:j,done:v}=await g.read();if(v)break;u();E.set(j,k);k+=j.length;l[t]=k;w()}if(k!==o||!await p(E,n))throw Error("Integrity "+a);r=E.buffer;if(c)c.put(s,new Response(r,{headers:{"Content-Type":"application/json"}})).catch(()=>{})}finally{clearTimeout(h)}}Object.assign(i,JSON.parse((new TextDecoder).decode(r)));l[t]=o;w()}function g(e){if(!f[e])f[e]=E(e).catch(t=>{delete f[e];l[e]=0;throw t});return f[e]}function k(e){if(h.has(e))return;const t=i[e];if(!t)throw Error("missing "+e);if(u[e])o(u[e]).textContent=t;else if(e===39)o("gkZip").href=t;else{const a=document.createElement("script");if(e===37){o("earthEpisode").removeAttribute("id");a.id="earthEpisode"}a.textContent=t;let n;const s=e=>{n=e.error||Error(e.message)};window.addEventListener("error",s);try{if(e===31)o("earthEpisode").before(a);else document.body.appendChild(a)}finally{window.removeEventListener("error",s)}if(n)throw n}h.add(e);delete i[e]}function j(e){if(b.has(e))return;if(e==="home")[1,2,3,5,6,7,38].forEach(k);else{[10,11,12,13,36].forEach(k);if(e!=="structure"&&!h.has(37))o("earthEpisode").textContent=i[37];if(e==="launch")[30,31].forEach(k);if(e==="orbit"){[4,8,9,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,32,33,34,39,35].forEach(k);const e=o("earthEpisode");k(37);e.remove()}}b.add(e)}window.siteReady=e=>{if(!b.has(e))return false;if(m&&m.mode!=="home"){m=null;n.hidden=true}return true};let v;window.loadScene=async function o(d,i){if(d!=="home"&&!b.has("home")){v=()=>o(d,i);return}const f=t[d].filter(t=>!l[t]||l[t]<e[t][1]);const h=m={mode:d,keys:f,total:f.reduce((t,a)=>t+e[a][1],0)||1};n.hidden=false;s.hidden=true;w();try{await Promise.all(t[d].map(g));if(m!==h)return;j(d);m=null;n.hidden=true;if(i)i();if(d==="home"&&v){const e=v;v=null;e()}}catch(e){if(m!==h){console.error(e);return}console.error(e);c.textContent=a[d]+"加载失败";r.textContent="";s.hidden=false;s.onclick=()=>o(d,i)}};window.addEventListener("popstate",()=>{v=null;if(m&&m.mode!=="home"){m=null;n.hidden=true}},true);document.addEventListener("DOMContentLoaded",()=>window.loadScene("home"),{once:true})})();</script>
+
+
+<div role="status" id="loading">正在载入星历与三维场景</div><button class="pBack" id="pLoadBack" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>任务首页</button>
+
+<script id="imagerySources" type="application/json"></script>
+<script id="planetMaps" type="application/json"></script>
+<script type="application/json" id="orbitTelemetryData"></script>
+
+<script id="thirdPartyLicenses" type="text/plain"></script>
+
+
+<script type="application/json" id="duetMeta"></script>
+
+
+<script type="application/json" id="orbitEphemerisData"></script>
+
+
+
+
+<script id="blenderModels" type="application/json"></script>
+
+<script id="satelliteShapes" type="application/json"></script>
+
+
+<script id="surveyArchive" type="application/json"></script>
+
+<script type="application/json" id="starPositions"></script>
+
+
+<script type="application/json" id="issAsset"></script>
+
+
+
+
+<script type="application/json" id="lvData"></script>
+
+<script type="application/json" id="dqPriors"></script>
+<script type="application/json" id="dqEvidence"></script>
+<script type="text/plain" id="dqBundle"></script>
+
+
+<script type="text/plain" id="earthEpisode"></script>
+</body></html>
