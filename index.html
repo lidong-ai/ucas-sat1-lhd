@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040910">
 <title>东方红-国科一号｜三维交互式全流程物理仿真平台</title>
-<meta name="description" content="在线体验东方红-国科一号三维航天仿真。从发射入轨、与东方红一号相距 500 米伴飞，到高椭圆轨道探测，自由旋转卫星、拆解载荷，观察轨道动力学与双波长激光回波。">
+<meta name="description" content="在线体验东方红-国科一号三维航天仿真。从发射入轨、与东方红一号在 500 米边界外伴飞，到高椭圆轨道探测，自由旋转卫星、拆解载荷，观察轨道动力学与双波长激光回波。">
 <link rel="canonical" href="https://lidong-ai.github.io/ucas-sat1-lhd/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="东方红-国科一号｜三维交互式全流程物理仿真平台">
-<meta property="og:description" content="从发射入轨到 500 米伴飞，再到高轨探测。自由切换视角，查看飞行遥测与卫星内部结构。">
+<meta property="og:description" content="从发射入轨到双星伴飞，再到高轨探测。自由切换视角，查看飞行遥测与卫星内部结构。">
 <meta property="og:url" content="https://lidong-ai.github.io/ucas-sat1-lhd/">
 <meta property="og:image" content="https://lidong-ai.github.io/ucas-sat1-lhd/images/launch.png">
 <style>
@@ -498,19 +498,19 @@ body:not([data-phase=orbit]) #pLoadBack,#loading[hidden]+#pLoadBack{display:none
 #lvSun:hover{color:#ffc88a;border-color:#e4b78173}
 @media(max-width:385px){#lvTools #lvHelp{display:none}#lvTools #lvSun{padding:0 4px}.lvHeader{left:10px;right:10px}#lvTools{gap:3px}}
 </style><style>
-#lvHeatKey{margin-top:14px;width:clamp(105px,13vw,210px);text-shadow:0 1px 5px #010912}
-#lvHeatKey i{display:block;height:5px;width:100%;background:linear-gradient(90deg,#172748,#235ae1 25%,#1ccecc 43%,#f6b533 64%,#ff4b0a 79%,#ffefca);position:relative;border-radius:3px}
-#lvHeatKey i:after{position:absolute;content:"";width:2px;height:11px;left:var(--warm);top:-3px;background:#fff;box-shadow:0 0 3px #000}
-#lvHeatKey small{padding-top:6px;color:#e1ebf6;display:flex;justify-content:space-between;font-size:11px;font-weight:500}
-#lvHeatKey[hidden]{display:none}
-@media(max-width:520px){#lvStatus{font-size:10px}.lvHeader #lvCamera{width:78px}#lvHeatKey small{font-size:9px}}
 
 
-#lvTitle #lvHeatKey{display:block;letter-spacing:.02em}
-#lvTitle #lvHeatKey[hidden]{display:none}
-#lvTitle #lvHeatKey i{display:block;width:100%;height:5px;background:linear-gradient(90deg,#172748,#235ae1 25%,#1ccecc 43%,#f6b533 64%,#ff4b0a 79%,#ffefca)}
-#lvTitle #lvHeatKey small{white-space:nowrap;line-height:1.4}
-#lvTitle #lvHeatKey span{font-size:inherit}
+
+
+
+@media(max-width:520px){#lvStatus{font-size:10px}.lvHeader #lvCamera{width:78px}}
+
+
+
+
+
+
+
 </style><style>#lvTitle{isolation:isolate;text-shadow:0 1px 5px #051323e6}#lvTitle:before{content:"";position:absolute;inset:-76% -82% -68% -91%;background:radial-gradient(ellipse,rgba(3,12,25,.57),rgba(3,12,25,.27) 36%,transparent 71%);z-index:-1;pointer-events:none}#lvClock{text-shadow:0 1px 6px #04112a}</style><style>#portal,#workshop,#stageGK{position:fixed;inset:0;overflow:hidden;z-index:106;user-select:none;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:#f5f8ff;letter-spacing:0;font-weight:400;pointer-events:none;outline:none;--tint:#ffd096;--edgeG:clamp(20px,5.6vw,156px)}
 #stageGK{z-index:104;pointer-events:auto;touch-action:none;background:#010408}#stageGK canvas{width:100%;height:100%;cursor:grab;touch-action:none;display:block}
 #portal [hidden],#workshop [hidden],#portal[hidden],#stageGK[hidden],#workshop[hidden]{display:none!important}
@@ -1197,7 +1197,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 @media(max-width:700px){#liftReview #lrTabs{gap:0;justify-content:space-between}#liftReview #lrTabs button{font-size:11px}#opening #gcWindow{font-size:10px;margin-left:3px;padding:.46em .4em}
 #opening #gcTime{font-size:9px}#opening .gcTag{font-size:10px}#opening #lvNext{font-size:10px;padding:0 6px}
 #liftReview table.gwTable{font-size:11px}#opening #lvTitle #lrLaunch{padding:4px 5px}}
-@media(max-width:460px){#opening #lvNext svg{display:none}#opening #lvTitle #lrLaunch span{display:none}#opening #lvStatus{max-width:60vw}#opening #lvPicker{width:63px}#opening #lvGuide span{display:none}#opening #lvCamera{width:65px}}
+@media(max-width:460px){#opening #lvNext svg{display:none}#opening #lvTitle #lrLaunch span{display:none}#opening #lvStatus{max-width:60vw}#opening #lvPicker{width:63px}#opening #lvGuide span{display:none}#opening #lvCamera{width:clamp(76px,calc(100vw - 330px),108px)}}
 @media(max-width:365px){#liftReview #lrTabs button{font-size:10px}#opening #lvClock #gcTime{max-width:108px;line-height:1.4;white-space:nowrap}#opening #lvTitle h2{font-size:17px}}
 @media(max-height:500px){#opening #lvClock #gcTime{margin-top:2px}#opening #lvStatus{display:none}}
 
@@ -1216,7 +1216,122 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 #portal .gAuthor{position:absolute;top:calc(5.2% + 21px);right:calc(var(--edgeG) + 61px);transform:translateY(-50%);font-size:clamp(12px,1vw,16px);line-height:1.45;letter-spacing:.055em;color:#c8d1df;white-space:nowrap;text-shadow:0 2px 8px #000;pointer-events:none}
 @media(max-height:640px){#portal .gAuthor{top:calc(3.3% + 21px)}}
 @media(max-width:700px){#portal .gAuthor{top:auto;bottom:calc(1.4vh + env(safe-area-inset-bottom));right:var(--edgeG);transform:none;font-size:11px}}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='%23fa743e'/%3E%3Cellipse cx='20' cy='20' rx='21' ry='6' transform='rotate(-32 20 20)' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E"><meta name="copyright" content="© 2026 @lhd · 未经授权禁止商用"><style>#portal a.gAuthor{pointer-events:auto;text-decoration:none;z-index:12}#portal a.gAuthor:hover,#portal a.gAuthor:focus-visible{color:#ffd6a1;text-decoration:underline}</style></head>
+</style><style>#opening[data-plume] #lvChapters{display:none}#opening[data-plume] #lvPicker{display:block;width:88px;height:31px;font-size:11px;padding:0 4px}@media(max-width:700px){#opening[data-plume] #lvPicker{width:70px;font-size:10px;padding:0 2px}}</style><style>
+#opening #lvEnhance[aria-pressed="true"]{color:#ffc28e;background:linear-gradient(150deg,#4a261aab,#170f15c7);border-color:#ffac6c8c}
+#opening #lvEnhance[hidden],#opening #lvDetail[hidden],#opening[data-chasing="true"] #lvEnhance,#opening[data-chasing="true"] #lvDetail{display:none!important}
+#opening #lvDetail{position:absolute;z-index:3;pointer-events:auto;background:none;box-sizing:border-box;border:1px solid #b8cfe766;padding:0;color:#f2f6fe;cursor:zoom-in;box-shadow:0 8px 35px #01040644;text-align:left}
+#opening #lvDetail:hover{border-color:#ffc18b}
+#lvDetail:after,#lvDetail:before{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+#lvDetail:before{left:-1px;top:-1px;border-left:2px solid #ffb272;border-top:2px solid #ffb272}
+#lvDetail:after{right:-1px;bottom:-1px;border-right:2px solid #ffb272;border-bottom:2px solid #ffb272}
+#lvDetail span{font:500 12px var(--font);letter-spacing:.06em;display:flex;align-items:center;justify-content:space-between;position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,#020811c9)}
+#lvDetail svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.6;fill:none}
+@media(max-width:920px){#opening #lvEnhance span{display:none}#lvDetail span{font-size:10px;letter-spacing:.01em;padding:19px 7px 5px}#lvDetail svg{width:12px;height:12px}}
+@media(max-width:404px){#opening #lvTools{gap:3px}#opening #lvTools button{padding-left:4px;padding-right:4px;min-width:26px}#opening #lvCamera{width:clamp(72px,calc(100vw - 265px),108px)}#opening #lvNext{font-size:9px}}
+@media(max-width:354px){#opening #lvTools #lvSun{display:none}}
+</style>
+<style>
+#opening #lvFramer[hidden],#opening #lvFraming button[hidden],#opening #lvGlass[hidden],#opening[data-chasing=true] :is(#lvFramer,#lvGlass){display:none!important}
+#opening .lvHeader{z-index:5}
+#opening #lvGlass[data-zoom]{border-color:#ffb57991;color:#ffd0a0}
+#opening #lvGlass[aria-expanded=true],#opening #lvTools #lvFraming [aria-pressed=true]{background:#492d1bee;color:#ffd2a6;border-color:#ffbb728c}
+#opening #lvTools #lvFramer{position:absolute;top:calc(100% + 10px);right:0;box-sizing:border-box;width:min(268px,100%);pointer-events:auto;font:12px var(--font);color:#f0f5fa;padding:13px 15px 15px;border:1px solid #b2d2ef4d;background:linear-gradient(127deg,#102235f5,#060d18ec);backdrop-filter:blur(16px);border-radius:10px;box-shadow:0 10px 26px #01060d4f;max-height:calc(100dvh - 78px);overflow:auto}
+#opening #lvFramer .lgLine{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#opening #lvFramer #lvMag{font:500 14px var(--mono);margin-right:auto;color:#ffc17f;letter-spacing:0}
+#opening #lvFramer #lvOptics{font:11px var(--font);font-variant-numeric:tabular-nums;color:#b8cbde;letter-spacing:.03em}
+#opening #lvFramer #lvFraming{display:flex;gap:6px;margin-top:13px}
+#opening #lvTools #lvFramer button{justify-content:center;min-height:30px;flex:1;padding:0 5px;font-size:12px;letter-spacing:.02em;border-radius:5px}
+#opening #lvTools #lvFramer #lvGlassReset{flex:none;border:0;background:none;color:#dbe7f2ab;padding:0 2px 0 14px;min-height:25px}
+#opening #lvTools #lvFramer #lvGlassReset:hover{color:#ffd0a1}
+#opening #lvFocal{display:block;pointer-events:auto;appearance:auto;accent-color:#ffc183;cursor:ew-resize;margin:2px 0 3px;width:100%;height:26px;touch-action:none}
+#opening #lvFocal:disabled{cursor:default;opacity:.36}
+@media(max-width:1060px){#opening .lvMark{display:none}}
+@media(max-width:766px){#opening #lvGuide span{display:none}#opening #lvTools{gap:4px}}
+@media(max-width:455px){#opening .lvHeader{left:9px;right:9px}#opening #lvTools{gap:3px}#opening #lvTools button{min-width:28px;padding-inline:5px}#opening #lvTools #lvNext{padding-inline:6px}}
+
+#opening #gcOrbits{display:none;position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+#opening[data-chasing=true] #gcOrbits{display:block}
+#opening #gcTrend{width:clamp(198px,17.6vw,289px);right:var(--rail);top:clamp(172px,29.5vh,34vh);padding:16px 17px;border-color:#95bdda36;color:#d6e5ed;background:linear-gradient(135deg,#0b1c2cdd,#040c16b8);box-shadow:0 14px 38px #0002;font-size:12px;backdrop-filter:blur(10px)}
+#gcHead{display:block;font-weight:600;letter-spacing:.09em;font-size:14px;color:#f5faff;margin-bottom:12px}
+#gcTrend section{display:flex;gap:7px;align-items:center;margin:7px 0;color:#7de3dd}
+#gcTrend section strong{font:500 12px var(--mono);margin-left:auto;color:#f4f8fa}
+#gcTrend section i{width:16px;height:0;border-top:2px solid currentColor}
+#gcTrend #gcRowB{color:#ffc183}#gcTrend #gcRowB i{border-top-style:dashed}
+#gcTrend[data-view=nav] section i{display:none}#gcTrend[data-view=nav] #gcRowB{color:#afc3d1}
+#gcTrend div{border-top:1px solid #85b3d12e;padding-top:11px;margin-top:13px}
+#gcTrend #gcBottom{color:#f3dec3;font-size:12px;margin-top:9px;letter-spacing:.04em}
+#gcBudgetCaption{font-weight:500}
+#gcTest{background:#0a1929;border:1px solid #84b5c530;border-radius:10px;padding:16px;color:#b1c9dc;font-size:12px}
+#gcTest .gcTestTitle,#gcTest label,#gcTest .gcTick{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#gcTest .gcTestTitle strong{font-size:15px;color:white}#gcFault{margin:11px 0}
+#gcTest input{display:block;width:100%;margin:9px 0 5px;cursor:pointer;accent-color:#8ee5da}
+#gcTest .gcTick{font-size:10px;color:#96aebe}
+#gcTest #gcAnswer{margin:14px 0 9px;color:#8feadf;line-height:1.7;font-size:14px;font-variant-numeric:tabular-nums}
+#gcTest #gcAnswer[data-risk=true]{color:#ff8c7d}
+#gcTest #gcFaultPlot{display:block;width:100%;height:auto;max-width:none}
+#gcTest #gcAction{margin:6px 0 0;font-size:12px}
+#gcTest output{color:#f7deb0}#liftReview #gcValues b{font-size:clamp(14px,1.38vw,20px)}
+#opening .gcTag span{line-height:1.28;letter-spacing:.035em;white-space:nowrap}
+#opening .gcTag:before{box-shadow:0 0 0 3px #020b1377,0 0 12px currentColor}
+#opening[data-chasing=true] #lvStatus{letter-spacing:.04em}
+@media(max-height:730px){#opening #gcTrend{top:29%;padding:13px}#gcTrend #gcHead{font-size:13px;margin-bottom:7px}}
+@media(max-width:690px){#gcTest{padding:11px}#liftReview #gcValues div{padding:8px 5px;font-size:10px}#liftReview #gcValues b{font-size:12px}#gcTest #gcAnswer{font-size:12px}#opening[data-chasing=true] #lvStatus{font-size:10px;max-width:57vw}#opening[data-chasing=true] #lvTitle h2{font-size:20px}#liftReview .lrGo{font-size:11px;padding-inline:6px}}
+@media(min-width:1001px) and (max-height:610px){#opening[data-chasing=true] #gcTrend{display:none}}
+
+#gcTest #gcFaultPlot text{stroke:none}
+@media(min-width:1281px){
+#opening #lvChapters button{letter-spacing:.025em}
+#opening #lvChapters button[data-i="06"]{margin-left:-13px}
+#opening #lvChapters button[data-i="07"]{margin-left:-10px}
+#opening #lvChapters button[data-i="09"]{margin-left:5px}
+}
+#gcTrend #gcBottom{display:block;position:static;inset:auto}
+
+@media(max-width:1000px) and (min-height:700px) and (orientation:portrait){
+ #opening[data-chasing=true] #gcTrend{display:grid;grid-template-columns:1fr 1.12fr;inset:auto 50% clamp(144px,19vh,204px) auto;transform:translateX(50%);width:min(370px,92vw);padding:10px 14px;gap:6px 18px}
+ #gcTrend #gcHead,#gcTrend #gcBottom{font-size:11px;letter-spacing:0;margin:0}
+ #gcTrend #gcBottom{grid-area:1/2/2/3;justify-self:end;text-align:right}
+ #gcTrend section,#gcTrend section strong{font-size:10px;gap:4px;margin:0;white-space:nowrap}
+ #gcTrend section i{width:10px}
+ #gcTrend section strong{margin-left:auto}
+ #gcTrend div,#gcTrend svg{display:none}
+}
+@media(max-width:360px){#opening #gcTrend section i{display:none}#opening #gcTrend{gap:4px 10px;padding-inline:9px}}
+
+#gcRepeat{display:flex;gap:12px;align-items:center;color:#d7e4ee}
+#gcRepeat input{height:32px;background:#132638;border-radius:5px;color:#fff;border:1px solid #546d86;max-width:74px;text-align:center}
+#gcRepeat button{margin:0}
+#gcSeedNote{color:#98e0d4}
+
+#gcLocal{display:none;position:absolute;top:clamp(275px,36vh,405px);left:var(--rail);width:clamp(242px,18.4vw,318px);padding:13px 16px;color:#f2fbfd;pointer-events:none;border:1px solid #8fbede33;border-radius:10px;z-index:4;background:linear-gradient(138deg,#091929ee,#070f1adb);backdrop-filter:blur(8px)}
+#opening[data-chasing=true] #gcLocal:not([hidden]){display:grid;gap:7px}
+#gcLocal .glTitle{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+#gcLocal .glTitle small{font-size:11px;font-weight:400;color:#ffc57d}
+#gcLocal svg{display:block;width:100%;height:auto;max-width:none}
+#gcLocal #gcSlip{font-size:12px;font-variant-numeric:tabular-nums;color:#8df0df}
+#gcLocal #gcOff{font-size:10px;color:#c3d0db}
+@media(min-width:1001px) and (min-height:665px) and (max-height:738px){
+ #opening #gcLocal{top:265px;max-width:242px;padding:10px 12px}
+ #opening[data-chasing=true] #gcLocal:not([hidden]){gap:3px}
+}
+@media(max-width:1000px),(max-height:664px){
+ #opening #gcLocal{width:auto;max-width:96vw;white-space:nowrap;top:clamp(226px,35vh,283px);padding:6px 10px}
+ #gcLocal .glTitle,#gcLocal #gcOff,#gcLocal svg{display:none}
+ #gcLocal #gcSlip{font-size:11px}
+}
+@media(max-width:700px) and (orientation:portrait) and (min-height:700px){
+ #opening #gcLocal{top:auto;bottom:calc(clamp(144px,19vh,204px) + 63px);right:50%;left:auto;transform:translateX(50%);width:min(370px,92vw);text-align:center}
+}
+@media(max-height:520px){#opening[data-chasing=true] #gcLocal:not([hidden]){display:none}}
+
+#opening #gcLocal svg text{stroke:none;fill:#c1d2de;font-weight:400;font-size:11.5px}
+
+
+@media(max-width:403px){#opening #lvTools #lvNext{padding-inline:4px}#opening #lvTools #lvHelp{display:none}#opening #lvTools #lvNext svg{display:none}}
+@media(max-width:332px){#opening #lvTools #lvCamera{width:70px}#opening #lvTools button{min-width:24px;padding-inline:3px}}
+@media(pointer:coarse){#opening #lvTools #lvFramer button{min-height:36px}#opening #lvFocal{height:33px}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='%23fa743e'/%3E%3Cellipse cx='20' cy='20' rx='21' ry='6' transform='rotate(-32 20 20)' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E"><meta name="copyright" content="© 2026 @lhd · 未经授权禁止商用"><style>#portal a.gAuthor{pointer-events:auto;text-decoration:none;z-index:12}#portal a.gAuthor:hover,#portal a.gAuthor:focus-visible{color:#ffd6a1;text-decoration:underline}</style></head>
 <body data-phase="home">
 <div id="stageGK"></div>
 <section id="portal" tabindex="-1" aria-label="东方红计划">
@@ -1296,7 +1411,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <div class="driveLine"><span id="drivePhase"></span><b id="driveCount"></b><button id="driveReset" title="回到本次行驶的起始时刻">重放</button></div>
 <div id="driveTrack"><input type="range" step="any" min="0" value="0" aria-label="拖动回放首个月昼的巡视过程" id="driveSeek"><div id="driveMarks"></div></div>
 <div id="driveExtras"><button id="driveNow" hidden>跳至可用窗口</button><button id="chase" hidden>月面跟车 ↗</button></div>
-</section><div id="siteOps" hidden><button class="bt" id="bothSite">路线全景</button><button class="bt" id="otherSite">玉兔二号巡视器</button><button class="bt" id="goRelay">鹊桥二号 · 跟拍</button></div><div id="lunarOps" hidden><button class="bt" id="nearRelay">靠近中继星</button><button class="bt" id="orbitRelay">环月轨道</button><button class="bt" id="wideRelay">地月同框</button><button class="bt" id="seeSite">月背着陆点</button></div><div id="probeOps" hidden><button class="bt" id="probeScale">查看太阳系方位</button><button class="bt" id="probeEpoch" title="将行星时钟对齐到 Voyager 1 快照并暂停">行星对时</button></div><div id="fleetList" hidden><div><span>相对国科一号</span><span>距离 / km</span><span>变化率 / (km/s)</span></div><button type="button" id="row-css" style="--track:#ff978a" title="飞近天宫空间站"><span>天宫空间站</span><b id="css-range"></b><b id="css-speed"></b></button><button type="button" id="row-iss" style="--track:#91d7ff" title="飞近 International Space Station"><span>International Space Station</span><b id="iss-range"></b><b id="iss-speed"></b></button><button type="button" id="row-hst" style="--track:#65f4c4" title="飞近 Hubble Space Telescope"><span>Hubble Space Telescope</span><b id="hst-range"></b><b id="hst-speed"></b></button></div><div id="orbitOps" hidden><button class="bt" id="occlusion" aria-pressed="true">背面虚线</button><button class="bt" id="toPair">查看 500 m 编队</button><button class="bt" id="toGuoke">国科一号</button></div>
+</section><div id="siteOps" hidden><button class="bt" id="bothSite">路线全景</button><button class="bt" id="otherSite">玉兔二号巡视器</button><button class="bt" id="goRelay">鹊桥二号 · 跟拍</button></div><div id="lunarOps" hidden><button class="bt" id="nearRelay">靠近中继星</button><button class="bt" id="orbitRelay">环月轨道</button><button class="bt" id="wideRelay">地月同框</button><button class="bt" id="seeSite">月背着陆点</button></div><div id="probeOps" hidden><button class="bt" id="probeScale">查看太阳系方位</button><button class="bt" id="probeEpoch" title="将行星时钟对齐到 Voyager 1 快照并暂停">行星对时</button></div><div id="fleetList" hidden><div><span>相对国科一号</span><span>距离 / km</span><span>变化率 / (km/s)</span></div><button type="button" id="row-css" style="--track:#ff978a" title="飞近天宫空间站"><span>天宫空间站</span><b id="css-range"></b><b id="css-speed"></b></button><button type="button" id="row-iss" style="--track:#91d7ff" title="飞近 International Space Station"><span>International Space Station</span><b id="iss-range"></b><b id="iss-speed"></b></button><button type="button" id="row-hst" style="--track:#65f4c4" title="飞近 Hubble Space Telescope"><span>Hubble Space Telescope</span><b id="hst-range"></b><b id="hst-speed"></b></button></div><div id="orbitOps" hidden><button class="bt" id="occlusion" aria-pressed="true">背面虚线</button><button class="bt" id="toPair">查看双星编队</button><button class="bt" id="toGuoke">国科一号</button></div>
 <div id="iceOps" hidden><button class="bt" id="sectionIce">切开球壳</button><button class="bt" id="icePace">开启缩时</button></div><div id="frameOps" hidden><button class="bt" id="issRange">在轨相对位置</button><button class="bt" id="refShot">实拍对照</button><button class="bt" id="crabEpoch">查看 1999–2000 年</button><button class="bt" id="topdown">星盘俯视</button><button class="bt" id="normalView">地球方向</button></div><div id="frameCredit" hidden></div></section>
 <div id="dustKey" hidden>尘埃红化 E(B−V)　·　视线积分<br>低<i></i>高　 对数伪色</div>
 <aside id="observation" hidden><button id="refClose" aria-label="关闭实拍对照">×</button><img alt="历史观测影像" id="refImg"><div id="refWho"></div></aside>
@@ -1318,7 +1433,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <output id="rangeValue" title="镜头到当前取景中心的距离"></output>
 </div>
 <div class="gesture"><span class="desktop">指向缩放　拖动旋转　点选天体</span><span class="phone">双指缩放 · 点选天体</span></div>
-<div class="statusRow"><span>星间距 <b>500 m</b></span><span>轨道高度 <b id="alt"></b></span></div></div>
+<div class="statusRow"><span>星间距 <b id="gkActualDistance">500 m</b></span><span>轨道高度 <b id="alt"></b></span></div></div>
 <div class="player"><button class="play" id="play" aria-label="暂停"><svg id="icon" viewBox="0 0 16 16"></svg></button><div class="clockBox"><div><small id="date"></small><b id="time"></b></div></div>
 <div class="timeline"><canvas id="scale" class="scale"></canvas><input type="range" min="0" max="172800" step=".1" id="timebar" aria-label="北京时间轴"></div>
 <div class="ctrl"><select id="orbitRate" aria-label="在轨回放速度" hidden><option value="1">1×</option><option value="10">10×</option><option value="60" selected>60×</option><option value="300">300×</option><option value="900">900×</option></select><select id="iceSpeed" aria-label="奥尔特云缩时" hidden><option value="0">静止</option><option value="1">每秒 1 千年</option><option value="20" selected>每秒 2 万年</option><option value="200">每秒 20 万年</option></select><select id="chrono" hidden aria-label="星盘模拟倍速"><option value="1">每秒 100 万年</option><option value="6" selected>每秒 600 万年</option><option value="12">每秒 1,200 万年</option></select><select id="relaySpeed" hidden aria-label="月面与环月演示倍速"><option value="1">1×</option><option value="5">5×</option><option value="15">15×</option><option value="30">30×</option><option value="60">60×</option><option value="300">每秒 5 分钟</option><option value="900">每秒 15 分钟</option><option value="1800">每秒 30 分钟</option><option value="3600">每秒 1 小时</option></select><select id="skySpeed" hidden aria-label="天文时钟"><option value="1">1×</option><option value="3600">每秒 1 小时</option><option value="21600">每秒 6 小时</option><option value="86400">每秒 1 天</option><option value="432000">每秒 5 天</option></select><select id="speed" aria-label="仿真倍速"><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="10">10×</option><option value="60">60×</option><option value="300">300×</option><option value="900">900×</option></select><button class="bt pass" id="jump">下一次共视</button></div></div></div></main>
@@ -1369,11 +1484,11 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <div class="dqActions"><button id="dqProof">下载结果包 ↓</button><button id="dqProtocol">下载实验方案 ↓</button></div></div>
 </div></dialog>
 
-<dialog id="help"><button class="exit" aria-label="关闭">×</button><h2>观测与下传设定</h2><p id="ogHelp" hidden>联动回放只覆盖伴飞至解编完成。星间距取两星星心的直线距离，距离变化率为正表示远离。发动机和姿态动作按任务情景演示。过站按仰角与国科一号位置重算，本影要求两星所见太阳均被地球完全遮住。解编后停止观测，保留测控链路演示。单独打开的双色实验使用原档案的独立基准。</p>
+<dialog id="help"><button class="exit" aria-label="关闭">×</button><h2>观测与下传设定</h2><p id="ogHelp" hidden>联动回放使用近距闭环计算结果，按 100 毫秒等时滞后伴飞，500 m 为设计下限。星间距取两星星心的直线距离，距离变化率为正表示远离。发动机和姿态动作按任务情景演示。过站按仰角与国科一号位置重算，本影要求两星所见太阳均被地球完全遮住。解编后停止观测，保留测控链路演示。单独打开的双色实验使用原档案的独立基准。</p>
 <p>将鼠标指向天体或地表后滚动滚轮，双指缩放以两指中点为准。拖动旋转。点选行星后拉远可以观察其卫星。左下角的短滑杆可以直接从几米拉到太阳系，数值为镜头到取景中心的距离。点选天体、卫星或名称看近景，点击左下方的准星或按 Home 键回到近地总览。点选国科一号或朝其标记放大，近景会打开雁栖湖下传与激光回波。</p>
 <p>课程仿真按北京时间回放 2026 年 10 月 14、15 日。按空格暂停。时间轴上方蓝灰段表示两星同在本影，下方青色段表示国科一号过站，金色段表示两者重叠。点击窗口行可定位，星地信号动画已减速。回放到达星历末端后暂停，重新播放将从起点开始。</p>
 <h3>发射与入轨</h3><p>从任务首页可进入独立的三维发射场，观察概念三级运载火箭升空、分离与释放国科一号的过程。跨声速段的白雾是凝结云，密度变化以折射呈现。详细假设见发射模块的说明。</p><h3>轨道与站址</h3><p>用项目中 2026 年 10 月 13 日 21:17:20 UTC 的东方红一号两行轨道根数，经 SGP4 轨道模型传播。从首页单独进入时，国科一号按星心弦距 500 m 的理想编队演示，实际保持需要轨道控制。采用球形地球和太阳有限视半径判定本影。校区采用课程代表点 40.40863° N、116.66990° E，椭球高假设为 0 m。WGS 84 站心几何仰角门限为 10°，未引入山体、建筑与折射。窗口显示至秒，精度受轨道根数和假设站址影响。</p>
-<h3>视频与回波</h3><p>国科一号镜头从 500 m 外跟拍东方红一号。右侧显示同一场景的独立光学视角，本影中增亮以示意姿态，实际成像仍需辅助照明与曝光验证。两星同处本影时，默认以 4 kHz 同拍共轴发出 532 nm 与 1064 nm 激光，各 0.5 µJ。对 72 面分片积分，近红外为伪色，亮面提示贡献，接收端只能测到整星总和。本影连续曲线为仿真预览，实验只取完整弧段入影后第 180、600、1020、1440 秒起的四个 5 秒窗。点击「双色实验」核对。四种姿态均为自由刚体假设，起始相位各自固定。以 14 日 20:45:20 为参考，将原仿真视线对准当时国科一号的方向。其余时刻按惯性姿态和仿真星间视线逐拍重新计算。倍速同时推进轨道、姿态和采样时间，快放时画面会跳帧。</p>
+<h3>视频与回波</h3><p>国科一号从后方跟拍。独立实验取 500 m，联动时取实际仿真间距。右侧显示同一场景的独立光学视角，本影中增亮以示意姿态，实际成像仍需辅助照明与曝光验证。两星同处本影时，默认以 4 kHz 同拍共轴发出 532 nm 与 1064 nm 激光，各 0.5 µJ。对 72 面分片积分，近红外为伪色，亮面提示贡献，接收端只能测到整星总和。本影连续曲线为仿真预览，实验只取完整弧段入影后第 180、600、1020、1440 秒起的四个 5 秒窗。点击「双色实验」核对。四种姿态均为自由刚体假设，起始相位各自固定。以 14 日 20:45:20 为参考，将原仿真视线对准当时国科一号的方向。其余时刻按惯性姿态和仿真星间视线逐拍重新计算。倍速同时推进轨道、姿态和采样时间，快放时画面会跳帧。</p>
 <h3>链路预算</h3><p id="budget"></p><p>青色箭头表示星地下传，绿色细线标出激光路径，亮段表示选取的一次脉冲，双色同路传播，去程为青白、回程为浅金，颜色只示意方向。以 500 m 估算，光脉冲往返约 3.34 微秒，小于两次发射的 250 微秒间隔。光路亮段按传播时间放慢 66 万倍示意，略去大部分等待时间。路径标记不表示真空中能从侧面直接看见光束。仿真按接收时间显示延迟后的跟拍帧及回波。下传中断时切回星上监视。时间轴与光路展示以几何和链路条件为准，射频传播和激光脉冲作慢放示意。</p>
 <h3>太阳系与观察尺度</h3>
 <p>滚轮以鼠标下的天体表面或定位点为缩放基准，近距离越过前景看远处时先调节镜头视场。没有命中实体时以当前焦平面或星空方向为基准。距离与天体半径使用同一比例，定位点、文字和太阳光晕不代表直径。太阳半径采用<a href="https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf" target="_blank" rel="noopener">国际天文学联合会标称值</a> 695,700 km，视直径由相机到日心的距离计算。1 AU 为 149,597,870.7 km。地球沿用半径 6,371 km 的球形外观，地面站仰角和轨道高度仍按原椭球模型计算。</p>
@@ -1396,7 +1511,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <p>回放日期没有接入中继星实测星历。参考<a target="_blank" rel="noopener" href="https://hkxb.buaa.edu.cn/CN/abstract/abstract20449.shtml">《航空学报》轨道设计研究表 3</a>，在回放起点设升交点角 115.9°、近月点幅角 90°、平近点角 215°。以起始月赤道和投影的 J2000 春分点方向为参考，让升交点随太阳方位变化，近似太阳同步特性。忽略长期摄动和轨道机动，未切换至后续阶段。动画中的相位和绝对位置仅用于展示设计轨道。</p>
 <p>参考<a target="_blank" rel="noopener" href="https://jdse.bit.edu.cn/sktcxb/article/doi/10.3724/j.issn.2096-9287.2026.20250130?viewType=HTML">中继星天线热控设计论文中的结构图</a>重建 4.2 m 伞状中继天线、对地天线、平台和太阳翼。部分尺寸按公开图示估算。回传时大天线指向月面探测器所在区域，其余时间指向月心，太阳翼随日照方向转动，姿态和载荷指向均为示意。</p>
 <h3>近地轨道与深空</h3>
-<p>“在轨相对位置”默认 60 倍速。金线为伴飞双星，珊瑚色为天宫空间站，蓝色为 International Space Station，青绿色为 Hubble Space Telescope。箭头表示飞行方向，虚线表示地球背面的轨迹，可以关闭。总览中的双星共用一个标记，点“查看 500 m 编队”分辨两星。表中距离为各目标与国科一号在同一时刻的空间直线距离，变化率为负表示接近，为正表示远离。点表中任一行飞近目标。</p>
+<p>“在轨相对位置”默认 60 倍速。金线为伴飞双星，珊瑚色为天宫空间站，蓝色为 International Space Station，青绿色为 Hubble Space Telescope。箭头表示飞行方向，虚线表示地球背面的轨迹，可以关闭。总览中的双星共用一个标记，点“查看双星编队”分辨两星。表中距离为各目标与国科一号在同一时刻的空间直线距离，变化率为负表示接近，为正表示远离。点表中任一行飞近目标。</p>
 <p>International Space Station 采用 <a target="_blank" rel="noopener" href="https://nasa-public-data.s3.amazonaws.com/iss-coords/2026-10-13/ISS_OEM/ISS.OEM_J2K_EPH.txt">NASA/JSC 于 2026 年 10 月 13 日发布的预报星历</a>。天宫空间站与 Hubble Space Telescope 采用 <a target="_blank" rel="noopener" href="https://satchecker.readthedocs.io/en/latest/tools_data_access.html">IAU CPS SatChecker</a> 存档的 CelesTrak 两行轨道根数，目录编号 48274 和 20580，历元分别为北京时间 10 月 14 日 20:57:56 和 20:49:37。通过 SGP4 传播至 14 日和 15 日，统一转到地心天球参考系。标记尺寸已放大。变轨和轨道预报误差会影响相对位置，近景高度以半径 6,371 公里的球形地球为基准。</p>
 <p><a target="_blank" rel="noopener" href="https://www.cmse.gov.cn/xwzx/202211/t20221107_51360.html">天宫空间站</a>按天和、问天、梦天三舱基本构型重建，省略临时停靠飞船。<a target="_blank" rel="noopener" href="https://science.nasa.gov/mission/hubble/overview/about-hubble/">Hubble Space Telescope</a> 采用展开太阳翼的外观。两者的姿态和太阳翼角度用于展示，未接入实际指向记录。</p>
 <p><a target="_blank" rel="noopener" href="https://science.nasa.gov/resource/voyager-3d-model/">Voyager 1 模型</a>取自 NASA，天线长度按<a target="_blank" rel="noopener" href="https://pds.nasa.gov/data/vg1-j-spice-6-spk-v2.0/vg_1501/document/pws/pwsinst.htm">等离子体波仪器资料</a>调整。采用 <a target="_blank" rel="noopener" href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> 在北京时间 2026 年 12 月 13 日 08:00 的日心几何位置估算，目标 −31，中心 500@10。位置和姿态始终固定在日心惯性系，天线指向该时刻的地球，滚转角为示意，近景已补偿弱光曝光。进入近景时，行星时钟对齐快照日期，之后照常推进。点击“行星对时”可将行星恢复到快照时刻并暂停。点“查看太阳系方位”可对照外行星轨道。</p>
@@ -1421,7 +1536,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
  <button id="pHighBack" class="pBack" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg><span>任务首页</span></button>
  <span class="hvMark"><b>03</b>　/　高轨探测</span>
  <div id="hvTools">
-  <select id="hvCamera" aria-label="镜头机位" title="切换镜头机位"><option value="cinema">综合运镜</option><option value="follow">卫星跟拍</option><option value="aft">尾部四机</option><option value="probe">离子探头</option><option value="orbit">轨道全景</option></select>
+  <select id="hvCamera" aria-label="镜头机位" title="切换镜头机位"><option value="cinema">综合运镜</option><option value="trail">尾流全景</option><option value="bow">跨声速近景</option><option value="dusk">晨昏尾迹（假设）</option><option value="follow">卫星跟拍</option><option value="aft">尾部四机</option><option value="probe">离子探头</option><option value="orbit">轨道全景</option></select>
   <button id="hvSun" aria-pressed="true" aria-label="切换暗部补光" title="暗部补光 · 仅辅助观察模型"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
   <button id="hvGuide" title="恢复自动跟拍与构图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/><circle cx="12" cy="12" r="3"/></svg><span>自动跟拍</span></button>
   <button id="hvReset" title="回到变轨起点" aria-label="回到变轨起点"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M4 11a8.5 8.5 0 1 1 1.7 6.4"/></svg></button>
@@ -1498,13 +1613,22 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 
 </section>
 <section id="opening" aria-label="国科一号三维发射场" hidden tabindex="-1">
-<div id="lvView" aria-label="“综合运镜”会穿插箭载回望和喷管特写。“外部跟拍”保留全程外景。选“塔架仰拍”可回到发射工位看近景，离台后自动跟拍。点日出图标可回看首次飞出地影。拖动环绕，滚轮或双指捏合缩放，右键拖动平移" tabindex="0"></div>
+<div id="lvView" aria-label="“晨昏尾迹”可看一级羽流展开与余迹消散。“综合运镜”会穿插箭载回望和喷管特写。“外部跟拍”保留全程外景。选“塔架仰拍”可回到发射工位看近景，离台后自动跟拍。点日出图标可回看首次飞出地影。拖动环绕，滚轮或双指捏合缩放，右键拖动平移" tabindex="0"></div>
 <div id="lvShade"></div>
+<button type="button" id="lvDetail" hidden title="查看箭首特写"><span>整流罩 · 同步特写<svg viewBox="0 0 24 24"><path d="M6 18 19 5M6 5h13v13"/></svg></span></button>
 <div class="lvHeader">
  <button id="pFilmBack" class="pBack" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg><span>任务首页</span></button>
  <span class="lvMark"><b>01</b>　/　发射与入轨</span>
  <div id="lvTools">
-  <select id="lvCamera" aria-label="镜头机位" title="切换镜头机位"><option value="outside" selected>外部跟拍</option><option value="cinema">综合运镜</option><option value="tower">塔架仰拍</option><option value="cluster">四机尾视</option><option value="heat">气动热图</option><option value="rim">掠地跟拍</option><option value="joint">一级分离</option><option value="joint2">二级分离</option><option value="bay">整流罩剖视</option><option value="cargo">星箭接口</option><option value="hinge">翼根特写</option><option value="hull">箭载回望</option><option value="bell">喷管近景</option></select>
+  <select id="lvCamera" aria-label="镜头机位" title="切换镜头机位"><option value="outside" selected>外部跟拍</option><option value="cinema">综合运镜</option><option value="trail">尾流全景</option><option value="bow">跨声速近景</option><option value="dusk">晨昏尾迹（假设）</option><option value="gantry">塔架正视</option><option value="tower">塔架仰拍</option><option value="cluster">四机尾视</option><option value="nose">箭首特写</option><option value="rim">掠地跟拍</option><option value="joint">一级分离</option><option value="joint2">二级分离</option><option value="bay">整流罩剖视</option><option value="cargo">星箭接口</option><option value="hinge">翼根特写</option><option value="hull">箭载回望</option><option value="bell">喷管近景</option></select>
+  <button type="button" id="lvGlass" title="镜头设置 · Shift + 滚轮变焦" aria-label="镜头设置" aria-controls="lvFramer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.45"/><path d="m4.1 7 10.85.08M12.2 2.6l5.35 9.44M20.25 7.55l-5.49 9.33m5.07.04-10.78-.04m2.73 4.53L6.44 12m-2.7 4.45 5.5-9.36"/></svg></button>
+  <div id="lvFramer" role="group" aria-label="外部跟拍构图" hidden>
+    <div class="lgLine"><label for="lvFocal">光学变焦</label><output for="lvFocal" id="lvMag">1.0×</output><button type="button" id="lvGlassReset">复位</button></div>
+    <input type="range" id="lvFocal" aria-label="光学变焦倍数" min="-1" max="10" step=".01" value="0" title="固定机距，调整镜头视场"/>
+    <div class="lgLine" id="lvOptics"><span id="lvRange"></span><span id="lvAngle"></span></div>
+    <div id="lvFraming"><button type="button" data-frame="cap">整流罩</button><button type="button" data-frame="stack">全箭</button><button type="button" data-frame="tail">发动机</button></div>
+  </div><button type="button" id="lvEnhance" aria-pressed="true" title="夜景增强 · 点击还原原光照" aria-label="夜景增强"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c.6 4.1 4.1 4.7 4.6 9.3 1.3-.7 2-2.1 2.2-3 2 3.6 2.5 8.2-.9 11.6a8.2 8.2 0 0 1-11.8-11c-.1 1.8.5 3.3 1.8 4.1C7.3 7 11.1 6 12 1.8Z"/><path d="M9 18c0-1.8 2.2-3.3 3-5.2.8 2 3 3.4 3 5.2a3 3 0 1 1-6 0Z"/></svg><span>夜景增强</span></button>
+
   <button id="lvSun" title="回看首次飞出地影" aria-label="回看首次飞出地影"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4m-9 3 2 2m16-2-2 2M6 5l1 2m11-2-1 2"/></svg></button>
   <button id="lvGuide" title="恢复自动跟拍与构图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/><circle cx="12" cy="12" r="3"/></svg><span>自动跟拍</span></button>
   <button id="lvReset" title="返回发射台" aria-label="返回发射台"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M4 11a8.5 8.5 0 1 1 1.7 6.4"/></svg></button>
@@ -1513,11 +1637,24 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
   <button id="lvNext" title="进入在轨运行">在轨运行<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
  </div>
 </div>
-<div id="gcTrend"><div><span id="gcScale2"></span><span id="gcScale"></span></div><svg viewBox="0 0 236 65" aria-label="本段星间距离随时间变化"><path stroke="#63829a55" d="M3 5H233M3 32H233M3 60H233"/><path id="gcPath" fill="none" stroke-width="1.6" stroke="#73e5d3"/><path id="gcCursor" stroke="#ffbf70" stroke-dasharray="2 2"/><circle id="gcDot" fill="#ffbf70" r="3.5"/></svg></div><div id="gcObserver" class="gcTag" hidden><span>国科一号</span></div><div id="gcSubject" class="gcTag" hidden><span>东方红一号</span></div><div id="lvTitle">
+<canvas id="gcOrbits" aria-hidden="true"></canvas><section id="gcLocal" hidden aria-label="东方红一号附近的相对轨迹">
+  <span class="glTitle">两星交错 <small>东方红一号为原点</small></span>
+  <svg viewBox="0 0 260 151" role="img" aria-label="横轴指向飞行前方，纵轴表示高度差，两轴同尺度">
+   <g fill="none" stroke="#839ca9" stroke-width=".65"><path d="M5 127H251l-5 -3m5 3l-5 3M95 146V7l-3 5m3 -5l3 5"/></g>
+   <g font-size="10.5" fill="#c6d3dd"><text x="85" y="13" text-anchor="end">高</text><text x="249" y="143" text-anchor="end">前方</text><text x="7" y="143">后方</text></g>
+   <path id="gcCrossGuide" fill="none" stroke="#a8bad85e" stroke-width=".85" stroke-dasharray="2 3"/>
+   <path id="gcCrossPast" fill="none" stroke="#86e6dc" stroke-width="1.8"/>
+   <path id="gcCrossFuture" fill="none" stroke="#86e6dc" stroke-width="1.35" stroke-dasharray="3 3" opacity=".6"/>
+   <circle cx="95" cy="127" r="4.5" fill="#ffbe6d" stroke="#fff6dd" stroke-width="1"/>
+   <circle id="gcCrossPos" r="4.5" fill="#6ef4db" stroke="#fff" stroke-width="1.1"/>
+  </svg>
+  <span id="gcSlip"></span><span id="gcOff"></span>
+</section>
+<div id="gcTrend"><span id="gcHead"></span><section id="gcRowA"><i></i><span></span><strong></strong></section><section id="gcRowB"><i></i><span></span><strong></strong></section><div><span id="gcScale2"></span><span id="gcScale"></span></div><svg viewBox="0 0 236 65" aria-label="本段星间距离随时间变化"><path stroke="#63829a55" d="M3 5H233M3 32H233M3 60H233"/><path id="gcPath" fill="none" stroke-width="1.6" stroke="#73e5d3"/><path id="gcCursor" stroke="#ffbf70" stroke-dasharray="2 2"/><circle id="gcDot" fill="#ffbf70" r="3.5"/></svg><footer id="gcBottom"></footer></div><div id="gcObserver" class="gcTag" hidden><span>国科一号</span></div><div id="gcSubject" class="gcTag" hidden><span>东方红一号</span></div><div id="lvTitle">
  <div><i></i> 东方红计划 <em>/</em> 发射仿真</div>
  <h2 id="lvPhase">发射准备</h2>
- <span id="lvStatus">三级运载器 · 沿海场景示意</span><button id="lrLaunch" type="button" aria-haspopup="dialog">运力核算<span id="lrMass">组合体 248.20 t</span> ›</button><button type="button" id="gcWindow">窗口核查 ›</button>
- <div id="lvHeatKey" hidden><i></i><small>低<span>相对热强度</span>高</small></div>
+ <span id="lvStatus">三级运载器 · 沿海场景示意</span><button id="lrLaunch" type="button" aria-haspopup="dialog"><b id="gcBudgetCaption">运力核算</b><span id="lrMass">组合体 248.20 t</span> ›</button><button type="button" id="gcWindow">窗口核查 ›</button>
+ 
 </div>
 <div id="lvClock"><div id="lvTime">T− 00:00:03</div><span id="lvRate">待命</span><small id="gcTime"></small></div>
 <div id="lvFoot">
@@ -1544,7 +1681,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <div id="lvLoading" role="status">载入三维发射场</div>
 <dialog id="liftReview" aria-labelledby="liftLabel">
 <div class="lrHead"><button id="lrQuit" type="button" aria-label="关闭">×</button><small>东方红-国科一号　 /　 任务 01</small><h2 id="liftLabel">运力核算</h2>
-<div id="lrTabs"><button type="button" data-lr="0" aria-pressed="true">分级质量</button><button type="button" data-lr="1" aria-pressed="false">包络与接口</button><button type="button" data-lr="2" aria-pressed="false">入轨复核</button><button type="button" data-lr="3">发射窗口</button><button type="button" data-lr="4">伴飞预算</button></div></div>
+<div id="lrTabs"><button type="button" data-lr="0" aria-pressed="true">分级质量</button><button type="button" data-lr="1" aria-pressed="false">包络与接口</button><button type="button" data-lr="2" aria-pressed="false">入轨复核</button><button type="button" data-lr="3">发射窗口</button><button type="button" data-lr="4">交会校核</button></div></div>
 <div id="lrScroll">
 <div class="lrSheet">
 <div class="lrTiles"><div>整星<b>620 kg</b></div><div>箭侧转接预留<b>80 kg</b></div><div>合计送入轨道<b>700 kg</b></div></div>
@@ -1600,29 +1737,41 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <button class="lrGo" data-jump="relight">看复燃过程　→</button>
 </div>
 <div class="lrSheet" hidden>
-<div class="lrTiles"><div>星箭分离时<b>6,770 km</b></div><div>名义星心间距<b>500 m</b></div><div>维持时长<b>109.53 min</b></div></div>
-<p>分离时国科一号在前，先延长轨道周期，让一号从另一高度通过。约八圈后在后方 10 km 匹配速度，再逐段靠近。500 m 指两颗卫星质心的理想间距。</p>
-<table class="gwTable"><thead><tr><th>阶段</th><th>完成 · 北京时间</th><th>耗液 / kg</th></tr></thead>
-<tbody><tr><td>调相及匹配</td><td>15 日 13:37</td><td>18.202</td></tr><tr><td>接近至 500 m</td><td>15 日 15:22</td><td>6.642</td></tr><tr><td>主动维持一圈</td><td>15 日 17:11</td><td>0.132</td></tr><tr><td>解编至 50 km</td><td>15 日 18:51</td><td>2.295</td></tr><tr><td>高轨入口</td><td>592.73 kg</td><td>合计 27.271</td></tr></tbody></table>
-<p>按分离后状态积分地球扁率影响。近距段用规定的间距曲线反算相对加速度和等效耗液。需要约 6 N 量级的合成推力，微推力器按 220 s 等效比冲估算，未校核最小冲量、推力方向与控制分配。</p>
-<details><summary>失去控制后还能保持 500 m 吗</summary>
-<p>从伴飞开始后四个时刻分别停止修正，只保留相对重力作用，继续积分一圈。不同起始相位下的最小间距如下。</p>
-<table class="gwTable"><thead><tr><th>停止时刻</th><th>最小间距</th><th>最大间距</th></tr></thead><tbody>
-<tr><td>伴飞开始</td><td>438 m</td><td>592 m</td></tr>
-<tr><td>1/4 圈</td><td>202 m</td><td>510 m</td></tr>
-<tr><td>1/2 圈</td><td>451 m</td><td>586 m</td></tr>
-<tr><td>3/4 圈</td><td>500 m</td><td>1,404 m</td></tr></tbody></table>
-<p>四个确定性算例仅用于发现风险，未估计失控概率。若任何时候均不得进入 500 m 范围，本方案还不满足要求。</p></details>
-<p class="lrNote">500 m 是名义设定值，未留误差缓冲。无双方精密定轨协方差、相对导航、故障漂移和避碰验证，无法给出实际安全保证。<a href="https://ntrs.nasa.gov/api/citations/20230002470/downloads/CA_Handbook_CM%20Version%202-24-23.docx.pdf" target="_blank" rel="noopener">交会风险评估参考 ↗</a></p>
-<button class="lrGo" data-moment="first">远距调相</button>　<button class="lrGo" data-moment="gate">10 km 接近</button>　<button class="lrGo" data-moment="join">进入伴飞</button>
+<div class="lrTiles" id="gcValues"><div>禁入半径<b>500 m</b></div><div>一圈伴飞间距<b id="gcHold"></b></div><div>交会至解编用液<b id="gcCost"></b></div></div>
+<p>国科一号起初领先约 58°，延长轨道周期后，东方红一号从低处赶上。两星在轨道平面内前后换位时，高度仍相差约 49 km。匹配前先侧移，保留轨道面外间隔。从后方约 10 km 开始闭环接近，伴飞时滞后 100 毫秒，星间距离随轨道速度变化。</p>
+<section id="gcTest">
+<div class="gcTestTitle"><strong>故障推演</strong><span>独立试算 · 故障后四圈</span></div>
+<div class="gwPick" id="gcFault"><button type="button" data-abort="dead" aria-pressed="true">完全断推</button><button type="button" data-abort="lost" aria-pressed="false">量测中断</button></div>
+<label for="gcFaultTime">故障时刻 <output id="gcWhen"></output></label>
+<input type="range" id="gcFaultTime" min="0" max="1000" step="1" value="788">
+<div class="gcTick"><span>接近</span><span>伴飞</span><span>离场</span></div>
+<div id="gcAnswer" aria-live="polite"></div>
+<svg id="gcFaultPlot" viewBox="0 0 570 103" role="img" aria-label="故障后一圈的星间距离，采用对数纵轴"><path fill="none" d="M188 8V79M310 8V79M432 8V79" stroke="#a6c9e133" stroke-dasharray="2 2"/><path id="gcBound" stroke="#f6a168" stroke-dasharray="4 5" fill="none"/><path id="gcFaultLine" fill="none" stroke="#78e2d3" stroke-width="2"/><circle id="gcCritical" r="3.5" fill="#ffce91"/><g fill="#b0c6d4" font-size="11"><text id="gcFaultMax" x="1" y="12"></text><text x="1" id="gcBoundary">500 m</text><text x="65" y="99">0</text><text x="188" y="99" text-anchor="middle">1 圈</text><text x="310" y="99" text-anchor="middle">2 圈</text><text x="432" y="99" text-anchor="middle">3 圈</text><text x="558" y="99" text-anchor="end">4 圈</text></g></svg>
+<p id="gcAction"></p></section>
+<details><summary>验证范围与剩余风险</summary>
+<p id="gcScan"></p><p id="gcBatch"></p>
+<p>扰动组在接近起点额外加入每轴 3 m、0.01 m/s 的随机偏差。每段脉冲有 0.75% 扰动，另有每组固定的 0.2% 标定误差和每轴 0.07 μm/s² 加速度偏置，数值均为标准差。按种子复现量测噪声，每隔 47 个控制步抽查一次断推。保护触发后不计后续正常飞行。</p>
+<div id="gcRepeat"><label for="gcSeed">误差组</label><input type="number" value="20" id="gcSeed" min="1" max="256"><button class="lrGo" id="gcRepeatBtn">复算本组</button></div><p id="gcSeedNote" aria-live="polite"></p>
+<p>从星箭分离至匹配结束，使用地球中心引力和地球扁率项 J₂ 传播。近距后用同一参考星历计算两星引力差。交会段每次故障向后计算四圈。主推匹配在闭环接管前 0.33 秒结束。完全断推时只检查自然漂移。连续三次量测失效后，若备份姿态和推力仍可用，比较外撤与滑行的预测间距，执行留有余量的方案。</p>
+<p class="lrNote">500 m 为星心禁入边界。结果只适用于本算例、所列误差和测试时间，未验证真实定轨协方差、传感器捕获、喷口布局、共因失效及四圈以后的再接近。</p>
+<a href="https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/atv/new-state-of-the-art-software-will-safeguard-atv-rendezvous" target="_blank" rel="noopener">欧洲航天局 · 交会安全监控 ↗</a>
+</details>
+<details><summary>相对导航与控制模型</summary>
+<p>参考星历来自 2026 年 10 月项目档案。远距段按计划机动。进入约 10 km 后，每 2 秒用模拟测距和视线角更新六维扩展卡尔曼滤波器，控制器使用估计的相对位置、速度和参考加速度，按三轴脉冲执行。动力学采用四阶龙格–库塔积分，时间轴可重复回放。</p>
+<p>假设测距标准差 0.20 m，单轴测角标准差 60 微弧度，初始位置与速度估计误差标准差分别为 1.5 m、0.012 m/s。单项观测超过 5 倍创新标准差时剔除。每 24 秒复核未来四圈自由漂移，预测最近距离小于 530 m 时中止接近。假设星载测距和目标捕获可用，未由双色实验验证。</p>
+<p>三轴平移按独立成对喷口等效，单轴上限 6 N，冲量步长 0.02 N·s，比冲 220 s。按各轴实际冲量绝对值之和扣液。主推按四台 216 N、比冲 270 s。未计姿控、沉底和管路损失，未验证六自由度耦合与喷口羽流干扰。</p>
+</details>
+<h3>名义任务推进剂</h3><table class="gwTable"><thead><tr><th>阶段</th><th>完成 · 北京时间</th><th>耗液 / kg</th></tr></thead><tbody id="gcMassRows"></tbody></table>
+<p id="gcFuelSummary"></p>
+<button class="lrGo" data-moment="first">远距调相　→</button>　<button class="lrGo" data-moment="gate">闭环接近　→</button>　<button class="lrGo" data-moment="join">进入伴飞　→</button>
 </div>
 </div></dialog>
 
 <dialog id="lvInfo"><button class="exit" aria-label="关闭">×</button><h2>发射与入轨</h2>
- <p>“综合运镜”会穿插箭载回望和喷管特写。“外部跟拍”保留全程外景。选“塔架仰拍”可回到发射工位看近景，离台后自动跟拍。点日出图标可回看首次飞出地影。拖动环绕，滚轮或双指捏合缩放。右键拖动或双指移动可平移。点选箭体、分离件或卫星可跟随该部位。双击或选“自动跟拍”恢复构图。点选阶段跳转，空格暂停或继续，按逗号、句号前后微调 0.05 秒。</p>
- <p>选择“四机尾视”“气动热图”“掠地跟拍”或“星箭接口”可直接查看对应阶段。画面处于所选阶段时保留当前任务时刻。切回“综合运镜”可继续自动跟拍。</p>
+ <p>“综合运镜”会穿插箭载回望和喷管特写。“外部跟拍”保留全程外景。选“塔架仰拍”可回到发射工位看近景，离台后自动跟拍。点日出图标可回看首次飞出地影。拖动环绕，滚轮或双指捏合缩放。右键拖动或双指移动可平移。外部跟拍时，点光圈可设置构图，按住 Shift 滚轮变焦。点选箭体、分离件或卫星可跟随该部位。双击或选“自动跟拍”恢复构图。点选阶段跳转，空格暂停或继续，按逗号、句号前后微调 0.05 秒。</p>
+ <p>选择“四机尾视”“箭首特写”“掠地跟拍”或“星箭接口”可直接查看对应阶段。画面处于所选阶段时保留当前任务时刻。切回“综合运镜”可继续自动跟拍。</p>
  <h3>时间与遥测</h3>
- <p>演示模式压缩巡航时间，在点火、跨声速和各次分离前后放慢。进度条按演示时长分段，T 时钟显示从点火开始的仿真秒数。选择 1× 可按实时时长观察。左、右弧分别表示对地速度与高度，相应满量程为 8 km/s 和 2,000 km。调相后左弧改为接近进度（对数），右弧为星上剩余液体比例。距离变化率为负表示两星靠近。两条轨迹绘制最近一圈已飞过的路径，光点只标位置。</p>
+ <p>演示模式压缩巡航时间，在点火、跨声速和各次分离前后放慢。进度条按演示时长分段，T 时钟显示从点火开始的仿真秒数。选择 1× 可按实时时长观察。左、右弧分别表示对地速度与高度，相应满量程为 8 km/s 和 2,000 km。调相后左弧改为接近进度（对数），右弧为星上剩余液体比例。距离变化率为负表示两星靠近。调相段青线为国科一号，金线为东方红一号。实线与间断线区分两星，短箭头指示飞行方向。尚未飞满一圈时用本次轨迹的后续弧段补齐。双星位置按实际比例投影，标记和文字不代表尺寸。</p>
  <p>对地速度相对旋转地球，对地加速度取速率对时间的导数。过载是加速度计比力除以标准重力，滑行时接近 0 g。地心惯性速度包含地球自转。地球按球体近似，大气采用无风<a href="https://ntrs.nasa.gov/citations/19770009539" target="_blank" rel="noopener">标准大气</a>，86 公里以上不显示马赫数。<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure/" target="_blank" rel="noopener">动压</a>由密度与相对空气速率计算。</p>
  <h3>夜间发射与首次出影</h3>
  <p>按回放时刻和星历计算太阳方向。以地球球面遮挡太阳圆面的比例判定本影、半影和阳照，按晴空气柱近似低空消光。日出图标会跳至首次出影前约 7 秒。地表随地球自转。低空海岸、厂区、天气与灯光为模拟场景。夜间在箭体和卫星边缘增加摄影补光，补光不计入太阳辐照、供电和热控计算。</p>
@@ -1631,11 +1780,12 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
  <p>本方案假设分离后 12 秒开始解锁，32 秒完成锁定。单翼转动 90°，双翼外缘间距由约 1.19 米增至 3.04 米。动作参考 <a href="https://ntrs.nasa.gov/citations/20180003009" target="_blank" rel="noopener">NASA 太阳翼机构试验</a>。这里演示刚体运动，未模拟柔性振动、锁紧冲击和姿态耦合。</p>
  <h3>载荷与光学效果</h3>
  <p>参照长征四号系列。一级四个主喷口，二级一主四游，三级双喷口。点击“运力核算”查看各级用量、收拢间隙和入轨结果。620 kg 整星含星侧分离环，另给箭侧结构分配 80 kg。探杆保持固定。仍需核对动态包络与接口承载。</p>
- <p>在可见光下，气流密度变化表现为局部折射。选择“气动热图”可查看整流罩迎风面的伪彩示意。颜色随空气密度、相对速度、表面朝向和受热历史变化，仅表示本次上升中的相对强度。未计算实际壁温或热流，也未模拟再入。镜头节奏和强光处理参考 <a target="_blank" rel="noopener" href="https://github.com/vokako/starship-flight-15-cg">Starship Flight 15 CG</a>。</p>
+ <p>在可见光下，气流密度变化表现为局部折射。夜景增强用局部暖光和薄亮边突出迎风面与压缩波，亮度和颜色只作视觉示意。镜头节奏和强光处理参考 <a target="_blank" rel="noopener" href="https://github.com/vokako/starship-flight-15-cg">Starship Flight 15 CG</a>。</p>
  <h3>场景与物理边界</h3>
- <p>场景参考<a href="https://www.cmse.gov.cn/xwzx/202204/t20220414_49510.html" target="_blank" rel="noopener">文昌发射场</a>和 <a href="https://www.spacex.com/launches/crew12" target="_blank" rel="noopener">SpaceX 发射影像</a>。俯视海岸采用生成的示意地表纹理。50 米高的三级教学箭、沿海布景和时序均为演示设定。实际长征四号丙的发射场和批次构型另行确定。Blender 建立米制箭体模型并烘焙局部遮蔽，Three.js 实时渲染。太阳方位按回放时间计算。夜景采用暗部增亮，画面亮度仅供观察。跨声速时的微弱折射表现密度跃变，白雾表现湿空气局部降温凝结。<a target="_blank" rel="noopener" href="https://science.nasa.gov/image-article/apod-2021-april-24-streak-and-plume-from-spacex-crew2-launch/">羽流</a>、烟雾与<a target="_blank" rel="noopener" href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/schlieren-systems/">折射</a>只做视觉近似，未求解流场。喷管热辉光按点火时长与关机冷却示意，不代表实测温度。</p>
+ <p>场景参考<a href="https://www.cmse.gov.cn/xwzx/202204/t20220414_49510.html" target="_blank" rel="noopener">文昌发射场</a>和 <a href="https://www.spacex.com/launches/crew12" target="_blank" rel="noopener">SpaceX 发射影像</a>。俯视海岸采用生成的示意地表纹理。50 米高的三级教学箭、沿海布景和时序均为演示设定。实际长征四号丙的发射场和批次构型另行确定。Blender 建立米制箭体模型并烘焙局部遮蔽，Three.js 实时渲染。太阳方位按回放时间计算。夜景采用暗部增亮，画面亮度仅供观察。跨声速时，箭首附近的密度变化使背景轻微折射。肩部短暂的凝结雾以空气足够湿润为前提。</p>
+ <p>“晨昏尾迹”单独假设太阳高度为 −5°，保留原夜间任务的轨迹及时序。排气在低压下展宽，微粒散射日光。视线掠过外缘时亮边更明显。关机后旧迹继续扩散，较低处的尾迹受风切变拉伸。<a target="_blank" rel="noopener" href="https://science.nasa.gov/image-article/apod-2021-april-24-streak-and-plume-from-spacex-crew2-launch/">羽流</a>、烟雾与<a target="_blank" rel="noopener" href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/schlieren-systems/">折射</a>只做视觉近似，未求解流场。喷管热辉光按点火时长与关机冷却示意，不代表实测温度。</p>
  <p>上升段采用连续位置和速度插值。各级关机后脱离，分离件采用短时相对运动和自转示意。<a target="_blank" rel="noopener" href="https://www.space.com/spacex-rocket-fairing-separation-launch-video.html">整流罩分离</a>时两半壳体分别外移与翻转。星箭分离后，成对小推力脉冲抑制残余转动，反作用轮完成平滑转向和对地定姿。姿控构型参考 <a href="https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/" target="_blank" rel="noopener">NASA 小卫星姿控资料</a>，未模拟内部轮系与磁卸载。</p>
- <p>以项目中 2026 年 10 月 14 日东方红一号的星历为参照，先停泊，再由三级二次点火进入 436 × 1,990 km 椭圆。大气段布景与光照为示意。分离后按地球自转映射星历，含地球扁率项。远景光点用于定位。点击右上“入轨调相”可直接查看相位差和接近过程，到达后自动转入在轨运行。真实窗口、避碰与执行条件待核。进入“在轨运行”将切换到独立的伴飞场景。所有读数均为仿真值。</p></dialog>
+ <p>以项目中 2026 年 10 月 14 日东方红一号的星历为参照，先停泊，再由三级二次点火进入 436 × 1,990 km 椭圆。大气段布景与光照为示意。分离后按地球自转映射星历，含地球扁率项。远景光点用于定位。点右上“入轨调相”查看两星位置与周期差，点“交会校核”可模拟量测中断或完全断推，到达后自动转入在轨运行。真实窗口、避碰与执行条件待核。进入“在轨运行”将切换到独立的伴飞场景。所有读数均为仿真值。</p></dialog>
 </section>
 <style>
 #packStatus{position:fixed;z-index:2147483646;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(350px,88vw);border:1px solid #809db055;border-radius:12px;background:#061320ed;color:#f0f7ff;padding:13px 16px;box-shadow:0 6px 28px #0007;font:13px/1.6 system-ui;letter-spacing:.04em;box-sizing:border-box}
@@ -1650,7 +1800,7 @@ body[data-linked=true] :is(.statusRow,.gesture),body[data-clearing=true] :is(#fe
 <script>/*! © 2026 @lhd · 原创部分禁止未经授权商用 · 第三方内容依原许可 · LICENSE.txt */
 (()=>{"use strict";const e=e=>document.getElementById(e);const t=e("opening");const n=document.querySelector("main"),c=e("sky");const o=window.FlightOpening={active:true,mode:null};const i=(t,n)=>{e(t).title=n;e(t).setAttribute("aria-label",n)};const l=e("portal");let u="pLaunch";function r(){e("workshop").hidden=o.mode!=="structure";e("stageGK").hidden=!["structure","home"].includes(o.mode);document.dispatchEvent(new Event("gkroute"))}function h(){const t=!!document.fullscreenElement;e("pFull").dataset.alt=String(t);i("pFull",t?"退出全屏":"全屏");e("pFull").hidden=!document.fullscreenEnabled}document.addEventListener("fullscreenchange",h);h();e("pFull").onclick=f;function d(e){n.inert=e;c.inert=e}function s(n,i=false){if(n!=="home"&&!window.siteReady(n)){window.loadScene(n,()=>s(n,i));return}const h=o.mode;if(h===n)return;if(!i){try{if(h==="home"&&n!=="home")history.pushState({dfh:n},"");else if(n!=="home")history.replaceState({dfh:n},"");else if(history.state?.dfh===h){history.back();return}}catch{}}o.mode=n;o.active=n!=="orbit";document.body.dataset.phase=n;if(h==="orbit"){document.querySelectorAll("dialog[open]").forEach(e=>e.close());document.dispatchEvent(new Event("flightopening"))}if(h==="high"){e("highFlight").hidden=true;document.dispatchEvent(new Event("highmode"))}if(h==="launch")document.dispatchEvent(new Event("launchmode"));d(o.active);l.hidden=n!=="home";t.hidden=n!=="launch";r();if(n==="home"){document.title="东方红-国科一号｜三维交互式全流程物理仿真平台";if(h)e(u).focus({preventScroll:true})}else if(n==="structure"){u="pInspect";document.title="结构解析 · 东方红-国科一号";e("workshop").setAttribute("tabindex","-1");e("workshop").focus({preventScroll:true})}else if(n==="high"){document.title="高轨探测 · 东方红-国科一号";u="pHigh";e("highFlight").hidden=false;e("highFlight").focus({preventScroll:true});document.dispatchEvent(new Event("highmode"))}else if(n==="launch"){document.title="发射与入轨 · 东方红-国科一号";u="pLaunch";t.focus({preventScroll:true});document.dispatchEvent(new Event("launchmode"))}else{document.title="在轨运行 · 东方红-国科一号";u="pOrbit";if(!e("loading")?.hidden)e("pLoadBack")?.focus({preventScroll:true});else c.querySelector("canvas")?.focus({preventScroll:true});document.dispatchEvent(new Event("flightenter"))}}function a(){s("home")}function m(){s("orbit")}e("pInspect").onclick=()=>s("structure");e("gBack").onclick=a;e("pLaunch").onclick=()=>s("launch");e("pOrbit").onclick=m;e("pFilmBack").onclick=e("orbitHome").onclick=a;e("lvNext").onclick=m;e("pHigh").onclick=()=>s("high");e("pHighBack").onclick=a;e("hvNext").onclick=m;window.addEventListener("popstate",e=>s(["launch","orbit","structure","high"].includes(e.state?.dfh)?e.state.dfh:"home",true));try{history.replaceState({dfh:"home"},"")}catch{}async function f(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch{}}s("home",true)})();</script>
 <script>/*! © 2026 @lhd · 原创部分禁止未经授权商用 · 第三方内容依原许可 · LICENSE.txt */
-(()=>{"use strict";const e={core:["assets/core-7e6d26bb2f617f05.json",3736191,"7e6d26bb2f617f05d54780b202c8afd0db338410d76e19ccceb506109887f919"],earth:["assets/earth-be3686cb7b2d3716.json",4741896,"be3686cb7b2d3716f3c1a2be05226e76d37db8d4a2e3bfc5d09a0c999a5e0899"],motion:["assets/motion-554f9ea16dbda935.json",2072405,"554f9ea16dbda9352dea0e9af0909c1de8c1797c572f8ff1d06fd9fd103f18ed"],sky:["assets/sky-1dac8347bec3c872.json",2144191,"1dac8347bec3c872f2625389a877f0042efc4b67a45a610706092958723dec6a"],flight:["assets/flight-0d0790153b37dab6.json",9313231,"0d0790153b37dab68549b39a1c1a2f10e7d87aa6c9dfdecba35083a3a35352e7"],orbit:["assets/orbit-59ab8a5d051d13bf.json",4552406,"59ab8a5d051d13bf89dbc395b246b150bf2a5fc1eb235968cf1d4a17cf3f0601"],models:["assets/models-0c4bc9b89efca5a5.json",11973120,"0c4bc9b89efca5a5321f5570d81efbe7c1a237a6d15dbc95eb393b344b5c0f7a"],stars:["assets/stars-20950740ca09eb35.json",4643367,"20950740ca09eb356f908763bc01c62e9a5be9b22ad7db25149d9c8ac88d68ac"],station:["assets/station-dd83e634f311fd56.json",9449274,"dd83e634f311fd566b68cf4be93d8a7d6cb8f6646665673bf762d3950566eda5"],lab:["assets/lab-4d7c40a1ef9a13af.json",356809,"4d7c40a1ef9a13af53020b477ff5d17e4511bda55fe5198fab87dfb8cd0369dc"]};const t={home:["core","earth"],structure:["motion"],high:["motion","sky"],launch:["motion","sky","flight"],orbit:["motion","sky","orbit","models","stars","station","lab"]};const a={home:"三维首页",structure:"结构解析",launch:"发射与入轨",orbit:"在轨运行",high:"高轨探测"};const o=e=>document.getElementById(e);const n=o("packStatus"),s=o("packRetry"),r=o("packPct"),c=o("packText"),d=n.querySelector("i");const i={},f={},l={},b=new Set,h=new Set;const u={2:"imagerySources",3:"planetMaps",4:"orbitTelemetryData",5:"thirdPartyLicenses",8:"duetMeta",11:"orbitEphemerisData",15:"blenderModels",17:"satelliteShapes",20:"surveyArchive",22:"starPositions",25:"issAsset",30:"lvData",32:"dqPriors",33:"dqEvidence",34:"dqBundle"};let m=null,y;function w(){if(!m||!s.hidden)return;if(!m.keys.length){r.textContent="";d.style.transform="scaleX(1)";c.textContent="初始化"+a[m.mode];return}const e=m.keys.reduce((e,t)=>e+(l[t]||0),0);const t=Math.min(1,e/m.total);r.textContent=Math.floor(t*100)+"%";d.style.transform="scaleX("+t+")";c.textContent=(t<1?"载入":"初始化")+a[m.mode]}async function p(e,t){const a=await crypto.subtle.digest("SHA-256",e);return Array.from(new Uint8Array(a),e=>e.toString(16).padStart(2,"0")).join("")===t}async function E(t){const[a,o,n]=e[t],s=new URL(a,document.baseURI).href;let r,c;try{c=await(y??=caches.open("ucas-sat1-lhd-v1"));const d=await c.match(s);if(d){const f=await d.arrayBuffer();if(await p(f,n))r=f;else await c.delete(s)}}catch{}if(!r){const b=new AbortController;let h;function u(){clearTimeout(h);h=setTimeout(()=>b.abort(),60000)}try{u();const m=await fetch(s,{signal:b.signal,cache:"no-cache"});if(!m.ok)throw Error(a+" "+m.status);const E=new Uint8Array(o),g=m.body.getReader();let k=0;for(;;){const{value:j,done:v}=await g.read();if(v)break;u();E.set(j,k);k+=j.length;l[t]=k;w()}if(k!==o||!await p(E,n))throw Error("Integrity "+a);r=E.buffer;if(c)c.put(s,new Response(r,{headers:{"Content-Type":"application/json"}})).catch(()=>{})}finally{clearTimeout(h)}}Object.assign(i,JSON.parse((new TextDecoder).decode(r)));l[t]=o;w()}function g(e){if(!f[e])f[e]=E(e).catch(t=>{delete f[e];l[e]=0;throw t});return f[e]}function k(e){if(h.has(e))return;const t=i[e];if(!t)throw Error("missing "+e);if(u[e])o(u[e]).textContent=t;else if(e===39)o("gkZip").href=t;else{const a=document.createElement("script");if(e===37){o("earthEpisode").removeAttribute("id");a.id="earthEpisode"}a.textContent=t;let n;const s=e=>{n=e.error||Error(e.message)};window.addEventListener("error",s);try{if(e===31)o("earthEpisode").before(a);else document.body.appendChild(a)}finally{window.removeEventListener("error",s)}if(n)throw n}h.add(e);delete i[e]}function j(e){if(b.has(e))return;if(e==="home")[1,2,3,5,6,7,38].forEach(k);else{[10,11,12,13,36].forEach(k);if(e!=="structure"&&!h.has(37))o("earthEpisode").textContent=i[37];if(e==="launch")[30,31].forEach(k);if(e==="orbit"){[4,8,9,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,32,33,34,39,35].forEach(k);const e=o("earthEpisode");k(37);e.remove()}}b.add(e)}window.siteReady=e=>{if(!b.has(e))return false;if(m&&m.mode!=="home"){m=null;n.hidden=true}return true};let v;window.loadScene=async function o(d,i){if(d!=="home"&&!b.has("home")){v=()=>o(d,i);return}const f=t[d].filter(t=>!l[t]||l[t]<e[t][1]);const h=m={mode:d,keys:f,total:f.reduce((t,a)=>t+e[a][1],0)||1};n.hidden=false;s.hidden=true;w();try{await Promise.all(t[d].map(g));if(m!==h)return;j(d);m=null;n.hidden=true;if(i)i();if(d==="home"&&v){const e=v;v=null;e()}}catch(e){if(m!==h){console.error(e);return}console.error(e);c.textContent=a[d]+"加载失败";r.textContent="";s.hidden=false;s.onclick=()=>o(d,i)}};window.addEventListener("popstate",()=>{v=null;if(m&&m.mode!=="home"){m=null;n.hidden=true}},true);document.addEventListener("DOMContentLoaded",()=>window.loadScene("home"),{once:true})})();</script>
+(()=>{"use strict";const e={core:["assets/core-55bd945d07676327.json",3736322,"55bd945d076763270edfc23ee0022a81c204ad7b620c9f3608b5f593c8e56b32"],earth:["assets/earth-be3686cb7b2d3716.json",4741896,"be3686cb7b2d3716f3c1a2be05226e76d37db8d4a2e3bfc5d09a0c999a5e0899"],motion:["assets/motion-c66e919b5e8828e2.json",1583184,"c66e919b5e8828e2485e5016b1d2748a902121868cac2488afb0f204575e034b"],sky:["assets/sky-e2766686db0da6bb.json",2144253,"e2766686db0da6bb964beb83017346a9bd38a3839e5fe00d928504cde82b9a45"],flight:["assets/flight-8c9bbb986b6343f8.json",9401268,"8c9bbb986b6343f87b33bbb66a7d492a42628fb7151c33f6d1dbf88f2bcc04c1"],orbit:["assets/orbit-59ab8a5d051d13bf.json",4552406,"59ab8a5d051d13bf89dbc395b246b150bf2a5fc1eb235968cf1d4a17cf3f0601"],models:["assets/models-0c4bc9b89efca5a5.json",11973120,"0c4bc9b89efca5a5321f5570d81efbe7c1a237a6d15dbc95eb393b344b5c0f7a"],stars:["assets/stars-20950740ca09eb35.json",4643367,"20950740ca09eb356f908763bc01c62e9a5be9b22ad7db25149d9c8ac88d68ac"],station:["assets/station-dd83e634f311fd56.json",9449274,"dd83e634f311fd566b68cf4be93d8a7d6cb8f6646665673bf762d3950566eda5"],lab:["assets/lab-4d7c40a1ef9a13af.json",356809,"4d7c40a1ef9a13af53020b477ff5d17e4511bda55fe5198fab87dfb8cd0369dc"]};const t={home:["core","earth"],structure:["motion"],high:["motion","sky"],launch:["motion","sky","flight"],orbit:["motion","sky","orbit","models","stars","station","lab"]};const a={home:"三维首页",structure:"结构解析",launch:"发射与入轨",orbit:"在轨运行",high:"高轨探测"};const o=e=>document.getElementById(e);const n=o("packStatus"),s=o("packRetry"),r=o("packPct"),c=o("packText"),d=n.querySelector("i");const i={},f={},b={},l=new Set,h=new Set;const u={2:"imagerySources",3:"planetMaps",4:"orbitTelemetryData",5:"thirdPartyLicenses",8:"duetMeta",11:"orbitEphemerisData",15:"blenderModels",17:"satelliteShapes",20:"surveyArchive",22:"starPositions",25:"issAsset",30:"lvData",32:"dqPriors",33:"dqEvidence",34:"dqBundle"};let m=null,y;function w(){if(!m||!s.hidden)return;if(!m.keys.length){r.textContent="";d.style.transform="scaleX(1)";c.textContent="初始化"+a[m.mode];return}const e=m.keys.reduce((e,t)=>e+(b[t]||0),0);const t=Math.min(1,e/m.total);r.textContent=Math.floor(t*100)+"%";d.style.transform="scaleX("+t+")";c.textContent=(t<1?"载入":"初始化")+a[m.mode]}async function p(e,t){const a=await crypto.subtle.digest("SHA-256",e);return Array.from(new Uint8Array(a),e=>e.toString(16).padStart(2,"0")).join("")===t}async function E(t){const[a,o,n]=e[t],s=new URL(a,document.baseURI).href;let r,c;try{c=await(y??=caches.open("ucas-sat1-lhd-v1"));const d=await c.match(s);if(d){const f=await d.arrayBuffer();if(await p(f,n))r=f;else await c.delete(s)}}catch{}if(!r){const l=new AbortController;let h;function u(){clearTimeout(h);h=setTimeout(()=>l.abort(),60000)}try{u();const m=await fetch(s,{signal:l.signal,cache:"no-cache"});if(!m.ok)throw Error(a+" "+m.status);const E=new Uint8Array(o),g=m.body.getReader();let k=0;for(;;){const{value:j,done:v}=await g.read();if(v)break;u();E.set(j,k);k+=j.length;b[t]=k;w()}if(k!==o||!await p(E,n))throw Error("Integrity "+a);r=E.buffer;if(c)c.put(s,new Response(r,{headers:{"Content-Type":"application/json"}})).catch(()=>{})}finally{clearTimeout(h)}}Object.assign(i,JSON.parse((new TextDecoder).decode(r)));b[t]=o;w()}function g(e){if(!f[e])f[e]=E(e).catch(t=>{delete f[e];b[e]=0;throw t});return f[e]}function k(e){if(h.has(e))return;const t=i[e];if(!t)throw Error("missing "+e);if(u[e])o(u[e]).textContent=t;else if(e===39)o("gkZip").href=t;else{const a=document.createElement("script");if(e===37){o("earthEpisode").removeAttribute("id");a.id="earthEpisode"}a.textContent=t;let n;const s=e=>{n=e.error||Error(e.message)};window.addEventListener("error",s);try{if(e===31)o("earthEpisode").before(a);else document.body.appendChild(a)}finally{window.removeEventListener("error",s)}if(n)throw n}h.add(e);delete i[e]}function j(e){if(l.has(e))return;if(e==="home")[1,2,3,5,6,7,38].forEach(k);else{[10,11,12,13,36].forEach(k);if(e!=="structure"&&!h.has(37))o("earthEpisode").textContent=i[37];if(e==="launch")[30,31].forEach(k);if(e==="orbit"){[4,8,9,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,32,33,34,39,35].forEach(k);const e=o("earthEpisode");k(37);e.remove()}}l.add(e)}window.siteReady=e=>{if(!l.has(e))return false;if(m&&m.mode!=="home"){m=null;n.hidden=true}return true};let v;window.loadScene=async function o(d,i){if(d!=="home"&&!l.has("home")){v=()=>o(d,i);return}const f=t[d].filter(t=>!b[t]||b[t]<e[t][1]);const h=m={mode:d,keys:f,total:f.reduce((t,a)=>t+e[a][1],0)||1};n.hidden=false;s.hidden=true;w();try{await Promise.all(t[d].map(g));if(m!==h)return;j(d);m=null;n.hidden=true;if(i)i();if(d==="home"&&v){const e=v;v=null;e()}}catch(e){if(m!==h){console.error(e);return}console.error(e);c.textContent=a[d]+"加载失败";r.textContent="";s.hidden=false;s.onclick=()=>o(d,i)}};window.addEventListener("popstate",()=>{v=null;if(m&&m.mode!=="home"){m=null;n.hidden=true}},true);document.addEventListener("DOMContentLoaded",()=>window.loadScene("home"),{once:true})})();</script>
 
 
 <div role="status" id="loading">正在载入星历与三维场景</div><button class="pBack" id="pLoadBack" title="返回任务首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>任务首页</button>
